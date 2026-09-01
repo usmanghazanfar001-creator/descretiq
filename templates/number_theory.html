@@ -41,6 +41,18 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">GCD as a Linear Combination</h3>
+      <p class="text-body-secondary" style="font-size:0.8rem;">Finds x, y such that ax + by = gcd(a,b) (B&eacute;zout's identity), via the Extended Euclidean Algorithm.</p>
+      <form id="bezoutForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="bezoutA" value="252" placeholder="a">
+        <input type="number" class="form-control mono" id="bezoutB" value="105" placeholder="b">
+        <button class="btn btn-accent">Go</button>
+      </form>
+      <div class="result-panel" id="bezoutResult"></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <div class="card-ledger p-3">
       <h3 style="font-size:1rem;">LCM</h3>
       <form id="lcmForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="lcmA" value="12" placeholder="a">
@@ -158,6 +170,16 @@ handleSimple('gcdForm', '/api/numtheory/gcd',
   'gcdResult', (r) => {
     let html = `<div>gcd = <b>${r.gcd}</b></div>`;
     r.steps.forEach(s => html += `<div class="step-line">${s.eq}</div>`);
+    return html;
+  });
+
+handleSimple('bezoutForm', '/api/numtheory/extended-euclidean',
+  () => ({a: document.getElementById('bezoutA').value, b: document.getElementById('bezoutB').value}),
+  'bezoutResult', (r) => {
+    let html = `<div class="mono">${r.identity}</div>`;
+    html += `<div style="font-size:0.85rem;">x = ${r.x}, y = ${r.y}</div>`;
+    html += `<div class="result-title mt-2">Steps</div>`;
+    r.steps.forEach(s => html += `<div class="step-line" style="font-size:0.8rem;">q=${s.q}, r=${s.r}, s=${s.s}, t=${s.t}</div>`);
     return html;
   });
 
