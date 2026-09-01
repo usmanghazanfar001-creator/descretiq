@@ -1,7 +1,7 @@
 import random
 from flask import Blueprint, render_template, request, jsonify, session
 import database as db
-from routes.auth import premium_required
+from routes.auth import premium_required, resolve_history_username
 
 quiz_bp = Blueprint("quiz", __name__)
 
@@ -47,7 +47,7 @@ def api_quiz_start():
 @premium_required
 def api_quiz_submit():
     data = request.get_json()
-    username = data.get("username", "guest") or "guest"
+    username = resolve_history_username(data) or "guest"
     answers = data.get("answers", {})  # {question_id: "A"}
     time_taken = int(data.get("time_taken_seconds", 0))
     topic = data.get("topic", "Mixed")

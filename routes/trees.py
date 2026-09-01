@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import tree_ops as tops
 from logic_engine import graph_ops as gops
-from routes.auth import enforce_daily_limit
+from routes.auth import enforce_daily_limit, resolve_history_username
 
 trees_bp = Blueprint("trees", __name__)
 
@@ -19,7 +19,7 @@ def api_is_tree():
     try:
         graph = gops.build_graph(data.get("vertices", ""), data.get("edges", ""), directed=False)
         result = tops.is_tree(graph)
-        db.log_history(data.get("username", "guest"), "Trees", "Is Tree Check",
+        db.log_history(resolve_history_username(data), "Trees", "Is Tree Check",
                         f"{result['vertex_count']}v/{result['edge_count']}e", str(result["is_tree"]))
         return jsonify({"ok": True, "result": result})
     except gops.GraphError as e:
@@ -38,7 +38,7 @@ def api_traverse():
         trav = tops.traversals(root)
         stats = tops.tree_stats(root)
         result = {**trav, **stats}
-        db.log_history(data.get("username", "guest"), "Trees", "Traversal",
+        db.log_history(resolve_history_username(data), "Trees", "Traversal",
                         level_order, str(trav["preorder"]))
         return jsonify({"ok": True, "result": result})
     except tops.TreeError as e:

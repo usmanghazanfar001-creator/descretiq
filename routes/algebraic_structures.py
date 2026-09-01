@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import algebraic_structures as alg
-from routes.auth import enforce_daily_limit
+from routes.auth import enforce_daily_limit, resolve_history_username
 
 algebra_bp = Blueprint("algebra", __name__)
 
@@ -17,7 +17,7 @@ def api_algebra_analyze():
     data = request.get_json() or {}
     try:
         result = alg.analyze_structure(data.get("elements", ""), data.get("table", ""))
-        db.log_history(data.get("username", "guest"), "Algebraic Structures", "Analyze",
+        db.log_history(resolve_history_username(data), "Algebraic Structures", "Analyze",
                         data.get("elements", ""), result["classification"])
         return jsonify({"ok": True, "result": result})
     except alg.AlgebraError as e:

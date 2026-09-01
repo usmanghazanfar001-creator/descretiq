@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import boolean_algebra as bo
-from routes.auth import enforce_daily_limit
+from routes.auth import enforce_daily_limit, resolve_history_username
 
 boolean_bp = Blueprint("boolean", __name__)
 
@@ -32,7 +32,7 @@ def api_boolean_truth_table():
         result["minimal_sop"] = minimal_sop
         result["minimization_steps"] = steps
 
-        db.log_history(data.get("username", "guest"), "Boolean Algebra", "Truth Table",
+        db.log_history(resolve_history_username(data), "Boolean Algebra", "Truth Table",
                         expr, minimal_sop)
         return jsonify({"ok": True, "result": result})
     except bo.BooleanError as e:

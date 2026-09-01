@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import logic_circuits as lc
-from routes.auth import enforce_daily_limit
+from routes.auth import enforce_daily_limit, resolve_history_username
 
 circuits_bp = Blueprint("circuits", __name__)
 
@@ -19,5 +19,5 @@ def api_circuits_generate():
     if circuit not in lc.CIRCUITS:
         return jsonify({"ok": False, "error": f"Unknown circuit '{circuit}'."}), 400
     result = lc.CIRCUITS[circuit]()
-    db.log_history(data.get("username", "guest"), "Logic Circuits", "Generate", circuit, result["name"])
+    db.log_history(resolve_history_username(data), "Logic Circuits", "Generate", circuit, result["name"])
     return jsonify({"ok": True, "result": result})

@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import recurrence_ops as rops
-from routes.auth import enforce_daily_limit
+from routes.auth import enforce_daily_limit, resolve_history_username
 
 recurrence_bp = Blueprint("recurrence", __name__)
 
@@ -37,7 +37,7 @@ def api_recurrence_solve():
             sol = rops.solve_second_order_homogeneous(c1, c2, a0, a1)
             result = {"order": "second", "terms": terms, **sol}
 
-        db.log_history(data.get("username", "guest"), "Recurrence Relations", f"{order}-order",
+        db.log_history(resolve_history_username(data), "Recurrence Relations", f"{order}-order",
                         str(data), result.get("closed_form", ""))
         return jsonify({"ok": True, "result": result})
     except rops.RecurrenceError as e:

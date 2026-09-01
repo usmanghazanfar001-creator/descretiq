@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import probability_ops as prob
-from routes.auth import enforce_daily_limit
+from routes.auth import enforce_daily_limit, resolve_history_username
 
 probability_bp = Blueprint("probability", __name__)
 
@@ -33,7 +33,7 @@ def api_probability_compute():
         else:
             return jsonify({"ok": False, "error": f"Unknown operation '{op}'."}), 400
 
-        db.log_history(data.get("username", "guest"), "Probability", op, str(data), str(r.get("probability", r)))
+        db.log_history(resolve_history_username(data), "Probability", op, str(data), str(r.get("probability", r)))
         return jsonify({"ok": True, "result": r})
     except prob.ProbabilityError as e:
         return jsonify({"ok": False, "error": str(e)}), 400

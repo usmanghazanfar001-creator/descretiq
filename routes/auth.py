@@ -49,6 +49,23 @@ def current_user():
     return g._current_user
 
 
+def resolve_history_username(data):
+    """Returns the correct username to attribute a calculation to.
+
+    Calculator pages send a 'username' field from client-side JS
+    (getUsername() in main.js), which reads a purely local, unauthenticated
+    display name from localStorage -- it has no idea whether the visitor
+    is actually logged in server-side, and defaults to the literal string
+    'guest' for anyone who never set one. That silently mislabeled every
+    logged-in user's saved history. A real server-side login always takes
+    priority; the client-supplied name is only used as a fallback for
+    genuinely anonymous visitors."""
+    user = current_user()
+    if user:
+        return user["username"]
+    return data.get("username", "guest")
+
+
 def _is_api_request():
     return request.path.startswith("/api/")
 

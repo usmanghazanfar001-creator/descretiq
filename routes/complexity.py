@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import complexity_ops as comp
-from routes.auth import enforce_daily_limit
+from routes.auth import enforce_daily_limit, resolve_history_username
 
 complexity_bp = Blueprint("complexity", __name__)
 
@@ -18,7 +18,7 @@ def api_complexity_compare():
     try:
         n = int(data.get("n", 10))
         result = comp.compare_growth(n)
-        db.log_history(data.get("username", "guest"), "Algorithms & Complexity", "Compare Growth",
+        db.log_history(resolve_history_username(data), "Algorithms & Complexity", "Compare Growth",
                         f"n={n}", str(result["ranked_smallest_to_largest"]))
         return jsonify({"ok": True, "result": result})
     except comp.ComplexityError as e:
@@ -39,7 +39,7 @@ def api_complexity_sort():
             return jsonify({"ok": False, "error": "Limit to 30 numbers for a readable step trace."}), 400
         arr = [int(x) if x == int(x) else x for x in arr]
         result = comp.bubble_sort_steps(arr)
-        db.log_history(data.get("username", "guest"), "Algorithms & Complexity", "Bubble Sort",
+        db.log_history(resolve_history_username(data), "Algorithms & Complexity", "Bubble Sort",
                         str(arr), str(result["sorted"]))
         return jsonify({"ok": True, "result": result})
     except ValueError:
@@ -58,7 +58,7 @@ def api_complexity_search():
         if not arr:
             return jsonify({"ok": False, "error": "Provide at least one number."}), 400
         result = comp.binary_search_steps(arr, target)
-        db.log_history(data.get("username", "guest"), "Algorithms & Complexity", "Binary Search",
+        db.log_history(resolve_history_username(data), "Algorithms & Complexity", "Binary Search",
                         f"{arr}, target={target}", str(result["found_index"]))
         return jsonify({"ok": True, "result": result})
     except ValueError:

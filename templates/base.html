@@ -72,7 +72,9 @@
         </div>
       </div>
       <div class="d-flex align-items-center gap-2">
-        <span class="d-none d-md-inline text-body-secondary" style="font-size:0.8rem;" id="usernameDisplay"></span>
+        {% if not current_user %}
+          <span class="d-none d-md-inline text-body-secondary" style="font-size:0.8rem;" id="usernameDisplay"></span>
+        {% endif %}
         {% if current_user %}
           {% if current_user.is_premium %}
             <span class="badge badge-true d-none d-sm-inline"><i class="bi bi-star-fill"></i> Premium</span>
@@ -101,7 +103,7 @@
     </div>
 
     <footer class="site-footer">
-      Discrete Mathematics Calculator &mdash; built for academic demonstration with Flask &amp; SQLite.
+      Discrete Mathematics Calculator &mdash; built for academic demonstration with Flask, SQLite &amp; PostgreSQL.
     </footer>
   </div>
 </div>

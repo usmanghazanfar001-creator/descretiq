@@ -23,6 +23,27 @@
   --font-display: 'Fraunces', 'Georgia', serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Bootstrap's own theme-color variables, used by its utility classes
+     like .text-body-secondary, .text-muted, .text-secondary, .border,
+     .bg-body, etc. This app has its own [data-theme="dark"] system
+     above and never sets Bootstrap's built-in data-bs-theme attribute,
+     so Bootstrap's utility classes would otherwise stay locked to their
+     light-mode defaults even when the page is switched to dark mode --
+     making any text using .text-body-secondary etc. nearly invisible
+     against a dark card background. Mapping these onto this theme's own
+     variables keeps every Bootstrap utility class in sync with the
+     custom light/dark toggle everywhere across the app. */
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--paper);
+  --bs-secondary-color: var(--ink-soft);
+  --bs-tertiary-color: var(--ink-soft);
+  --bs-secondary-bg: var(--paper-raised);
+  --bs-tertiary-bg: var(--paper-raised);
+  --bs-border-color: var(--rule);
+  --bs-link-color: var(--accent);
+  --bs-link-hover-color: var(--accent);
+  --bs-heading-color: var(--ink);
 }
 
 [data-theme="dark"]{
@@ -38,6 +59,21 @@
   --success:    #6FCF97;
   --danger:     #E08080;
   --shadow:     0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+
+  /* Same Bootstrap variable mapping as :root above -- redeclared here
+     because these all reference var(--ink)/var(--paper)/etc, and CSS
+     custom properties re-resolve those references against whichever
+     values are active in this [data-theme="dark"] scope. */
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--paper);
+  --bs-secondary-color: var(--ink-soft);
+  --bs-tertiary-color: var(--ink-soft);
+  --bs-secondary-bg: var(--paper-raised);
+  --bs-tertiary-bg: var(--paper-raised);
+  --bs-border-color: var(--rule);
+  --bs-link-color: var(--accent);
+  --bs-link-hover-color: var(--accent);
+  --bs-heading-color: var(--ink);
 }
 
 *{ box-sizing: border-box; }

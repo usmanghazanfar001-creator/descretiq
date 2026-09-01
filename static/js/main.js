@@ -29,9 +29,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ===== Username (stored client-side for quiz/history attribution) =====
+  // This widget only renders in the DOM for signed-out visitors (see
+  // base.html) -- a logged-in user's real account name is shown instead,
+  // right next to where this used to always appear. So usernameDisplay
+  // may legitimately be null here; every use of it below is guarded.
   let username = localStorage.getItem('dmc-username');
   const usernameDisplay = document.getElementById('usernameDisplay');
   function renderUsername(){
+    if (!usernameDisplay) return;
     if (username) {
       usernameDisplay.innerHTML = `<i class="bi bi-person-circle"></i> ${username} <a href="#" id="changeUserLink" class="ms-1">(change)</a>`;
     } else {

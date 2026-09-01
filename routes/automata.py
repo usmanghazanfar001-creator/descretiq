@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import automata_ops as aut
-from routes.auth import enforce_daily_limit
+from routes.auth import enforce_daily_limit, resolve_history_username
 
 automata_bp = Blueprint("automata", __name__)
 
@@ -32,7 +32,7 @@ def api_automata_simulate():
         else:
             result = aut.simulate_dfa(states, alphabet, transitions, start, accepting, input_string)
 
-        db.log_history(data.get("username", "guest"), "Automata", mode.upper(),
+        db.log_history(resolve_history_username(data), "Automata", mode.upper(),
                         input_string, str(result["accepted"]))
         return jsonify({"ok": True, "result": result})
     except aut.AutomatonError as e:

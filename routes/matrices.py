@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import matrix_ops as mops
-from routes.auth import enforce_daily_limit
+from routes.auth import enforce_daily_limit, resolve_history_username
 
 matrices_bp = Blueprint("matrices", __name__)
 
@@ -43,7 +43,7 @@ def api_matrices_compute():
         else:
             return jsonify({"ok": False, "error": f"Unknown operation '{op}'."}), 400
 
-        db.log_history(data.get("username", "guest"), "Matrices", op.capitalize(),
+        db.log_history(resolve_history_username(data), "Matrices", op.capitalize(),
                         mops.fmt(a), str(result.get("result")))
         return jsonify({"ok": True, "result": result})
     except mops.MatrixError as e:

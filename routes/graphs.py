@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import graph_ops as gops
 from logic_engine import graph_algorithms as galgo
-from routes.auth import enforce_daily_limit
+from routes.auth import enforce_daily_limit, resolve_history_username
 
 graphs_bp = Blueprint("graphs", __name__)
 
@@ -45,7 +45,7 @@ def api_graph_analyze():
             "bipartite_coloring": coloring,
             "bipartite_conflict": conflict,
         }
-        db.log_history(data.get("username", "guest"), "Graph Theory", "Analyze",
+        db.log_history(resolve_history_username(data), "Graph Theory", "Analyze",
                         f"{len(graph['vertices'])}v/{len(graph['edges'])}e",
                         f"connected={connected}, bipartite={bipartite}")
         return jsonify({"ok": True, "result": result})
@@ -62,7 +62,7 @@ def api_graph_euler():
     try:
         graph = _parse_graph_request(data)
         result = gops.euler_path_or_circuit(graph)
-        db.log_history(data.get("username", "guest"), "Graph Theory", "Euler Path/Circuit",
+        db.log_history(resolve_history_username(data), "Graph Theory", "Euler Path/Circuit",
                         f"{len(graph['vertices'])}v/{len(graph['edges'])}e",
                         f"exists={result['exists']}, type={result.get('type')}")
         return jsonify({"ok": True, "result": result})
@@ -80,7 +80,7 @@ def api_graph_hamiltonian():
         graph = _parse_graph_request(data)
         find_cycle = data.get("mode", "cycle") != "path"
         result = gops.hamiltonian_path_or_cycle(graph, find_cycle=find_cycle)
-        db.log_history(data.get("username", "guest"), "Graph Theory", "Hamiltonian",
+        db.log_history(resolve_history_username(data), "Graph Theory", "Hamiltonian",
                         f"{len(graph['vertices'])}v/{len(graph['edges'])}e",
                         f"exists={result['exists']}")
         return jsonify({"ok": True, "result": result})
@@ -107,7 +107,7 @@ def api_bfs():
         graph = _parse_graph_request(data)
         start = data.get("start", "").strip()
         result = galgo.bfs(graph, start)
-        db.log_history(data.get("username", "guest"), "Graph Algorithms", "BFS",
+        db.log_history(resolve_history_username(data), "Graph Algorithms", "BFS",
                         f"start={start}", " -> ".join(result["visit_order"]))
         return jsonify({"ok": True, "result": result})
     except gops.GraphError as e:
@@ -124,7 +124,7 @@ def api_dfs():
         graph = _parse_graph_request(data)
         start = data.get("start", "").strip()
         result = galgo.dfs(graph, start)
-        db.log_history(data.get("username", "guest"), "Graph Algorithms", "DFS",
+        db.log_history(resolve_history_username(data), "Graph Algorithms", "DFS",
                         f"start={start}", " -> ".join(result["visit_order"]))
         return jsonify({"ok": True, "result": result})
     except gops.GraphError as e:
@@ -141,7 +141,7 @@ def api_dijkstra():
         graph = _parse_graph_request(data)
         start = data.get("start", "").strip()
         result = galgo.dijkstra(graph, start)
-        db.log_history(data.get("username", "guest"), "Graph Algorithms", "Dijkstra",
+        db.log_history(resolve_history_username(data), "Graph Algorithms", "Dijkstra",
                         f"start={start}", str(result["distances"]))
         return jsonify({"ok": True, "result": result})
     except gops.GraphError as e:
@@ -162,7 +162,7 @@ def api_mst():
             result = galgo.prim_mst(graph, start=start)
         else:
             result = galgo.kruskal_mst(graph)
-        db.log_history(data.get("username", "guest"), "Graph Algorithms", f"MST ({algo})",
+        db.log_history(resolve_history_username(data), "Graph Algorithms", f"MST ({algo})",
                         f"{len(graph['vertices'])}v/{len(graph['edges'])}e",
                         f"weight={result['total_weight']}")
         return jsonify({"ok": True, "result": result})
@@ -180,7 +180,7 @@ def api_bellman_ford():
         graph = _parse_graph_request(data)
         start = data.get("start", "").strip()
         result = galgo.bellman_ford(graph, start)
-        db.log_history(data.get("username", "guest"), "Graph Algorithms", "Bellman-Ford",
+        db.log_history(resolve_history_username(data), "Graph Algorithms", "Bellman-Ford",
                         f"start={start}", f"neg_cycle={result['has_negative_cycle']}")
         return jsonify({"ok": True, "result": result})
     except gops.GraphError as e:
@@ -196,7 +196,7 @@ def api_floyd_warshall():
     try:
         graph = _parse_graph_request(data)
         result = galgo.floyd_warshall(graph)
-        db.log_history(data.get("username", "guest"), "Graph Algorithms", "Floyd-Warshall",
+        db.log_history(resolve_history_username(data), "Graph Algorithms", "Floyd-Warshall",
                         f"{len(graph['vertices'])}v/{len(graph['edges'])}e",
                         f"neg_cycle={result['has_negative_cycle']}")
         return jsonify({"ok": True, "result": result})
@@ -213,7 +213,7 @@ def api_topological_sort():
     try:
         graph = _parse_graph_request(data)
         result = galgo.topological_sort(graph)
-        db.log_history(data.get("username", "guest"), "Graph Algorithms", "Topological Sort",
+        db.log_history(resolve_history_username(data), "Graph Algorithms", "Topological Sort",
                         f"{len(graph['vertices'])}v/{len(graph['edges'])}e",
                         " -> ".join(result["order"]))
         return jsonify({"ok": True, "result": result})

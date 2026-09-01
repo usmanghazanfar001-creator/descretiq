@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import coding_theory as ct
-from routes.auth import enforce_daily_limit
+from routes.auth import enforce_daily_limit, resolve_history_username
 
 coding_bp = Blueprint("coding", __name__)
 
@@ -30,7 +30,7 @@ def api_coding_compute():
         else:
             return jsonify({"ok": False, "error": f"Unknown operation '{op}'."}), 400
 
-        db.log_history(data.get("username", "guest"), "Coding Theory", op, str(data), str(r))
+        db.log_history(resolve_history_username(data), "Coding Theory", op, str(data), str(r))
         return jsonify({"ok": True, "result": r})
     except ct.CodingError as e:
         return jsonify({"ok": False, "error": str(e)}), 400
