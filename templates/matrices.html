@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Matrices &middot; Discrete Math Calculator{% endblock %}
+{% block content %}
+
+<div class="mb-3">
+  <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 12</span>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Matrices</h1>
+  <p class="text-body-secondary" style="font-size:0.9rem;">
+    Enter a matrix as rows separated by <code class="mono">;</code>, entries by <code class="mono">,</code> — e.g. <code class="mono">1,2;3,4</code>.
+  </p>
+</div>
+
+<div class="card-ledger p-4 mb-4">
+  <form id="matrixForm">
+    <div class="row g-2">
+      <div class="col-md-5">
+        <label class="form-label">Matrix A</label>
+        <input type="text" class="form-control mono" id="matA" value="1,2;3,4" required>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label">Matrix B (for add/subtract/multiply)</label>
+        <input type="text" class="form-control mono" id="matB" value="5,6;7,8">
+      </div>
+    </div>
+    <div class="d-flex gap-2 mt-3 flex-wrap">
+      <button type="submit" data-op="add" class="btn btn-accent">A + B</button>
+      <button type="submit" data-op="subtract" class="btn btn-accent">A - B</button>
+      <button type="submit" data-op="multiply" class="btn btn-accent">A &times; B</button>
+      <button type="submit" data-op="transpose" class="btn btn-outline-ledger">Transpose A</button>
+      <button type="submit" data-op="determinant" class="btn btn-outline-ledger">det(A)</button>
+      <button type="submit" data-op="inverse" class="btn btn-outline-ledger">A&#8315;&sup1;</button>
+      <button type="button" class="btn btn-outline-ledger" onclick="resetForm('matrixForm','matrixResult')">Clear</button>
+    </div>
+  </form>
+</div>
+
+<div class="result-panel" id="matrixResult"></div>
+
+{% endblock %}
+{% block extra_scripts %}
+<script>
+function renderMatrix(m) {
+  return '<table class="table table-sm mono" style="width:auto;"><tbody>' +
+    m.map(row => '<tr>' + row.map(x => `<td class="px-2">${x}</td>`).join('') + '</tr>').join('') +
+    '</tbody></table>';
+}
+
+document.getElementById('matrixForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const op = e.submitter.dataset.op;
+  const panel = document.getElementById('matrixResult');
+  panel.innerHTML = '<span class="text-body-secondary">Computing...</span>';
+
+  const {status, data} = await postJSON('/api/matrices/compute', {
+    operation: op,
+    matrix_a: document.getElementById('matA').value,
+    matrix_b: document.getElementById('matB').value,
+    username: getUsername(),
+  });
+
+  if (!data.ok) {
+    panel.innerHTML = `<div class="alert alert-danger py-2 mb-0">${data.error}</div>`;
+    return;
+  }
+  const r = data.result;
+  let html = resultToolbarHTML('matrixResult', 'Matrix Result');
+  html += `<div class="result-title">Matrix A</div>${renderMatrix(r.matrix_a)}`;
+  if (r.matrix_b) html += `<div class="result-title mt-2">Matrix B</div>${renderMatrix(r.matrix_b)}`;
+
+  if (op === 'determinant') {
+    html += `<div class="result-title mt-2">Determinant</div><p class="mono" style="font-size:1.1rem;">${r.result}</p>`;
+  } else if (op === 'inverse') {
+    html += `<div class="result-title mt-2">Determinant</div><p class="mono">${r.determinant}</p>`;
+    html += `<div class="result-title mt-2">Inverse</div>${renderMatrix(r.result)}`;
+  } else {
+    html += `<div class="result-title mt-2">Result</div>${renderMatrix(r.result)}`;
+  }
+  if (r.steps) {
+    html += `<div class="result-title mt-2">Steps</div><ol style="font-size:0.82rem;">${r.steps.map(s => `<li class="mono">${s}</li>`).join('')}</ol>`;
+  }
+  panel.innerHTML = html;
+});
+</script>
+{% endblock %}

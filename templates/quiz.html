@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Quiz &middot; Discrete Math Calculator{% endblock %}
+{% block content %}
+
+<div class="mb-3">
+  <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 09</span>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Quiz</h1>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card-ledger p-4" id="quizSetupCard">
+      <div class="row g-2">
+        <div class="col-md-5">
+          <label class="form-label">Topic</label>
+          <select class="form-select" id="quizTopic">
+            <option value="All">All Topics</option>
+            {% for t in topics %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Number of Questions</label>
+          <select class="form-select" id="quizCount">
+            <option value="5">5</option><option value="10">10</option><option value="15">15</option>
+          </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+          <button class="btn btn-accent w-100" id="startQuizBtn"><i class="bi bi-play-fill"></i> Start Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quizArea" class="mt-3" style="display:none;">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="mono" id="quizTimer" style="font-size:1.1rem; color:var(--accent);">00:00</div>
+        <div class="text-body-secondary" id="quizProgress" style="font-size:0.85rem;"></div>
+      </div>
+      <div id="questionsContainer"></div>
+      <button class="btn btn-accent mt-2" id="submitQuizBtn"><i class="bi bi-send"></i> Submit Quiz</button>
+    </div>
+
+    <div id="quizResultArea" class="mt-3"></div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;"><i class="bi bi-trophy"></i> Leaderboard</h3>
+      <div id="leaderboardContainer" class="mt-2" style="font-size:0.82rem;">Loading...</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+let quizQuestions = [];
+let quizStartTime = null;
+let timerInterval = null;
+
+async function loadLeaderboard(){
+  const res = await fetch('/api/quiz/leaderboard');
+  const rows = await res.json();
+  const el = document.getElementById('leaderboardContainer');
+  if (rows.length === 0) { el.innerHTML = '<span class="text-body-secondary">No attempts yet. Be the first!</span>'; return; }
+  el.innerHTML = `<table class="table-ledger"><thead><tr><th>#</th><th>User</th><th>Score</th></tr></thead><tbody>` +
+    rows.map((r,i) => `<tr><td>${i+1}</td><td>${r.username}</td><td>${r.score}/${r.total} (${r.percentage}%)</td></tr>`).join('') +
+    `</tbody></table>`;
+}
+loadLeaderboard();
+
+document.getElementById('startQuizBtn').addEventListener('click', async () => {
+  const topic = document.getElementById('quizTopic').value;
+  const count = document.getElementById('quizCount').value;
+  const {status, data} = await postJSON('/api/quiz/start', {topic, count});
+  if (status !== 200 || !data.questions.length) { flashToast('No questions available for that topic.', true); return; }
+  quizQuestions = data.questions;
+  document.getElementById('quizResultArea').innerHTML = '';
+  document.getElementById('quizArea').style.display = 'block';
+  document.getElementById('quizProgress').innerText = `${quizQuestions.length} questions \u00b7 Topic: ${topic}`;
+
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = quizQuestions.map((q, i) => `
+    <div class="card-ledger p-3 mb-2">
+      <div style="font-size:0.7rem; font-family:var(--font-mono); color:var(--accent); text-transform:uppercase;">${q.topic} &middot; ${q.difficulty}</div>
+      <div class="mb-2" style="font-weight:600;">${i+1}. ${q.question}</div>
+      ${Object.entries(q.options).map(([k,v]) => `
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="q_${q.id}" id="q_${q.id}_${k}" value="${k}">
+          <label class="form-check-label" for="q_${q.id}_${k}" style="font-size:0.88rem;">${k}. ${v}</label>
+        </div>`).join('')}
+    </div>
+  `).join('');
+
+  quizStartTime = Date.now();
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - quizStartTime) / 1000);
+    const mm = String(Math.floor(elapsed/60)).padStart(2,'0');
+    const ss = String(elapsed%60).padStart(2,'0');
+    document.getElementById('quizTimer').innerText = `${mm}:${ss}`;
+  }, 500);
+});
+
+document.getElementById('submitQuizBtn').addEventListener('click', async () => {
+  clearInterval(timerInterval);
+  const answers = {};
+  quizQuestions.forEach(q => {
+    const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+    if (checked) answers[q.id] = checked.value;
+  });
+  const timeTaken = Math.floor((Date.now() - quizStartTime) / 1000);
+  const username = prompt('Enter your name for the leaderboard:', localStorage.getItem('dmc-username') || 'guest') || 'guest';
+  localStorage.setItem('dmc-username', username);
+
+  const {status, data} = await postJSON('/api/quiz/submit', {
+    username, answers, time_taken_seconds: timeTaken,
+    topic: document.getElementById('quizTopic').value
+  });
+  document.getElementById('quizArea').style.display = 'none';
+  const resultArea = document.getElementById('quizResultArea');
+  resultArea.innerHTML = `<div class="card-ledger p-4">
+    <h3 style="font-size:1.2rem;">Score: ${data.score} / ${data.total}</h3>
+    ${data.details.map(d => `
+      <div class="step-line" style="border-color: ${d.is_correct ? 'var(--success)' : 'var(--danger)'};">
+        <div>${d.question}</div>
+        <div style="font-size:0.8rem;">Your answer: ${d.chosen || '(none)'} &middot; Correct: ${d.correct} ${d.is_correct ? '\u2713' : '\u2717'}</div>
+        <div class="text-body-secondary" style="font-size:0.78rem;">${d.explanation || ''}</div>
+      </div>`).join('')}
+    <button class="btn btn-outline-ledger mt-2" onclick="location.reload()">Take Another Quiz</button>
+  </div>`;
+  loadLeaderboard();
+});
+</script>
+{% endblock %}

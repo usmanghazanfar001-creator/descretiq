@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 style="font-size:1.5rem;"><i class="bi bi-shield-lock"></i> Admin Dashboard</h1>
+  <a href="{{ url_for('admin.admin_logout') }}" class="btn btn-outline-ledger btn-sm"><i class="bi bi-box-arrow-right"></i> Logout</a>
+</div>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-questions">Quiz Questions ({{ questions|length }})</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-problems">Practice Problems ({{ problems|length }})</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-users">Users ({{ users|length }})</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-scores">Quiz Results ({{ scores|length }})</button></li>
+</ul>
+
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="tab-questions">
+    <div class="card-ledger p-3 mb-3">
+      <h3 style="font-size:0.95rem;">Add Quiz Question</h3>
+      <form id="addQuestionForm" class="row g-2">
+        <div class="col-md-3"><input class="form-control" placeholder="Topic" id="q_topic" required></div>
+        <div class="col-md-2">
+          <select class="form-select" id="q_difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+        </div>
+        <div class="col-md-7"><input class="form-control" placeholder="Question" id="q_question" required></div>
+        <div class="col-md-3"><input class="form-control" placeholder="Option A" id="q_a" required></div>
+        <div class="col-md-3"><input class="form-control" placeholder="Option B" id="q_b" required></div>
+        <div class="col-md-3"><input class="form-control" placeholder="Option C" id="q_c" required></div>
+        <div class="col-md-3"><input class="form-control" placeholder="Option D" id="q_d" required></div>
+        <div class="col-md-3">
+          <select class="form-select" id="q_correct"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+        </div>
+        <div class="col-md-9"><input class="form-control" placeholder="Explanation" id="q_explanation"></div>
+        <div class="col-12"><button class="btn btn-accent btn-sm">Add Question</button></div>
+      </form>
+    </div>
+    <div class="table-responsive">
+      <table class="table-ledger">
+        <thead><tr><th>ID</th><th>Topic</th><th>Difficulty</th><th>Question</th><th>Correct</th><th></th></tr></thead>
+        <tbody>
+        {% for q in questions %}
+          <tr id="qrow-{{ q.id }}">
+            <td>{{ q.id }}</td><td>{{ q.topic }}</td><td>{{ q.difficulty }}</td>
+            <td style="max-width:280px;">{{ q.question }}</td><td>{{ q.correct_option }}</td>
+            <td><button class="btn btn-sm btn-outline-ledger" onclick="deleteQuestion({{ q.id }})"><i class="bi bi-trash"></i></button></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tab-pane fade" id="tab-problems">
+    <div class="card-ledger p-3 mb-3">
+      <h3 style="font-size:0.95rem;">Add Practice Problem</h3>
+      <form id="addProblemForm" class="row g-2">
+        <div class="col-md-3"><input class="form-control" placeholder="Topic" id="p_topic" required></div>
+        <div class="col-md-2">
+          <select class="form-select" id="p_difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+        </div>
+        <div class="col-md-7"><input class="form-control" placeholder="Problem statement" id="p_problem" required></div>
+        <div class="col-md-6"><input class="form-control" placeholder="Hint" id="p_hint"></div>
+        <div class="col-md-6"><input class="form-control" placeholder="Solution" id="p_solution" required></div>
+        <div class="col-12"><button class="btn btn-accent btn-sm">Add Problem</button></div>
+      </form>
+    </div>
+    <div class="table-responsive">
+      <table class="table-ledger">
+        <thead><tr><th>ID</th><th>Topic</th><th>Difficulty</th><th>Problem</th><th></th></tr></thead>
+        <tbody>
+        {% for p in problems %}
+          <tr id="prow-{{ p.id }}">
+            <td>{{ p.id }}</td><td>{{ p.topic }}</td><td>{{ p.difficulty }}</td>
+            <td style="max-width:320px;">{{ p.problem }}</td>
+            <td><button class="btn btn-sm btn-outline-ledger" onclick="deleteProblem({{ p.id }})"><i class="bi bi-trash"></i></button></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tab-pane fade" id="tab-users">
+    <div class="table-responsive">
+      <table class="table-ledger">
+        <thead><tr><th>ID</th><th>Username</th><th>Admin</th><th>Created</th><th></th></tr></thead>
+        <tbody>
+        {% for u in users %}
+          <tr id="urow-{{ u.id }}">
+            <td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ 'Yes' if u.is_admin else 'No' }}</td><td>{{ u.created_at[:19] }}</td>
+            <td>{% if not u.is_admin %}<button class="btn btn-sm btn-outline-ledger" onclick="deleteUser({{ u.id }})"><i class="bi bi-trash"></i></button>{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tab-pane fade" id="tab-scores">
+    <div class="table-responsive">
+      <table class="table-ledger">
+        <thead><tr><th>User</th><th>Topic</th><th>Score</th><th>Time (s)</th><th>Taken At</th></tr></thead>
+        <tbody>
+        {% for s in scores %}
+          <tr><td>{{ s.username }}</td><td>{{ s.topic }}</td><td>{{ s.score }}/{{ s.total }}</td><td>{{ s.time_taken_seconds }}</td><td>{{ s.taken_at[:19] }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById('addQuestionForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const {status} = await postJSON('/admin/question/add', {
+    topic: q_topic.value, difficulty: q_difficulty.value, question: q_question.value,
+    option_a: q_a.value, option_b: q_b.value, option_c: q_c.value, option_d: q_d.value,
+    correct_option: q_correct.value, explanation: q_explanation.value
+  });
+  if (status === 200) location.reload();
+});
+
+document.getElementById('addProblemForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const {status} = await postJSON('/admin/problem/add', {
+    topic: p_topic.value, difficulty: p_difficulty.value, problem: p_problem.value,
+    hint: p_hint.value, solution: p_solution.value
+  });
+  if (status === 200) location.reload();
+});
+
+async function deleteQuestion(id){
+  if (!confirm('Delete this question?')) return;
+  await fetch(`/admin/question/delete/${id}`, {method:'POST'});
+  document.getElementById(`qrow-${id}`).remove();
+}
+async function deleteProblem(id){
+  if (!confirm('Delete this problem?')) return;
+  await fetch(`/admin/problem/delete/${id}`, {method:'POST'});
+  document.getElementById(`prow-${id}`).remove();
+}
+async function deleteUser(id){
+  if (!confirm('Delete this user?')) return;
+  await fetch(`/admin/user/delete/${id}`, {method:'POST'});
+  document.getElementById(`urow-${id}`).remove();
+}
+</script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Payment Complete &middot; Discrete Math Calculator{% endblock %}
+{% block content %}
+<div class="d-flex flex-column align-items-center text-center" style="padding:3rem 1rem;">
+  <i class="bi bi-check-circle" style="font-size:3rem; color:var(--success);"></i>
+  <h1 style="font-family:'Fraunces',serif; margin-top:1rem;">You're all set!</h1>
+  <p class="text-body-secondary" style="max-width:480px;">
+    Thanks for upgrading. Quiz, Practice, and PDF export are now unlocked on your account.
+  </p>
+  <div class="d-flex gap-2 mt-2">
+    <a href="{{ url_for('quiz.quiz_page') }}" class="btn btn-accent">Try the Quiz</a>
+    <a href="{{ url_for('practice.practice_page') }}" class="btn btn-outline-ledger">Try Practice</a>
+  </div>
+</div>
+{% endblock %}

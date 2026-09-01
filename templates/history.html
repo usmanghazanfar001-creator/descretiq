@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Calculation History &middot; Discrete Math Calculator{% endblock %}
+{% block content %}
+<h1 style="font-size:1.5rem;"><i class="bi bi-clock-history"></i> Calculation History</h1>
+<p class="text-body-secondary" style="font-size:0.88rem;">The most recent 200 calculations performed across all modules and users.</p>
+
+<div class="card-ledger p-3">
+  <div class="table-responsive">
+    <table class="table-ledger">
+      <thead><tr><th>Time (UTC)</th><th>User</th><th>Module</th><th>Operation</th><th>Input</th><th>Result</th></tr></thead>
+      <tbody>
+      {% for r in records %}
+        <tr>
+          <td>{{ r.created_at[:19] }}</td>
+          <td>{{ r.username }}</td>
+          <td>{{ r.module }}</td>
+          <td>{{ r.operation }}</td>
+          <td style="max-width:220px; word-break:break-all;">{{ r.input_summary }}</td>
+          <td style="max-width:220px; word-break:break-all;">{{ r.result_summary }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="text-body-secondary">No calculations logged yet. Try any module!</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

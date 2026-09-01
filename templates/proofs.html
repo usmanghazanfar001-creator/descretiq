@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Proofs &middot; Discrete Math Calculator{% endblock %}
+{% block content %}
+
+<div class="mb-3">
+  <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 08</span>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Proofs</h1>
+  <p class="text-body-secondary" style="font-size:0.9rem;">Reference examples for each technique, plus a structural checker for your own proof outline.</p>
+</div>
+
+<div class="row g-3 mb-4">
+  {% for key, ex in examples.items() %}
+  <div class="col-md-6">
+    <div class="card-ledger p-3 h-100">
+      <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">{{ ex.name }}</span>
+      <p class="mt-2" style="font-size:0.88rem;"><strong>Claim:</strong> {{ ex.statement }}</p>
+      <ol style="font-size:0.85rem;">
+        {% for step in ex.steps %}<li>{{ step }}</li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card-ledger p-4">
+  <h3 style="font-size:1.05rem;">Check Your Own Proof</h3>
+  <form id="proofForm">
+    <label class="form-label">Technique</label>
+    <select class="form-select mb-2" id="proofTechnique">
+      <option value="direct">Direct Proof</option>
+      <option value="contrapositive">Proof by Contrapositive</option>
+      <option value="contradiction">Proof by Contradiction</option>
+      <option value="induction">Mathematical Induction</option>
+      <option value="cases">Proof by Cases</option>
+      <option value="strong_induction">Strong Induction</option>
+      <option value="structural_induction">Structural Induction</option>
+      <option value="counterexample">Disproof by Counterexample</option>
+    </select>
+    <label class="form-label">Your Proof Steps (one per line)</label>
+    <textarea class="form-control mono mb-2" id="proofSteps" rows="5" placeholder="Assume n is even...&#10;Then n = 2k...&#10;Therefore..."></textarea>
+    <button type="submit" class="btn btn-accent"><i class="bi bi-patch-check"></i> Check</button>
+  </form>
+  <div class="result-panel" id="proofResult"></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById('proofForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const panel = document.getElementById('proofResult');
+  const {status, data} = await postJSON('/api/proofs/check', {
+    technique: document.getElementById('proofTechnique').value,
+    steps: document.getElementById('proofSteps').value
+  });
+  const r = data.result;
+  let html = `<div class="result-title">Structural Check</div>${boolBadge(r.valid_structure)}
+    <ul style="font-size:0.85rem;" class="mt-2">${r.feedback.map(f=>`<li>${f}</li>`).join('')}</ul>`;
+  panel.innerHTML = html;
+});
+</script>
+{% endblock %}
