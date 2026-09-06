@@ -49,6 +49,7 @@ from routes.auth import auth_bp
 from routes.billing import billing_bp
 from routes.billing_paddle import paddle_bp
 from routes.tutor import tutor_bp
+from routes.legal import legal_bp
 
 
 def create_app():
@@ -85,6 +86,7 @@ def create_app():
     app.register_blueprint(billing_bp)
     app.register_blueprint(paddle_bp)
     app.register_blueprint(tutor_bp)
+    app.register_blueprint(legal_bp)
 
     @app.context_processor
     def inject_globals():
@@ -97,19 +99,6 @@ def create_app():
             "current_user": user,
             "effective_plan": db.get_effective_plan(user) if user else "free",
         }
-
-    @app.route("/ads.txt")
-    def ads_txt():
-        # Required by Google AdSense (and the broader ad ecosystem's
-        # Authorized Digital Sellers standard) at the site root -- must be
-        # exactly https://YOUR-DOMAIN/ads.txt, not /static/ads.txt, which is
-        # why this needs its own route rather than being a static file.
-        # pub-7402751690588915 is this site's real AdSense publisher ID.
-        from flask import Response
-        return Response(
-            "google.com, pub-7402751690588915, DIRECT, f08c47fec0942fa0\n",
-            mimetype="text/plain",
-        )
 
     return app
 

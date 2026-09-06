@@ -33,7 +33,10 @@ def api_factorize():
 @enforce_daily_limit
 def api_gcd():
     data = request.get_json()
-    a, b = int(data.get("a")), int(data.get("b"))
+    try:
+        a, b = int(data.get("a")), int(data.get("b"))
+    except (TypeError, ValueError):
+        return jsonify({"ok": False, "error": "a and b must be integers"}), 400
     result = nt.gcd_steps(a, b)
     return jsonify({"ok": True, "result": result})
 
@@ -50,8 +53,14 @@ def api_lcm():
 @enforce_daily_limit
 def api_extended_euclidean():
     data = request.get_json()
-    a, b = int(data.get("a")), int(data.get("b"))
-    result = nt.extended_gcd(a, b)
+    try:
+        a, b = int(data.get("a")), int(data.get("b"))
+    except (TypeError, ValueError):
+        return jsonify({"ok": False, "error": "a and b must be integers"}), 400
+    try:
+        result = nt.extended_gcd(a, b)
+    except nt.NumberTheoryError as e:
+        return jsonify({"ok": False, "error": str(e)}), 400
     return jsonify({"ok": True, "result": result})
 
 
@@ -82,10 +91,16 @@ def api_crt():
     try:
         remainders = [int(x) for x in data.get("remainders", [])]
         moduli = [int(x) for x in data.get("moduli", [])]
+    except (TypeError, ValueError):
+        return jsonify({"ok": False, "error": "Remainders and moduli must be integers"}), 400
+    try:
         result = nt.chinese_remainder_theorem(remainders, moduli)
-        return jsonify({"ok": True, "result": result})
     except nt.NumberTheoryError as e:
+        # Bad input (mismatched lengths, non-positive modulus, etc.)
         return jsonify({"ok": False, "error": str(e)}), 400
+    # A domain "no solution exists" is a valid, well-explained result, not an
+    # input error, so it is still returned as ok:True with solvable:False.
+    return jsonify({"ok": True, "result": result})
 
 
 @numtheory_bp.route("/api/numtheory/totient", methods=["POST"])

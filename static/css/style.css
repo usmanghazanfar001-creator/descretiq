@@ -7,6 +7,8 @@
    ============================================================ */
 
 :root{
+  color-scheme: light;
+
   --paper:      #F6F3EC;
   --paper-raised:#FFFFFF;
   --ink:        #1C2541;
@@ -47,6 +49,8 @@
 }
 
 [data-theme="dark"]{
+  color-scheme: dark;
+
   --paper:      #14161F;
   --paper-raised:#1B1E2B;
   --ink:        #ECEAE2;
@@ -306,6 +310,54 @@ a:hover{ color: var(--accent); }
 }
 .form-control::placeholder{ color: var(--ink-soft); opacity:0.7; }
 
+/* Native <option> list styling: color-scheme (above) handles most
+   browsers, but Chrome/Edge on some platforms still need the option
+   elements themselves colored explicitly to avoid black-on-dark text. */
+.form-select option{
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+
+/* ---------- Tabs (Bootstrap .nav-tabs) ----------
+   Bootstrap ships this component with its own hardcoded default colors
+   (a mid-gray active-tab text, white-only active background) that are
+   never wired into this app's --ink/--paper variables. In dark mode
+   that left the active tab rendering dark/near-black text on a dark
+   surface -- most visibly on the Predicate Logic "Quantifier Evaluator"
+   tab. Restyled here using the same theme variables as everything else,
+   so the fix is global and applies to every .nav-tabs instance. */
+.nav-tabs{
+  border-bottom: 1px solid var(--rule);
+  gap: 0.2rem;
+}
+.nav-tabs .nav-link{
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  padding: 0.5rem 0.95rem;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.nav-tabs .nav-link:hover,
+.nav-tabs .nav-link:focus{
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-color: transparent;
+  text-decoration: none;
+}
+.nav-tabs .nav-link:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link{
+  background: var(--paper-raised);
+  color: var(--ink);
+  border-color: var(--rule) var(--rule) var(--paper-raised);
+  font-weight: 600;
+}
+
 .btn-accent{
   background: var(--accent);
   border: 1px solid var(--accent);
@@ -314,6 +366,12 @@ a:hover{ color: var(--accent); }
   border-radius: var(--radius);
 }
 .btn-accent:hover{ background:#963f12; border-color:#963f12; color:#fff; }
+.btn-accent:disabled, .btn-accent.disabled{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  opacity: 0.55;
+}
 
 .btn-outline-ledger{
   background: transparent;
@@ -391,6 +449,19 @@ footer.site-footer{
   font-size: 0.78rem;
   color: var(--ink-soft);
   text-align:center;
+}
+
+footer.site-footer .footer-links a{
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+footer.site-footer .footer-links a:hover{
+  color: var(--accent);
+  text-decoration: underline;
+}
+footer.site-footer .footer-sep{
+  margin: 0 0.5rem;
+  opacity: 0.5;
 }
 
 /* mobile */
