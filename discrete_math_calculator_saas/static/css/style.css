@@ -1,0 +1,485 @@
+/* ============================================================
+   Discrete Mathematics Calculator — "Proof Ledger" theme
+   A manuscript / index-card aesthetic: hairline rules, a small-caps
+   serif for structure, a warm paper background in light mode and a
+   deep ink background in dark mode, with a burnt-sienna accent used
+   sparingly for the "stamped" module numbers and active states.
+   ============================================================ */
+
+:root{
+  color-scheme: light;
+
+  --paper:      #F6F3EC;
+  --paper-raised:#FFFFFF;
+  --ink:        #1C2541;
+  --ink-soft:   #4B5065;
+  --rule:       #D9D3C4;
+  --accent:     #B5541B;
+  --accent-soft:#E7CDBB;
+  --teal:       #2E6F6E;
+  --teal-soft:  #D6E7E6;
+  --success:    #2E7D4F;
+  --danger:     #B23A3A;
+  --shadow:     0 1px 2px rgba(28,37,65,0.06), 0 6px 20px rgba(28,37,65,0.05);
+  --radius:     4px;
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Bootstrap's own theme-color variables, used by its utility classes
+     like .text-body-secondary, .text-muted, .text-secondary, .border,
+     .bg-body, etc. This app has its own [data-theme="dark"] system
+     above and never sets Bootstrap's built-in data-bs-theme attribute,
+     so Bootstrap's utility classes would otherwise stay locked to their
+     light-mode defaults even when the page is switched to dark mode --
+     making any text using .text-body-secondary etc. nearly invisible
+     against a dark card background. Mapping these onto this theme's own
+     variables keeps every Bootstrap utility class in sync with the
+     custom light/dark toggle everywhere across the app. */
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--paper);
+  --bs-secondary-color: var(--ink-soft);
+  --bs-tertiary-color: var(--ink-soft);
+  --bs-secondary-bg: var(--paper-raised);
+  --bs-tertiary-bg: var(--paper-raised);
+  --bs-border-color: var(--rule);
+  --bs-link-color: var(--accent);
+  --bs-link-hover-color: var(--accent);
+  --bs-heading-color: var(--ink);
+}
+
+[data-theme="dark"]{
+  color-scheme: dark;
+
+  --paper:      #14161F;
+  --paper-raised:#1B1E2B;
+  --ink:        #ECEAE2;
+  --ink-soft:   #A9AEC2;
+  --rule:       #33374A;
+  --accent:     #E08A4C;
+  --accent-soft:#3A2A20;
+  --teal:       #5FB8B6;
+  --teal-soft:  #1B2E2D;
+  --success:    #6FCF97;
+  --danger:     #E08080;
+  --shadow:     0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+
+  /* Same Bootstrap variable mapping as :root above -- redeclared here
+     because these all reference var(--ink)/var(--paper)/etc, and CSS
+     custom properties re-resolve those references against whichever
+     values are active in this [data-theme="dark"] scope. */
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--paper);
+  --bs-secondary-color: var(--ink-soft);
+  --bs-tertiary-color: var(--ink-soft);
+  --bs-secondary-bg: var(--paper-raised);
+  --bs-tertiary-bg: var(--paper-raised);
+  --bs-border-color: var(--rule);
+  --bs-link-color: var(--accent);
+  --bs-link-hover-color: var(--accent);
+  --bs-heading-color: var(--ink);
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  transition: background 0.25s ease, color 0.25s ease;
+  min-height: 100vh;
+}
+
+h1,h2,h3,h4,.font-display{
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.mono, code, .expr{ font-family: var(--font-mono); }
+
+a{ color: var(--teal); text-decoration: none; }
+a:hover{ color: var(--accent); }
+
+::selection{ background: var(--accent-soft); }
+
+/* ---------- Layout shell ---------- */
+.app-shell{ display:flex; min-height:100vh; }
+
+.sidebar{
+  width: 264px;
+  flex-shrink:0;
+  background: var(--paper-raised);
+  border-right: 1px solid var(--rule);
+  padding: 1.25rem 0;
+  position: sticky;
+  top:0;
+  height: 100vh;
+  overflow-y:auto;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-brand{
+  padding: 0 1.25rem 1rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0.75rem;
+}
+.sidebar-brand .eyebrow{
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.sidebar-brand h1{
+  font-size: 1.28rem;
+  margin: 0.15rem 0 0 0;
+  line-height:1.2;
+}
+
+.nav-section-label{
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 0.9rem 1.25rem 0.35rem 1.25rem;
+}
+
+.side-link{
+  display:flex; align-items:center; gap:0.6rem;
+  padding: 0.5rem 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  border-left: 3px solid transparent;
+}
+.side-link .num{
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  width: 1.4rem;
+}
+.side-link:hover{ background: var(--accent-soft); color: var(--ink); text-decoration:none; }
+.side-link.active{
+  border-left-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.main-col{ flex:1; min-width:0; display:flex; flex-direction:column; }
+
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  position: sticky; top:0; z-index: 20;
+}
+
+.topbar .search-box{
+  max-width: 340px; width:100%; position:relative;
+}
+.topbar input[type="search"]{
+  width:100%;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.75rem 0.4rem 2rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.topbar .search-box i{
+  position:absolute; left:0.6rem; top:50%; transform:translateY(-50%);
+  color: var(--ink-soft); font-size:0.85rem;
+}
+
+.theme-toggle{
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  border-radius: 999px;
+  width: 38px; height:38px;
+  display:flex; align-items:center; justify-content:center;
+  color: var(--ink);
+  cursor:pointer;
+}
+.theme-toggle:hover{ border-color: var(--accent); color: var(--accent); }
+
+.content{ padding: 1.75rem; flex:1; }
+
+/* ---------- Cards / ledger elements ---------- */
+.card-ledger{
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.module-card{
+  display:block;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  height:100%;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  position:relative;
+  overflow:hidden;
+}
+.module-card:hover{
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+  text-decoration:none;
+}
+.module-card .stamp{
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  border: 1px solid var(--accent-soft);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  display:inline-block;
+}
+.module-card h3{
+  font-size: 1.05rem;
+  margin: 0.6rem 0 0.3rem 0;
+  color: var(--ink);
+}
+.module-card p{ color: var(--ink-soft); font-size: 0.85rem; margin:0; }
+.module-card .bi{ color: var(--teal); font-size: 1.4rem; }
+
+.stat-tile{
+  background: var(--paper-raised);
+  border:1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  text-align:center;
+}
+.stat-tile .value{
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  color: var(--accent);
+  line-height:1;
+}
+.stat-tile .label{
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top:0.35rem;
+}
+
+.hero-panel{
+  background: linear-gradient(135deg, var(--paper-raised) 0%, var(--paper) 100%);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 2.2rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero-panel .eyebrow{
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero-panel h1{ font-size: 2.4rem; margin: 0.4rem 0 0.75rem 0; }
+.hero-panel p.lead{ color: var(--ink-soft); max-width: 640px; }
+
+/* ---------- Forms & buttons ---------- */
+.form-label{ font-size: 0.82rem; font-weight:600; color: var(--ink); }
+.form-control, .form-select{
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  border-radius: var(--radius);
+}
+.form-control:focus, .form-select:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--paper);
+  color: var(--ink);
+}
+.form-control::placeholder{ color: var(--ink-soft); opacity:0.7; }
+
+/* Native <option> list styling: color-scheme (above) handles most
+   browsers, but Chrome/Edge on some platforms still need the option
+   elements themselves colored explicitly to avoid black-on-dark text. */
+.form-select option{
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+
+/* ---------- Tabs (Bootstrap .nav-tabs) ----------
+   Bootstrap ships this component with its own hardcoded default colors
+   (a mid-gray active-tab text, white-only active background) that are
+   never wired into this app's --ink/--paper variables. In dark mode
+   that left the active tab rendering dark/near-black text on a dark
+   surface -- most visibly on the Predicate Logic "Quantifier Evaluator"
+   tab. Restyled here using the same theme variables as everything else,
+   so the fix is global and applies to every .nav-tabs instance. */
+.nav-tabs{
+  border-bottom: 1px solid var(--rule);
+  gap: 0.2rem;
+}
+.nav-tabs .nav-link{
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  padding: 0.5rem 0.95rem;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.nav-tabs .nav-link:hover,
+.nav-tabs .nav-link:focus{
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-color: transparent;
+  text-decoration: none;
+}
+.nav-tabs .nav-link:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link{
+  background: var(--paper-raised);
+  color: var(--ink);
+  border-color: var(--rule) var(--rule) var(--paper-raised);
+  font-weight: 600;
+}
+
+.btn-accent{
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+.btn-accent:hover{ background:#963f12; border-color:#963f12; color:#fff; }
+.btn-accent:disabled, .btn-accent.disabled{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  opacity: 0.55;
+}
+
+.btn-outline-ledger{
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  border-radius: var(--radius);
+}
+.btn-outline-ledger:hover{ border-color: var(--accent); color: var(--accent); }
+
+.btn-teal{
+  background: var(--teal);
+  border: 1px solid var(--teal);
+  color:#fff;
+  border-radius: var(--radius);
+}
+.btn-teal:hover{ opacity:0.9; color:#fff; }
+
+/* ---------- Result panels ---------- */
+.result-panel{
+  background: var(--paper);
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  margin-top: 1rem;
+}
+.result-panel .result-title{
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom:0.5rem;
+}
+
+.badge-true{ background: var(--success); color:#fff; }
+.badge-false{ background: var(--danger); color:#fff; }
+.badge-soft{ background: var(--teal-soft); color: var(--teal); }
+
+table.table-ledger{
+  width:100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+table.table-ledger th{
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--rule);
+  padding: 0.5rem 0.6rem;
+  text-align:left;
+}
+table.table-ledger td{
+  border-bottom: 1px solid var(--rule);
+  padding: 0.45rem 0.6rem;
+  font-family: var(--font-mono);
+}
+table.table-ledger tr:hover td{ background: var(--accent-soft); }
+
+.result-toolbar{ display:flex; gap:0.5rem; margin-top:0.75rem; flex-wrap:wrap; }
+.result-toolbar button{ font-size: 0.78rem; }
+
+.step-line{
+  border-left: 2px solid var(--rule);
+  padding-left: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+footer.site-footer{
+  border-top: 1px solid var(--rule);
+  padding: 1.25rem 1.75rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  text-align:center;
+}
+
+footer.site-footer .footer-links a{
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+footer.site-footer .footer-links a:hover{
+  color: var(--accent);
+  text-decoration: underline;
+}
+footer.site-footer .footer-sep{
+  margin: 0 0.5rem;
+  opacity: 0.5;
+}
+
+/* mobile */
+.sidebar-toggle{ display:none; }
+@media (max-width: 900px){
+  .sidebar{ position:fixed; left:0; z-index:40; transform: translateX(-100%); box-shadow: var(--shadow); }
+  .sidebar.open{ transform: translateX(0); }
+  .sidebar-toggle{ display:flex; }
+  .topbar .search-box{ max-width: 160px; }
+}
+
+/* animations */
+@keyframes fadeUp{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+.fade-up{ animation: fadeUp 0.4s ease both; }
+.fade-up:nth-child(2){ animation-delay: 0.04s; }
+.fade-up:nth-child(3){ animation-delay: 0.08s; }
+.fade-up:nth-child(4){ animation-delay: 0.12s; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; }
+}

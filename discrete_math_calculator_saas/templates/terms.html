@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Terms of Service &middot; Discrete Math Calculator{% endblock %}
+{% block content %}
+<div class="card-ledger p-4" style="max-width:760px; margin:0 auto;">
+  <h1 style="font-size:1.5rem;"><i class="bi bi-file-earmark-text"></i> Terms of Service</h1>
+  <p class="text-body-secondary" style="font-size:0.8rem;">Last updated: September 7, 2026</p>
+
+  <div style="font-size:0.92rem; line-height:1.7;">
+    <p>
+      These Terms of Service ("Terms") govern your access to and use of Discrete Math Calculator
+      (the "Service"), operated by Discrete Math Calculator ("we", "us", "our"). By creating an
+      account or using the Service, you agree to these Terms. If you do not agree, please do not
+      use the Service.
+    </p>
+
+    <h2 style="font-size:1.1rem;">1. The Service</h2>
+    <p>
+      Discrete Math Calculator provides interactive calculators, step-by-step solvers, quizzes,
+      practice problems, and an AI tutor covering topics in discrete mathematics. Some features are
+      available on a Free plan; others require a paid subscription (Student, Annual, or Pro AI, as
+      described on our <a href="{{ url_for('billing.pricing') }}">Pricing</a> page).
+    </p>
+
+    <h2 style="font-size:1.1rem;">2. Accounts</h2>
+    <p>
+      You must provide accurate information when creating an account and are responsible for
+      safeguarding your login credentials and for all activity under your account. You must be at
+      least 13 years old (or the minimum age required in your jurisdiction) to create an account.
+    </p>
+
+    <h2 style="font-size:1.1rem;">3. Subscriptions &amp; Billing</h2>
+    <p>
+      Paid plans renew automatically at the interval shown at checkout (monthly or annually) until
+      cancelled. Payments are processed by Paddle.com Market Limited, our payment provider and
+      Merchant of Record, who is the seller of record for all purchases and handles applicable
+      sales tax/VAT. You can cancel a subscription at any time from your Account page; cancellation
+      takes effect at the end of the current billing period. See our
+      <a href="{{ url_for('legal.refund_policy') }}">Refund Policy</a> for details on refunds.
+    </p>
+
+    <h2 style="font-size:1.1rem;">4. Acceptable Use</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>Use the Service for any unlawful purpose or in violation of these Terms;</li>
+      <li>Attempt to gain unauthorized access to the Service, other accounts, or our systems;</li>
+      <li>Scrape, reverse-engineer, or resell the Service or its content without permission;</li>
+      <li>Interfere with or disrupt the integrity or performance of the Service.</li>
+    </ul>
+
+    <h2 style="font-size:1.1rem;">5. AI Tutor</h2>
+    <p>
+      The AI Tutor feature generates explanations using an AI model. While we aim for accuracy,
+      AI-generated responses may occasionally be incomplete or incorrect. Always verify important
+      results, especially for graded coursework or exams.
+    </p>
+
+    <h2 style="font-size:1.1rem;">6. Intellectual Property</h2>
+    <p>
+      The Service, including its software, design, and original content, is owned by us or our
+      licensors and is protected by intellectual property laws. Your calculation history and
+      account data remain yours; we do not claim ownership over problems you submit.
+    </p>
+
+    <h2 style="font-size:1.1rem;">7. Disclaimer &amp; Limitation of Liability</h2>
+    <p>
+      The Service is provided "as is" without warranties of any kind. To the maximum extent
+      permitted by law, we are not liable for any indirect, incidental, or consequential damages
+      arising from your use of the Service, including reliance on calculated results for academic
+      or professional purposes.
+    </p>
+
+    <h2 style="font-size:1.1rem;">8. Termination</h2>
+    <p>
+      We may suspend or terminate access to the Service for violations of these Terms. You may
+      stop using the Service and delete your account at any time.
+    </p>
+
+    <h2 style="font-size:1.1rem;">9. Changes to These Terms</h2>
+    <p>
+      We may update these Terms from time to time. Continued use of the Service after changes take
+      effect constitutes acceptance of the revised Terms.
+    </p>
+
+    <h2 style="font-size:1.1rem;">10. Contact</h2>
+    <p>
+      Questions about these Terms can be sent to
+      <a href="mailto:support@discretiq.app">support@discretiq.app</a>.
+    </p>
+  </div>
+</div>
+{% endblock %}

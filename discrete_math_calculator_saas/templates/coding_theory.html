@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Coding Theory &middot; Discrete Math Calculator{% endblock %}
+{% block content %}
+
+<div class="mb-3">
+  <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 20</span>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Coding Theory</h1>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Hamming Distance</h3>
+      <form id="hdForm" class="d-flex gap-2 mt-1">
+        <input type="text" class="form-control mono" id="hd_a" value="101100" placeholder="binary string A">
+        <input type="text" class="form-control mono" id="hd_b" value="101010" placeholder="binary string B">
+        <button class="btn btn-accent">Go</button>
+      </form>
+      <div class="result-panel" id="hdResult"></div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Even Parity Bit</h3>
+      <form id="parForm" class="d-flex gap-2 mt-1">
+        <input type="text" class="form-control mono" id="par_bits" value="1011" placeholder="binary data">
+        <button class="btn btn-accent">Add Parity</button>
+      </form>
+      <div class="result-panel" id="parResult"></div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Hamming(7,4) Encode</h3>
+      <p class="text-body-secondary" style="font-size:0.78rem;">Encodes 4 data bits into a 7-bit error-correcting codeword.</p>
+      <form id="hencForm" class="d-flex gap-2 mt-1">
+        <input type="text" class="form-control mono" id="henc_data" value="1011" placeholder="4 data bits" maxlength="4">
+        <button class="btn btn-accent">Encode</button>
+      </form>
+      <div class="result-panel" id="hencResult"></div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Hamming(7,4) Decode &amp; Correct</h3>
+      <p class="text-body-secondary" style="font-size:0.78rem;">Detects and corrects a single-bit error in a 7-bit codeword.</p>
+      <form id="hdecForm" class="d-flex gap-2 mt-1">
+        <input type="text" class="form-control mono" id="hdec_codeword" value="0110011" placeholder="7-bit codeword" maxlength="7">
+        <button class="btn btn-accent">Decode</button>
+      </form>
+      <div class="result-panel" id="hdecResult"></div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block extra_scripts %}
+<script>
+async function runCoding(panelId, payload, title, render) {
+  const panel = document.getElementById(panelId);
+  panel.innerHTML = '<span class="text-body-secondary">Computing...</span>';
+  const {status, data} = await postJSON('/api/coding/compute', {...payload, username: getUsername()});
+  if (!data.ok) { panel.innerHTML = `<div class="alert alert-danger py-2 mb-0">${data.error}</div>`; return; }
+  let html = resultToolbarHTML(panelId, title);
+  html += render(data.result);
+  panel.innerHTML = html;
+}
+
+document.getElementById('hdForm').addEventListener('submit', e => { e.preventDefault();
+  runCoding('hdResult', {operation:'hamming_distance', a: document.getElementById('hd_a').value, b: document.getElementById('hd_b').value},
+    'Hamming Distance', r => `<p class="mono" style="font-size:1.1rem;">Distance = ${r.distance}</p><p style="font-size:0.85rem;">Differs at positions: ${r.diff_positions.join(', ') || 'none'}</p>`);
+});
+
+document.getElementById('parForm').addEventListener('submit', e => { e.preventDefault();
+  runCoding('parResult', {operation:'parity_encode', bits: document.getElementById('par_bits').value},
+    'Parity Bit', r => `<p class="mono" style="font-size:1.1rem;">Codeword: ${r.codeword}</p><ol style="font-size:0.82rem;">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`);
+});
+
+document.getElementById('hencForm').addEventListener('submit', e => { e.preventDefault();
+  runCoding('hencResult', {operation:'hamming74_encode', data: document.getElementById('henc_data').value},
+    'Hamming(7,4) Encode', r => `<p class="mono" style="font-size:1.1rem;">Codeword: ${r.codeword}</p><ol style="font-size:0.82rem;">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`);
+});
+
+document.getElementById('hdecForm').addEventListener('submit', e => { e.preventDefault();
+  runCoding('hdecResult', {operation:'hamming74_decode', codeword: document.getElementById('hdec_codeword').value},
+    'Hamming(7,4) Decode', r => `<p>${r.error_position === 0 ? 'No error detected.' : `Error at position <strong>${r.error_position}</strong> \u2014 corrected.`}</p>
+      <p class="mono">Corrected codeword: ${r.corrected_codeword}<br>Data bits: ${r.data_bits}</p>
+      <ol style="font-size:0.82rem;">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`);
+});
+</script>
+{% endblock %}

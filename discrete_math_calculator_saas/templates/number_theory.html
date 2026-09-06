@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+{% block title %}Number Theory &middot; Discrete Math Calculator{% endblock %}
+{% block content %}
+
+<div class="mb-3">
+  <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 07</span>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Number Theory</h1>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6 col-lg-4">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Prime Checker</h3>
+      <form id="primeForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="primeN" value="97">
+        <button class="btn btn-accent">Check</button>
+      </form>
+      <div class="result-panel" id="primeResult"></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Prime Factorization</h3>
+      <form id="factorForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="factorN" value="360">
+        <button class="btn btn-accent">Factorize</button>
+      </form>
+      <div class="result-panel" id="factorResult"></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">GCD (Euclidean Algorithm)</h3>
+      <form id="gcdForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="gcdA" value="252" placeholder="a">
+        <input type="number" class="form-control mono" id="gcdB" value="105" placeholder="b">
+        <button class="btn btn-accent">Go</button>
+      </form>
+      <div class="result-panel" id="gcdResult"></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-8">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">GCD as a Linear Combination</h3>
+      <p class="text-body-secondary" style="font-size:0.8rem;">Finds x, y such that ax + by = gcd(a,b) (B&eacute;zout's identity), via the Extended Euclidean Algorithm. Works for zero, negative, and equal inputs.</p>
+      <form id="bezoutForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="bezoutA" value="252" placeholder="a">
+        <input type="number" class="form-control mono" id="bezoutB" value="105" placeholder="b">
+        <button class="btn btn-accent">Go</button>
+      </form>
+      <div class="result-panel" id="bezoutResult"></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">LCM</h3>
+      <form id="lcmForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="lcmA" value="12" placeholder="a">
+        <input type="number" class="form-control mono" id="lcmB" value="18" placeholder="b">
+        <button class="btn btn-accent">Go</button>
+      </form>
+      <div class="result-panel" id="lcmResult"></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Extended Euclidean Algorithm</h3>
+      <form id="extForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="extA" value="240" placeholder="a">
+        <input type="number" class="form-control mono" id="extB" value="46" placeholder="b">
+        <button class="btn btn-accent">Go</button>
+      </form>
+      <div class="result-panel" id="extResult"></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Modular Inverse</h3>
+      <form id="invForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="invA" value="3" placeholder="a">
+        <input type="number" class="form-control mono" id="invM" value="7" placeholder="m">
+        <button class="btn btn-accent">Go</button>
+      </form>
+      <div class="result-panel" id="invResult"></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Congruence Check</h3>
+      <form id="congForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="congA" value="17" placeholder="a">
+        <input type="number" class="form-control mono" id="congB" value="5" placeholder="b">
+        <input type="number" class="form-control mono" id="congM" value="6" placeholder="m">
+        <button class="btn btn-accent">Go</button>
+      </form>
+      <div class="result-panel" id="congResult"></div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Chinese Remainder Theorem</h3>
+      <p class="text-body-secondary" style="font-size:0.8rem;">
+        Solve a system x &equiv; a<sub>i</sub> (mod m<sub>i</sub>). Add as many congruences as you need.
+        Supports both pairwise coprime moduli and non-coprime moduli (when a solution exists).
+      </p>
+      <form id="crtForm" class="mt-2">
+        <div id="crtRows" class="d-flex flex-column gap-2"></div>
+        <div class="d-flex gap-2 mt-2">
+          <button type="button" class="btn btn-outline-ledger" id="crtAddRow"><i class="bi bi-plus-lg"></i> Add congruence</button>
+          <button type="submit" class="btn btn-accent">Solve</button>
+        </div>
+      </form>
+      <div class="result-panel" id="crtResult"></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Euler's Totient &phi;(n)</h3>
+      <form id="totientForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="totientN" value="36">
+        <button class="btn btn-accent">Go</button>
+      </form>
+      <div class="result-panel" id="totientResult"></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Fermat's Little Theorem</h3>
+      <p class="text-body-secondary" style="font-size:0.8rem;">Verifies a<sup>p-1</sup> &equiv; 1 (mod p) for prime p.</p>
+      <form id="fermatForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="fermatA" value="7" placeholder="a">
+        <input type="number" class="form-control mono" id="fermatP" value="13" placeholder="p (prime)">
+        <button class="btn btn-accent">Verify</button>
+      </form>
+      <div class="result-panel" id="fermatResult"></div>
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <div class="card-ledger p-3">
+      <h3 style="font-size:1rem;">Euler's Theorem</h3>
+      <p class="text-body-secondary" style="font-size:0.8rem;">Verifies a<sup>&phi;(n)</sup> &equiv; 1 (mod n) for gcd(a,n)=1.</p>
+      <form id="eulerThmForm" class="d-flex gap-2 mt-2">
+        <input type="number" class="form-control mono" id="eulerA" value="7" placeholder="a">
+        <input type="number" class="form-control mono" id="eulerN" value="12" placeholder="n">
+        <button class="btn btn-accent">Verify</button>
+      </form>
+      <div class="result-panel" id="eulerThmResult"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+async function handleSimple(formId, url, buildBody, resultId, formatFn){
+  document.getElementById(formId).addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const panel = document.getElementById(resultId);
+    const {status, data} = await postJSON(url, buildBody());
+    if (status !== 200) { panel.innerHTML = `<div class="text-danger">${data.error}</div>`; return; }
+    panel.innerHTML = formatFn(data.result);
+  });
+}
+
+handleSimple('primeForm', '/api/numtheory/prime',
+  () => ({n: document.getElementById('primeN').value}),
+  'primeResult', (r) => `${r.n} is ${boolBadge(r.is_prime)} ${r.is_prime ? 'prime' : 'not prime'}`);
+
+handleSimple('factorForm', '/api/numtheory/factorize',
+  () => ({n: document.getElementById('factorN').value}),
+  'factorResult', (r) => `<span class="mono">${r.n} = ${r.factorization_str}</span>`);
+
+handleSimple('gcdForm', '/api/numtheory/gcd',
+  () => ({a: document.getElementById('gcdA').value, b: document.getElementById('gcdB').value}),
+  'gcdResult', (r) => {
+    let html = `<div>gcd = <b>${r.gcd}</b></div>`;
+    r.steps.forEach(s => html += `<div class="step-line">${s.eq}</div>`);
+    return html;
+  });
+
+function renderExtendedGcd(r){
+  let html = '';
+  if (r.used_absolute_values) {
+    html += `<div class="text-body-secondary" style="font-size:0.72rem; margin-bottom:0.5rem;">Using |a| and |b| for the algorithm steps (remainders are conventionally non-negative); the coefficients below are adjusted back for the original signs.</div>`;
+  }
+  html += `<div class="result-title">Euclidean Algorithm</div>`;
+  if (r.division_steps.length) {
+    r.division_steps.forEach(s => html += `<div class="step-line mono">${s.eq}</div>`);
+  }
+  html += `<div class="mt-2" style="font-size:0.88rem;">GCD = <b>${r.gcd}</b></div>`;
+  if (r.trivial) {
+    html += `<div class="text-body-secondary" style="font-size:0.78rem; margin-top:0.4rem;">${r.trivial_note}</div>`;
+  } else {
+    html += `<div class="result-title mt-3">Back Substitution</div>`;
+    r.back_substitution_lines.forEach(line => html += `<div class="step-line mono">${line}</div>`);
+  }
+  html += `<div class="result-title mt-3">Linear Combination</div>`;
+  html += `<div class="step-line mono">${r.linear_combination}</div>`;
+  html += `<div class="mt-2" style="font-size:0.88rem;">GCD = <b>${r.gcd}</b>, x = <b>${r.x}</b>, y = <b>${r.y}</b></div>`;
+  html += `<div class="text-body-secondary" style="font-size:0.75rem; margin-top:0.35rem;">Check: ${r.verification}</div>`;
+  return html;
+}
+
+handleSimple('bezoutForm', '/api/numtheory/extended-euclidean',
+  () => ({a: document.getElementById('bezoutA').value, b: document.getElementById('bezoutB').value}),
+  'bezoutResult', renderExtendedGcd);
+
+handleSimple('lcmForm', '/api/numtheory/lcm',
+  () => ({a: document.getElementById('lcmA').value, b: document.getElementById('lcmB').value}),
+  'lcmResult', (r) => `<span class="mono">lcm(${r.a}, ${r.b}) = ${r.lcm}</span>`);
+
+handleSimple('extForm', '/api/numtheory/extended-euclidean',
+  () => ({a: document.getElementById('extA').value, b: document.getElementById('extB').value}),
+  'extResult', renderExtendedGcd);
+
+handleSimple('invForm', '/api/numtheory/modular-inverse',
+  () => ({a: document.getElementById('invA').value, m: document.getElementById('invM').value}),
+  'invResult', (r) => `<div class="mono">${r.a}\u207b\u00b9 mod ${r.m} = ${r.inverse}</div><div style="font-size:0.8rem;">${r.check}</div>`);
+
+handleSimple('congForm', '/api/numtheory/congruence',
+  () => ({a: document.getElementById('congA').value, b: document.getElementById('congB').value, m: document.getElementById('congM').value}),
+  'congResult', (r) => `${boolBadge(r.congruent)} <div style="font-size:0.8rem;">${r.explanation}</div>`);
+
+function addCrtRow(a, m){
+  const rows = document.getElementById('crtRows');
+  const row = document.createElement('div');
+  row.className = 'd-flex gap-2 align-items-center crt-row';
+  row.innerHTML = `
+    <span class="mono" style="font-size:0.85rem;">x &equiv;</span>
+    <input type="number" class="form-control mono crt-a" placeholder="a" value="${a ?? ''}" style="max-width:100px;">
+    <span class="mono" style="font-size:0.85rem;">(mod</span>
+    <input type="number" class="form-control mono crt-m" placeholder="m" value="${m ?? ''}" style="max-width:100px;">
+    <span class="mono" style="font-size:0.85rem;">)</span>
+    <button type="button" class="btn btn-outline-ledger btn-sm crt-remove" title="Remove"><i class="bi bi-x-lg"></i></button>
+  `;
+  row.querySelector('.crt-remove').addEventListener('click', () => {
+    if (rows.children.length > 1) row.remove();
+  });
+  rows.appendChild(row);
+}
+[[2,3],[3,5],[2,7]].forEach(([a,m]) => addCrtRow(a,m));
+document.getElementById('crtAddRow').addEventListener('click', () => addCrtRow());
+
+function renderCrt(r){
+  let html = '';
+  if (r.normalized && r.normalized.some(n => n.was_normalized)) {
+    const norms = r.normalized.filter(n => n.was_normalized)
+      .map(n => `${n.original_a} \u2192 ${n.a} (mod ${n.m})`).join(', ');
+    html += `<div class="text-body-secondary" style="font-size:0.72rem; margin-bottom:0.6rem;">Normalized negative remainders: ${norms}</div>`;
+  }
+  if (!r.solvable) {
+    html += `<span class="badge badge-false">NO SOLUTION</span>`;
+    html += `<div class="mono mt-2" style="white-space:pre-wrap; font-size:0.82rem;">${r.reason}</div>`;
+    if (r.steps && r.steps.length) {
+      html += `<div class="result-title mt-3">Steps</div>`;
+      r.steps.forEach(s => html += `<div class="step-line" style="white-space:pre-wrap; font-size:0.8rem;">${s}</div>`);
+    }
+    return html;
+  }
+  html += `<div class="text-body-secondary" style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em;">Method: ${r.method}</div>`;
+  html += `<div class="result-title mt-2">Steps</div>`;
+  r.steps.forEach(s => html += `<div class="step-line" style="white-space:pre-wrap; font-size:0.8rem;">${s}</div>`);
+  html += `<div class="mt-3 mono" style="font-size:0.95rem;">${r.explanation}</div>`;
+  html += `<div style="font-size:0.85rem;">Smallest non-negative solution = <b>${r.solution}</b></div>`;
+  html += `<div style="font-size:0.85rem;">Combined modulus = <b>${r.modulus}</b></div>`;
+  html += `<div class="mono mt-2" style="font-size:0.85rem;">General Solution: ${r.general_solution}</div>`;
+  return html;
+}
+
+document.getElementById('crtForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const panel = document.getElementById('crtResult');
+  const remainders = Array.from(document.querySelectorAll('.crt-a')).map(i => i.value);
+  const moduli = Array.from(document.querySelectorAll('.crt-m')).map(i => i.value);
+  const {status, data} = await postJSON('/api/numtheory/crt', {remainders, moduli});
+  if (status !== 200) { panel.innerHTML = `<div class="text-danger">${data.error}</div>`; return; }
+  panel.innerHTML = renderCrt(data.result);
+});
+
+handleSimple('totientForm', '/api/numtheory/totient',
+  () => ({n: document.getElementById('totientN').value}),
+  'totientResult', (r) => {
+    let html = `<div class="mono">\u03c6(${r.n}) = <b>${r.phi}</b></div>`;
+    r.steps.forEach(s => html += `<div class="step-line">${s}</div>`);
+    return html;
+  });
+
+handleSimple('fermatForm', '/api/numtheory/fermat',
+  () => ({a: document.getElementById('fermatA').value, p: document.getElementById('fermatP').value}),
+  'fermatResult', (r) => {
+    let html = `<div class="mono">${r.statement}</div><div>${boolBadge(r.holds)} ${r.holds ? 'Theorem holds' : 'Does not hold'}</div>`;
+    r.steps.forEach(s => html += `<div class="step-line" style="font-size:0.78rem;">${s}</div>`);
+    return html;
+  });
+
+handleSimple('eulerThmForm', '/api/numtheory/euler-theorem',
+  () => ({a: document.getElementById('eulerA').value, n: document.getElementById('eulerN').value}),
+  'eulerThmResult', (r) => {
+    let html = `<div class="mono">${r.statement}</div><div>${boolBadge(r.holds)} ${r.holds ? 'Theorem holds' : 'Does not hold'}</div>`;
+    html += `<div class="step-line" style="font-size:0.78rem;">\u03c6(${r.n}) = ${r.phi_n}</div>`;
+    r.steps.forEach(s => html += `<div class="step-line" style="font-size:0.78rem;">${s}</div>`);
+    return html;
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block title %}Predicate Logic &middot; Discrete Math Calculator{% endblock %}
+{% block content %}
+
+<div class="mb-3">
+  <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 02</span>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Predicate Logic</h1>
+  <p class="text-body-secondary" style="font-size:0.9rem;">
+    Write predicates as Python-style boolean expressions in a variable, e.g. <code class="mono">x % 2 == 0</code>,
+    over a finite domain like <code class="mono">1,2,3,4,5</code> or <code class="mono">1..20</code>.
+  </p>
+</div>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-quant">Quantifier Evaluator</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-nested">Nested Quantifiers</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-negate">Negation</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-translate">Translation Examples</button></li>
+</ul>
+
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="tab-quant">
+    <div class="card-ledger p-4">
+      <form id="quantForm">
+        <div class="row g-2">
+          <div class="col-md-3">
+            <label class="form-label">Quantifier</label>
+            <select class="form-select" id="quantType">
+              <option value="forall">&forall; Universal</option>
+              <option value="exists">&exist; Existential</option>
+              <option value="exists!">&exist;! Unique Existential</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Variable</label>
+            <input type="text" class="form-control mono" id="quantVar" value="x">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Domain</label>
+            <input type="text" class="form-control mono" id="quantDomain" placeholder="1..10" value="1..10">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Predicate P(x)</label>
+            <input type="text" class="form-control mono" id="quantPredicate" placeholder="x % 2 == 0" value="x % 2 == 0">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play"></i> Evaluate</button>
+        <button type="button" class="btn btn-outline-ledger mt-3" onclick="resetForm('quantForm','quantResult')">Reset</button>
+      </form>
+      <div class="result-panel" id="quantResult"></div>
+    </div>
+  </div>
+
+  <div class="tab-pane fade" id="tab-nested">
+    <div class="card-ledger p-4">
+      <form id="nestedForm">
+        <div class="row g-2">
+          <div class="col-md-2">
+            <label class="form-label">Outer Q</label>
+            <select class="form-select" id="outerQ">
+              <option value="forall">&forall;</option><option value="exists">&exist;</option><option value="exists!">&exist;!</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Outer Var</label>
+            <input type="text" class="form-control mono" id="outerVar" value="x">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Outer Domain</label>
+            <input type="text" class="form-control mono" id="outerDomain" value="1..5">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Inner Q</label>
+            <select class="form-select" id="innerQ">
+              <option value="exists">&exist;</option><option value="forall">&forall;</option><option value="exists!">&exist;!</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Inner Var</label>
+            <input type="text" class="form-control mono" id="innerVar" value="y">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Inner Domain</label>
+            <input type="text" class="form-control mono" id="innerDomain" value="1..5">
+          </div>
+        </div>
+        <label class="form-label mt-2">Predicate P(x, y)</label>
+        <input type="text" class="form-control mono" id="nestedPredicate" value="x + y == 6">
+        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-diagram-2"></i> Evaluate Nested Statement</button>
+        <button type="button" class="btn btn-outline-ledger mt-3" onclick="resetForm('nestedForm','nestedResult')">Reset</button>
+      </form>
+      <div class="result-panel" id="nestedResult"></div>
+    </div>
+  </div>
+
+  <div class="tab-pane fade" id="tab-negate">
+    <div class="card-ledger p-4">
+      <form id="negateForm">
+        <div class="row g-2">
+          <div class="col-md-3">
+            <label class="form-label">Quantifier</label>
+            <select class="form-select" id="negQuantType">
+              <option value="forall">&forall; Universal</option>
+              <option value="exists">&exist; Existential</option>
+              <option value="exists!">&exist;! Unique Existential</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Variable</label>
+            <input type="text" class="form-control mono" id="negVar" value="x">
+          </div>
+          <div class="col-md-7">
+            <label class="form-label">Predicate P(x)</label>
+            <input type="text" class="form-control mono" id="negPredicate" placeholder="e.g. x is prime" value="x % 2 == 0">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-dash-circle"></i> Negate</button>
+      </form>
+      <div class="result-panel" id="negateResult"></div>
+    </div>
+  </div>
+
+  <div class="tab-pane fade" id="tab-translate">
+    <div class="card-ledger p-4">
+      <div id="translationList" class="text-body-secondary">Loading examples...</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById('quantForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const panel = document.getElementById('quantResult');
+  panel.innerHTML = '<span class="text-body-secondary">Computing...</span>';
+  const {status, data} = await postJSON('/api/predicate/quantifier', {
+    quantifier: document.getElementById('quantType').value,
+    variable: document.getElementById('quantVar').value,
+    domain: document.getElementById('quantDomain').value,
+    predicate: document.getElementById('quantPredicate').value,
+    username: getUsername()
+  });
+  if (status !== 200) { panel.innerHTML = `<div class="text-danger">${data.error}</div>`; return; }
+  const r = data.result;
+  let html = `<div id="quantContent">
+    <div class="result-title">Result</div>
+    ${boolBadge(r.truth_value)}
+    <p class="mt-2">Domain: <span class="mono">{${r.domain.join(', ')}}</span></p>
+    <p>Satisfying values: <span class="mono">{${r.satisfying_values.join(', ')}}</span></p>
+    ${r.witness !== null ? `<p>Witness: <span class="mono">${r.witness}</span></p>` : ''}
+  </div>`;
+  panel.innerHTML = html;
+  panel.insertAdjacentHTML('beforeend', resultToolbarHTML('quantContent', 'Quantifier Evaluation'));
+});
+
+document.getElementById('nestedForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const panel = document.getElementById('nestedResult');
+  panel.innerHTML = '<span class="text-body-secondary">Computing...</span>';
+  const {status, data} = await postJSON('/api/predicate/nested', {
+    outer_q: document.getElementById('outerQ').value,
+    outer_var: document.getElementById('outerVar').value,
+    outer_domain: document.getElementById('outerDomain').value,
+    inner_q: document.getElementById('innerQ').value,
+    inner_var: document.getElementById('innerVar').value,
+    inner_domain: document.getElementById('innerDomain').value,
+    predicate: document.getElementById('nestedPredicate').value
+  });
+  if (status !== 200) { panel.innerHTML = `<div class="text-danger">${data.error}</div>`; return; }
+  const r = data.result;
+  let html = `<div id="nestedContent">
+    <div class="result-title">Statement</div><p class="mono">${r.statement}</p>
+    <div class="result-title">Result</div>${boolBadge(r.truth_value)}
+    <div class="table-responsive mt-2"><table class="table-ledger"><thead><tr><th>Outer value</th><th>Satisfying inner values</th><th>Inner truth</th></tr></thead><tbody>`;
+  r.detail.forEach(d => {
+    const key = Object.keys(d)[0];
+    html += `<tr><td>${d[key]}</td><td>{${d.satisfying_inner.join(', ')}}</td><td>${boolBadge(d.inner_truth)}</td></tr>`;
+  });
+  html += `</tbody></table></div></div>`;
+  panel.innerHTML = html;
+  panel.insertAdjacentHTML('beforeend', resultToolbarHTML('nestedContent', 'Nested Quantifiers'));
+});
+
+document.getElementById('negateForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const panel = document.getElementById('negateResult');
+  const {status, data} = await postJSON('/api/predicate/negate', {
+    quantifier: document.getElementById('negQuantType').value,
+    variable: document.getElementById('negVar').value,
+    predicate: document.getElementById('negPredicate').value
+  });
+  if (status !== 200) { panel.innerHTML = `<div class="text-danger">${data.error}</div>`; return; }
+  panel.innerHTML = `<div class="result-title">Negation</div><p class="mono">${data.negation}</p>`;
+});
+
+(async () => {
+  const res = await fetch('/api/predicate/translations');
+  const examples = await res.json();
+  document.getElementById('translationList').innerHTML = examples.map(ex => `
+    <div class="mb-3 pb-2" style="border-bottom:1px solid var(--rule);">
+      <div style="font-size:0.85rem;">${ex.english}</div>
+      <div class="mono" style="color:var(--teal); font-size:0.9rem;">${ex.formal}</div>
+    </div>`).join('');
+})();
+</script>
+{% endblock %}
