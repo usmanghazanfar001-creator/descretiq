@@ -155,7 +155,6 @@ CREATE TABLE IF NOT EXISTS usage_daily (
     user_id INTEGER NOT NULL,
     day TEXT NOT NULL,
     calculation_count INTEGER DEFAULT 0,
-    ai_request_count INTEGER DEFAULT 0,
     PRIMARY KEY (user_id, day)
 );
 """
@@ -221,7 +220,6 @@ CREATE TABLE IF NOT EXISTS usage_daily (
     user_id INTEGER NOT NULL,
     day TEXT NOT NULL,
     calculation_count INTEGER DEFAULT 0,
-    ai_request_count INTEGER DEFAULT 0,
     PRIMARY KEY (user_id, day)
 );
 """
@@ -405,9 +403,9 @@ def verify_login(username, password):
 
 
 # ---------------------------------------------------------------------------
-# Daily usage tracking. This is now purely informational (shown on the
-# account page) and used for the AI Tutor's flat cost-control cap — there
-# are no paid plans or calculation limits anymore.
+# Daily usage tracking. Purely informational now (there are no paid plans
+# or calculation limits) -- kept so calculation counts can still be shown
+# or reported on later if useful.
 # ---------------------------------------------------------------------------
 
 def _today():
@@ -422,18 +420,17 @@ def get_usage_today(user_id):
     conn.close()
     if row:
         return dict(row)
-    return {"user_id": user_id, "day": _today(), "calculation_count": 0, "ai_request_count": 0}
+    return {"user_id": user_id, "day": _today(), "calculation_count": 0}
 
 
-def increment_usage(user_id, calculations=0, ai_requests=0):
+def increment_usage(user_id, calculations=0):
     conn = get_connection()
     conn.execute(
-        "INSERT INTO usage_daily (user_id, day, calculation_count, ai_request_count) "
-        "VALUES (?, ?, ?, ?) "
+        "INSERT INTO usage_daily (user_id, day, calculation_count) "
+        "VALUES (?, ?, ?) "
         "ON CONFLICT(user_id, day) DO UPDATE SET "
-        "calculation_count = usage_daily.calculation_count + excluded.calculation_count, "
-        "ai_request_count = usage_daily.ai_request_count + excluded.ai_request_count",
-        (user_id, _today(), calculations, ai_requests)
+        "calculation_count = usage_daily.calculation_count + excluded.calculation_count",
+        (user_id, _today(), calculations)
     )
     conn.commit()
     conn.close()

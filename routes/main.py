@@ -49,8 +49,6 @@ MODULES = [
      "desc": "Timed quizzes with scoring and leaderboard.", "num": "21"},
     {"slug": "practice", "title": "Practice", "icon": "bi-pencil-square",
      "desc": "Random problems with hints and solutions.", "num": "22"},
-    {"slug": "tutor", "title": "AI Tutor", "icon": "bi-robot",
-     "desc": "Ask any discrete math question; verified answers where possible, AI explanations always.", "num": "23"},
 ]
 
 TEAM = [

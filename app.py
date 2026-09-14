@@ -14,7 +14,7 @@ import database as db
 
 # Load a local .env file if python-dotenv is installed and one is present.
 # Never required in production — real deployments should set real
-# environment variables (secret key, Anthropic API key, etc.) through the
+# environment variables (secret key, database URL, etc.) through the
 # host's config, not a checked-in file.
 try:
     from dotenv import load_dotenv
@@ -46,7 +46,6 @@ from routes.practice import practice_bp
 from routes.admin import admin_bp
 from routes.export import export_bp
 from routes.auth import auth_bp
-from routes.tutor import tutor_bp
 
 
 def create_app():
@@ -81,7 +80,6 @@ def create_app():
     app.register_blueprint(admin_bp)
     app.register_blueprint(export_bp)
     app.register_blueprint(auth_bp)
-    app.register_blueprint(tutor_bp)
 
     @app.context_processor
     def inject_globals():

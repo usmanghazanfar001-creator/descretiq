@@ -32,13 +32,12 @@ practice-problem generator, and an admin panel — built with **Flask**,
   full solutions, filterable by topic and difficulty.
 - **Admin Panel**: add/remove quiz questions and practice problems, manage
   users, and review quiz results (login: `admin` / `admin123`).
-- **AI Discrete Math Tutor**: free for any logged-in user (see setup below).
 - **Extras**: dark/light mode, global module search, calculation history log,
   PDF export, print, and copy-to-clipboard on results.
 
-Every module — including Quiz, Practice, PDF export, and the AI Tutor — is
-free for any logged-in user. There are no paid plans; the app is monetized
-through Google AdSense instead.
+Every module — including Quiz, Practice, and PDF export — is free for any
+logged-in user. There are no paid plans; the app is monetized through
+Google AdSense instead.
 
 ## Project Structure
 
@@ -95,27 +94,6 @@ Then open **http://127.0.0.1:5000** in your browser. The SQLite database
 and seed data (sample quiz questions, practice problems, and the default
 admin account) are created automatically on first run.
 
-### AI Tutor setup (optional)
-
-The AI Discrete Math Tutor (`/tutor`) needs an Anthropic API key and is
-free for any logged-in user. Without a key, the rest of the app works
-normally and the tutor page just returns a clear "not configured" error
-instead of a stack trace.
-
-```bash
-ANTHROPIC_API_KEY=sk-ant-...          # required for the tutor to answer
-ANTHROPIC_MODEL=claude-sonnet-5       # optional, defaults to claude-sonnet-5
-AI_DAILY_REQUEST_LIMIT=50             # optional, a flat per-user cost-control cap (not a paid-plan limit)
-```
-
-The tutor first tries to match the question against a deterministic
-pattern (`logic_engine/tutor_router.py`) and, if matched, calls the same
-verified calculator used by that module's page — the AI only explains
-the already-correct result. If nothing matches, it falls back to an
-AI-only answer that is explicitly labeled unverified in both the API
-response and the UI, per the project's rule against presenting an
-unchecked AI guess as a checked answer.
-
 ## Admin Access
 
 Navigate to `/admin/login`.
@@ -142,7 +120,7 @@ Steps:
    (Vercel Storage tab) all work — and copy its connection string.
 2. In your Vercel project settings, set `DATABASE_URL` to that connection
    string, plus every other env var from the list above (`SECRET_KEY`,
-   `ANTHROPIC_API_KEY`, etc.).
+   `ADSENSE_PUBLISHER_ID`, etc.).
 3. Deploy. `vercel.json` and `api/index.py` are already in this repo —
    they route every request to the existing Flask app in `app.py`
    unchanged. The database schema is created automatically on first

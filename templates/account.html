@@ -9,18 +9,6 @@
     <span class="badge badge-true"><i class="bi bi-unlock"></i> Full access &mdash; every module is free</span>
   </div>
 
-  <div class="mb-3">
-    <p class="mb-1" style="font-size:0.85rem;">
-      <strong>Today's AI Tutor usage:</strong> {{ usage.ai_request_count }} / {{ ai_daily_limit }} requests
-    </p>
-    <div class="progress" style="height:6px;">
-      <div class="progress-bar" role="progressbar"
-           style="width: {{ [(usage.ai_request_count / ai_daily_limit * 100), 100] | min }}%; background:var(--accent);">
-      </div>
-    </div>
-    <a href="{{ url_for('tutor.tutor_page') }}" class="btn btn-sm btn-outline-ledger mt-2"><i class="bi bi-robot"></i> Open AI Tutor</a>
-  </div>
-
   <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-ledger w-100">Log Out</a>
 </div>
 {% endblock %}
