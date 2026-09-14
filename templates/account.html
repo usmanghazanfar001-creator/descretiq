@@ -6,60 +6,20 @@
   {% if user.email %}<p class="text-body-secondary mb-1" style="font-size:0.85rem;">{{ user.email }}</p>{% endif %}
 
   <div class="mt-3 mb-3">
-    {% if effective_plan == 'pro_ai' %}
-      <span class="badge badge-true"><i class="bi bi-stars"></i> Pro AI</span>
-    {% elif effective_plan in ('student', 'annual') %}
-      <span class="badge badge-true"><i class="bi bi-star-fill"></i> {{ 'Annual' if effective_plan == 'annual' else 'Student' }}</span>
-    {% else %}
-      <span class="badge badge-soft">Free Plan</span>
-    {% endif %}
-
-    {% if effective_plan == 'free' %}
-      <a href="{{ url_for('billing.pricing') }}" class="btn btn-accent btn-sm ms-2">Upgrade</a>
-    {% endif %}
+    <span class="badge badge-true"><i class="bi bi-unlock"></i> Full access &mdash; every module is free</span>
   </div>
 
-  {% if subscription %}
-  <div class="mb-3" style="font-size:0.85rem;">
-    <p class="mb-1"><strong>Status:</strong> {{ subscription.status | capitalize }}</p>
-    {% if subscription.current_period_end %}
-    <p class="mb-1"><strong>{{ 'Renews' if not subscription.cancel_at_period_end else 'Access ends' }}:</strong>
-      {{ subscription.current_period_end[:10] }}</p>
-    {% endif %}
-    {% if subscription.cancel_at_period_end %}
-    <p class="text-body-secondary mb-1">Your subscription is set to cancel at the end of this billing period.</p>
-    {% endif %}
-  </div>
-  {% elif user.upgraded_at and effective_plan != 'free' %}
-    <p class="text-body-secondary mb-3" style="font-size:0.8rem;">Upgraded {{ user.upgraded_at[:10] }} (legacy one-time payment)</p>
-  {% endif %}
-
-  {% if effective_plan == 'free' %}
   <div class="mb-3">
     <p class="mb-1" style="font-size:0.85rem;">
-      <strong>Today's usage:</strong> {{ usage.calculation_count }} / {{ free_daily_limit }} calculations
+      <strong>Today's AI Tutor usage:</strong> {{ usage.ai_request_count }} / {{ ai_daily_limit }} requests
     </p>
     <div class="progress" style="height:6px;">
       <div class="progress-bar" role="progressbar"
-           style="width: {{ [(usage.calculation_count / free_daily_limit * 100), 100] | min }}%; background:var(--accent);">
-      </div>
-    </div>
-  </div>
-  {% endif %}
-
-  {% if effective_plan == 'pro_ai' %}
-  <div class="mb-3">
-    <p class="mb-1" style="font-size:0.85rem;">
-      <strong>Today's AI Tutor usage:</strong> {{ usage.ai_request_count }} / {{ pro_ai_daily_limit }} requests
-    </p>
-    <div class="progress" style="height:6px;">
-      <div class="progress-bar" role="progressbar"
-           style="width: {{ [(usage.ai_request_count / pro_ai_daily_limit * 100), 100] | min }}%; background:var(--accent);">
+           style="width: {{ [(usage.ai_request_count / ai_daily_limit * 100), 100] | min }}%; background:var(--accent);">
       </div>
     </div>
     <a href="{{ url_for('tutor.tutor_page') }}" class="btn btn-sm btn-outline-ledger mt-2"><i class="bi bi-robot"></i> Open AI Tutor</a>
   </div>
-  {% endif %}
 
   <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-ledger w-100">Log Out</a>
 </div>

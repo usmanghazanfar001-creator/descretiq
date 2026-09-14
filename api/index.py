@@ -12,7 +12,7 @@ REQUIRES: a DATABASE_URL environment variable pointing at a real
 Postgres instance (e.g. Vercel Postgres, Neon, Supabase). Without it,
 database.py falls back to a local SQLite file, which does NOT persist
 across Vercel invocations — every cold start would start from an empty
-database, silently discarding all users and subscriptions. This is not
+database, silently discarding all users and history. This is not
 a warning to dismiss: set DATABASE_URL before deploying here.
 """
 import sys

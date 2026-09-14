@@ -1,5 +1,5 @@
 """
-AI Discrete Math Tutor (Pro AI plan feature).
+AI Discrete Math Tutor — free for every logged-in user.
 
 Flow for every question:
   1. Try to match it against a known deterministic pattern (tutor_router).
@@ -13,13 +13,13 @@ Flow for every question:
       in the text itself, per the product requirement to never present
       an AI guess as a checked answer.
 
-Access control mirrors the rest of the app: @requires_plan("pro_ai") is
-the actual enforcement (server-side, never trusted from the frontend),
-and @enforce_ai_limit caps daily AI requests per user to bound API cost.
+Access control mirrors the rest of the app: @login_required is the only
+gate (server-side, never trusted from the frontend), and @enforce_ai_limit
+caps daily AI requests per user to bound API cost — not tied to any plan.
 """
 from flask import Blueprint, render_template, request, jsonify
 import database as db
-from routes.auth import requires_plan, enforce_ai_limit, current_user
+from routes.auth import login_required, enforce_ai_limit, current_user
 from logic_engine import tutor_router
 from logic_engine import ai_tutor
 
@@ -27,13 +27,13 @@ tutor_bp = Blueprint("tutor", __name__)
 
 
 @tutor_bp.route("/tutor")
-@requires_plan("pro_ai")
+@login_required
 def tutor_page():
     return render_template("tutor.html")
 
 
 @tutor_bp.route("/api/tutor/ask", methods=["POST"])
-@requires_plan("pro_ai")
+@login_required
 @enforce_ai_limit
 def api_tutor_ask():
     data = request.get_json(silent=True) or {}
@@ -80,7 +80,7 @@ def api_tutor_ask():
 
 
 @tutor_bp.route("/api/tutor/hint", methods=["POST"])
-@requires_plan("pro_ai")
+@login_required
 @enforce_ai_limit
 def api_tutor_hint():
     data = request.get_json(silent=True) or {}
@@ -95,7 +95,7 @@ def api_tutor_hint():
 
 
 @tutor_bp.route("/api/tutor/practice", methods=["POST"])
-@requires_plan("pro_ai")
+@login_required
 @enforce_ai_limit
 def api_tutor_practice():
     data = request.get_json(silent=True) or {}

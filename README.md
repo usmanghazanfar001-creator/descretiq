@@ -32,8 +32,13 @@ practice-problem generator, and an admin panel — built with **Flask**,
   full solutions, filterable by topic and difficulty.
 - **Admin Panel**: add/remove quiz questions and practice problems, manage
   users, and review quiz results (login: `admin` / `admin123`).
+- **AI Discrete Math Tutor**: free for any logged-in user (see setup below).
 - **Extras**: dark/light mode, global module search, calculation history log,
   PDF export, print, and copy-to-clipboard on results.
+
+Every module — including Quiz, Practice, PDF export, and the AI Tutor — is
+free for any logged-in user. There are no paid plans; the app is monetized
+through Google AdSense instead.
 
 ## Project Structure
 
@@ -92,14 +97,15 @@ admin account) are created automatically on first run.
 
 ### AI Tutor setup (optional)
 
-The AI Discrete Math Tutor (`/tutor`, Pro AI plan) needs an Anthropic API
-key. Without it, the rest of the app works normally and the tutor page
-just returns a clear "not configured" error instead of a stack trace.
+The AI Discrete Math Tutor (`/tutor`) needs an Anthropic API key and is
+free for any logged-in user. Without a key, the rest of the app works
+normally and the tutor page just returns a clear "not configured" error
+instead of a stack trace.
 
 ```bash
 ANTHROPIC_API_KEY=sk-ant-...          # required for the tutor to answer
 ANTHROPIC_MODEL=claude-sonnet-5       # optional, defaults to claude-sonnet-5
-PRO_AI_DAILY_REQUEST_LIMIT=50         # optional, caps AI calls/user/day
+AI_DAILY_REQUEST_LIMIT=50             # optional, a flat per-user cost-control cap (not a paid-plan limit)
 ```
 
 The tutor first tries to match the question against a deterministic
@@ -124,7 +130,7 @@ Navigate to `/admin/login`.
 
 Vercel's Python runtime has no persistent filesystem — a local SQLite
 file gets wiped on every cold start, which would silently discard all
-users and subscriptions. So on Vercel specifically, this app **requires**
+users and history. So on Vercel specifically, this app **requires**
 a real hosted Postgres database. `database.py` auto-detects which
 backend to use: set a `DATABASE_URL` environment variable and it uses
 Postgres (via `psycopg2`); leave it unset and it falls back to the local
@@ -136,21 +142,33 @@ Steps:
    (Vercel Storage tab) all work — and copy its connection string.
 2. In your Vercel project settings, set `DATABASE_URL` to that connection
    string, plus every other env var from the list above (`SECRET_KEY`,
-   `PADDLE_*`, `ANTHROPIC_API_KEY`, etc.).
+   `ANTHROPIC_API_KEY`, etc.).
 3. Deploy. `vercel.json` and `api/index.py` are already in this repo —
    they route every request to the existing Flask app in `app.py`
    unchanged. The database schema is created automatically on first
    request (`db.init_db()` runs at import time and is safe to re-run on
    every cold start).
-4. Point your Paddle webhook at `https://YOUR-DOMAIN.vercel.app/billing/paddle/webhook`.
 
 **Before relying on this in production:** the Postgres code path in
 `database.py` was written carefully but has not been tested against a
 live Postgres server in the environment that built it (no outbound
-network access there). Run through account creation, login, and — most
-importantly — a full Paddle sandbox checkout against your real Postgres
-instance before switching Paddle to live mode. The SQLite path remains
-the well-tested default for non-serverless hosts.
+network access there). Run through account creation and login against
+your real Postgres instance before sending real traffic to it. The
+SQLite path remains the well-tested default for non-serverless hosts.
+
+## Monetization — Google AdSense
+
+This app is free for every user; it's monetized entirely through Google
+AdSense rather than paid plans. To enable it:
+
+1. Apply for AdSense with your deployed site's URL.
+2. Once approved, set `ADSENSE_PUBLISHER_ID` (e.g. `pub-1234567890123456`)
+   as an environment variable. This automatically:
+   - serves the required `/ads.txt` file at the site root, and
+   - loads the AdSense script tag in `base.html` on every page.
+3. Place actual `<ins class="adsbygoogle">` ad units in whichever
+   templates you want ads to appear (e.g. in `home.html` or the sidebar in
+   `base.html`) once AdSense gives you ad unit codes from your dashboard.
 
 ## Notes on Scope
 

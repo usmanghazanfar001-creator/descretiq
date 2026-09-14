@@ -4,47 +4,50 @@
 <title>DiscreteSolver – Discrete Mathematics Calculator</title>
 <meta name="description"
   content="DiscreteMathCalculator is an intelligent online platform for solving and practicing Discrete Mathematics, covering logic, sets, relations, functions, counting, number theory, quizzes, and more.">
-<div class="hero-panel fade-up mb-4">
-  <div class="eyebrow">A Full-Stack Academic Toolkit</div>
-  <h1>Discrete Mathematics Calculator</h1>
+
+<div class="hero-panel mb-4">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="eyebrow"><span class="dot"></span> 23 modules, computed live, every time</div>
+  <h1>Discrete mathematics, worked out in front of you</h1>
   <p class="lead">
-    A powerful interactive platform designed to make Discrete Mathematics easier to understand and practice. Solve
-    complex problems, explore step-by-step solutions, test your knowledge with quizzes &mdash; and generate personalized
-    practice problems.
+    Enter a problem in logic, sets, graphs, or number theory and watch it get solved step by
+    step &mdash; not just the answer, but the working behind it. Free to use, with quizzes and
+    an AI tutor built in.
   </p>
-  <a href="#modules" class="btn btn-accent mt-2"><i class="bi bi-grid-3x3-gap"></i> Explore Modules</a>
+  <a href="#modules" class="btn btn-accent mt-2"><i class="bi bi-grid-3x3-gap"></i> Explore modules</a>
   <a href="{{ url_for('quiz.quiz_page') }}" class="btn btn-outline-ledger mt-2"><i class="bi bi-question-circle"></i>
-    Take a Quiz</a>
+    Take a quiz</a>
 </div>
 
 <div class="row g-3 mb-4">
   <div class="col-6 col-md">
-    <div class="stat-tile fade-up">
-      <div class="value">{{ stats.modules }}</div>
+    <div class="stat-tile">
+      <div class="value" data-count="{{ stats.modules }}">0</div>
       <div class="label">Modules</div>
     </div>
   </div>
   <div class="col-6 col-md">
-    <div class="stat-tile fade-up">
-      <div class="value">{{ stats.quiz_questions }}</div>
+    <div class="stat-tile">
+      <div class="value" data-count="{{ stats.quiz_questions }}">0</div>
       <div class="label">Quiz Questions</div>
     </div>
   </div>
   <div class="col-6 col-md">
-    <div class="stat-tile fade-up">
-      <div class="value">{{ stats.practice_problems }}</div>
+    <div class="stat-tile">
+      <div class="value" data-count="{{ stats.practice_problems }}">0</div>
       <div class="label">Practice Problems</div>
     </div>
   </div>
   <div class="col-6 col-md">
-    <div class="stat-tile fade-up">
-      <div class="value">{{ stats.quiz_attempts }}</div>
+    <div class="stat-tile">
+      <div class="value" data-count="{{ stats.quiz_attempts }}">0</div>
       <div class="label">Quiz Attempts</div>
     </div>
   </div>
   <div class="col-6 col-md">
-    <div class="stat-tile fade-up">
-      <div class="value">{{ stats.calculations_run }}</div>
+    <div class="stat-tile">
+      <div class="value" data-count="{{ stats.calculations_run }}">0</div>
       <div class="label">Calculations Run</div>
     </div>
   </div>
@@ -54,9 +57,9 @@
 <div class="row g-3 mb-5">
   {% for m in modules %}
   <div class="col-md-6 col-lg-4">
-    <a href="/{{ m.slug }}" class="module-card fade-up">
-      <span class="stamp">MODULE {{ m.num }}</span>
-      <div><i class="bi {{ m.icon }}"></i></div>
+    <a href="/{{ m.slug }}" class="module-card reveal">
+      <span class="stamp">Module {{ m.num }}</span>
+      <div class="icon-badge"><i class="bi {{ m.icon }}"></i></div>
       <h3>{{ m.title }}</h3>
       <p>{{ m.desc }}</p>
     </a>
@@ -88,37 +91,37 @@
   </div>
   <div class="col-lg-5">
     <div class="card-ledger p-4 h-100">
-      <h2 style="font-size:1.15rem;">Why Choose Our Solver?</h2>
+      <h2 style="font-size:1.15rem; margin-bottom:1.1rem;">Why people use it</h2>
 
-      <div class="d-flex mb-3">
-        <div class="me-3 fs-4">1.</div>
+      <div class="feature-row mb-3">
+        <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
         <div>
-          <strong>Instant Results</strong>
-          <p class="text-body-secondary mb-0">Get answers within seconds.</p>
+          <strong>Instant results</strong>
+          <p class="text-body-secondary mb-0">Answers compute the moment you submit &mdash; no waiting.</p>
         </div>
       </div>
 
-      <div class="d-flex mb-3">
-        <div class="me-3 fs-4">2.</div>
+      <div class="feature-row mb-3">
+        <div class="feature-icon"><i class="bi bi-check2-circle"></i></div>
         <div>
-          <strong>Accurate Solutions</strong>
-          <p class="text-body-secondary mb-0">Reliable mathematical computations.</p>
+          <strong>Verified, not guessed</strong>
+          <p class="text-body-secondary mb-0">Every result comes from real math logic, not a language model improvising.</p>
         </div>
       </div>
 
-      <div class="d-flex mb-3">
-        <div class="me-3 fs-4">3.</div>
+      <div class="feature-row mb-3">
+        <div class="feature-icon"><i class="bi bi-signpost-split"></i></div>
         <div>
-          <strong>Easy to Learn</strong>
-          <p class="text-body-secondary mb-0">Simple explanations for every topic.</p>
+          <strong>Shows its working</strong>
+          <p class="text-body-secondary mb-0">Step-by-step breakdowns, not just a final number.</p>
         </div>
       </div>
 
-      <div class="d-flex">
-        <div class="me-3 fs-4">4.</div>
+      <div class="feature-row">
+        <div class="feature-icon"><i class="bi bi-phone"></i></div>
         <div>
-          <strong>Responsive Design</strong>
-          <p class="text-body-secondary mb-0">Works seamlessly on desktop and mobile devices.</p>
+          <strong>Works anywhere</strong>
+          <p class="text-body-secondary mb-0">Responsive on desktop, tablet, and phone.</p>
         </div>
       </div>
     </div>

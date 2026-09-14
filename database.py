@@ -7,9 +7,9 @@ Supports two backends, chosen automatically:
   - PostgreSQL -- used automatically when a DATABASE_URL environment
     variable is set. This is required on serverless hosts like Vercel,
     which have no persistent filesystem: a SQLite file there would be
-    wiped on every cold start, losing all users/subscriptions.
+    wiped on every cold start, losing all users and history.
 
-Every function below (create_user, upsert_subscription, etc.) is
+Every function below (create_user, log_history, etc.) is
 backend-agnostic and untouched by this split -- only get_connection() and
 the schema/migration setup differ. Routes across the app call
 db.get_connection() and then conn.execute(...) with '?' placeholders
@@ -106,10 +106,6 @@ CREATE TABLE IF NOT EXISTS users (
     email TEXT,
     password_hash TEXT NOT NULL,
     is_admin INTEGER DEFAULT 0,
-    is_premium INTEGER DEFAULT 0,
-    stripe_customer_id TEXT,
-    stripe_checkout_session_id TEXT,
-    upgraded_at TEXT,
     created_at TEXT NOT NULL
 );
 
@@ -153,28 +149,6 @@ CREATE TABLE IF NOT EXISTS history (
     input_summary TEXT NOT NULL,
     result_summary TEXT NOT NULL,
     created_at TEXT NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS payment_events (
-    id TEXT PRIMARY KEY,
-    event_type TEXT NOT NULL,
-    processed_at TEXT NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS subscriptions (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL,
-    paddle_customer_id TEXT,
-    paddle_subscription_id TEXT UNIQUE,
-    plan TEXT NOT NULL,
-    status TEXT NOT NULL,
-    price_id TEXT,
-    current_period_start TEXT,
-    current_period_end TEXT,
-    cancel_at_period_end INTEGER DEFAULT 0,
-    created_at TEXT NOT NULL,
-    updated_at TEXT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
 CREATE TABLE IF NOT EXISTS usage_daily (
@@ -198,10 +172,6 @@ CREATE TABLE IF NOT EXISTS users (
     email TEXT,
     password_hash TEXT NOT NULL,
     is_admin INTEGER DEFAULT 0,
-    is_premium INTEGER DEFAULT 0,
-    stripe_customer_id TEXT,
-    stripe_checkout_session_id TEXT,
-    upgraded_at TEXT,
     created_at TEXT NOT NULL
 );
 
@@ -247,28 +217,6 @@ CREATE TABLE IF NOT EXISTS history (
     created_at TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS payment_events (
-    id TEXT PRIMARY KEY,
-    event_type TEXT NOT NULL,
-    processed_at TEXT NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS subscriptions (
-    id SERIAL PRIMARY KEY,
-    user_id INTEGER NOT NULL,
-    paddle_customer_id TEXT,
-    paddle_subscription_id TEXT UNIQUE,
-    plan TEXT NOT NULL,
-    status TEXT NOT NULL,
-    price_id TEXT,
-    current_period_start TEXT,
-    current_period_end TEXT,
-    cancel_at_period_end INTEGER DEFAULT 0,
-    created_at TEXT NOT NULL,
-    updated_at TEXT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES users(id)
-);
-
 CREATE TABLE IF NOT EXISTS usage_daily (
     user_id INTEGER NOT NULL,
     day TEXT NOT NULL,
@@ -283,11 +231,20 @@ SCHEMA = SCHEMA_POSTGRES if USE_POSTGRES else SCHEMA_SQLITE
 
 def migrate_db(conn):
     """
-    Adds new columns to pre-existing databases created before the payment
-    system existed. Neither SQLite nor (portably) Postgres has a single
-    'ADD COLUMN IF NOT EXISTS' available across all versions here, so we
-    check the current schema first and only add what's missing. Safe to
-    run on every startup.
+    Adds new columns to pre-existing databases created before this
+    version of the schema. Neither SQLite nor (portably) Postgres has a
+    single 'ADD COLUMN IF NOT EXISTS' available across all versions
+    here, so we check the current schema first and only add what's
+    missing. Safe to run on every startup.
+
+    Deliberately does NOT touch the old payment-era columns
+    (is_premium, plan, stripe_*, paddle_*, upgraded_at) or the old
+    payment_events/subscriptions tables that may still exist on a
+    database created by an earlier version of this app -- SQLite can't
+    drop columns without rebuilding the table, and there's no reader
+    left anywhere in the app for that data, so it's simply inert if
+    still present. A fresh database created by SCHEMA above never gets
+    them in the first place.
     """
     if USE_POSTGRES:
         rows = conn.execute(
@@ -299,14 +256,6 @@ def migrate_db(conn):
 
     additions = {
         "email": "TEXT",
-        "is_premium": "INTEGER DEFAULT 0",
-        "plan": "TEXT DEFAULT 'free'",
-        "stripe_customer_id": "TEXT",
-        "stripe_checkout_session_id": "TEXT",
-        "paddle_customer_id": "TEXT",
-        "paddle_transaction_id": "TEXT",
-        "payment_provider": "TEXT",
-        "upgraded_at": "TEXT",
     }
     for col, coltype in additions.items():
         if col not in existing_cols:
@@ -401,11 +350,11 @@ def seed_practice_problems(conn):
 
 
 # ---------------------------------------------------------------------------
-# User accounts & premium status
+# User accounts
 # ---------------------------------------------------------------------------
 
 def create_user(username, password, email=None):
-    """Creates a regular (non-admin, non-premium) user. Returns the new user's
+    """Creates a regular (non-admin) user. Returns the new user's
     id, or None if the username is already taken."""
     conn = get_connection()
     try:
@@ -413,15 +362,15 @@ def create_user(username, password, email=None):
             # psycopg2 has no cursor.lastrowid (unlike sqlite3), so we ask
             # Postgres to hand the new id back directly via RETURNING.
             cur = conn.execute(
-                "INSERT INTO users (username, email, password_hash, is_admin, is_premium, created_at) "
-                "VALUES (?, ?, ?, 0, 0, ?) RETURNING id",
+                "INSERT INTO users (username, email, password_hash, is_admin, created_at) "
+                "VALUES (?, ?, ?, 0, ?) RETURNING id",
                 (username, email, hash_password(password), datetime.utcnow().isoformat())
             )
             new_id = cur.fetchone()["id"]
         else:
             cur = conn.execute(
-                "INSERT INTO users (username, email, password_hash, is_admin, is_premium, created_at) "
-                "VALUES (?, ?, ?, 0, 0, ?)",
+                "INSERT INTO users (username, email, password_hash, is_admin, created_at) "
+                "VALUES (?, ?, ?, 0, ?)",
                 (username, email, hash_password(password), datetime.utcnow().isoformat())
             )
             new_id = cur.lastrowid
@@ -455,123 +404,10 @@ def verify_login(username, password):
     return None
 
 
-def set_user_premium(user_id, stripe_customer_id=None, stripe_checkout_session_id=None,
-                      paddle_customer_id=None, paddle_transaction_id=None, provider=None):
-    """Marks a user as premium (lifetime access). Called from a payment
-    provider's webhook, and as a fallback from the success-redirect/confirm
-    step. Works for either Stripe or Paddle -- pass whichever ids apply.
-    This is the legacy one-time-payment path; new signups should go through
-    the subscription plan system below (upsert_subscription)."""
-    conn = get_connection()
-    conn.execute(
-        "UPDATE users SET is_premium=1, "
-        "stripe_customer_id=COALESCE(?, stripe_customer_id), "
-        "stripe_checkout_session_id=COALESCE(?, stripe_checkout_session_id), "
-        "paddle_customer_id=COALESCE(?, paddle_customer_id), "
-        "paddle_transaction_id=COALESCE(?, paddle_transaction_id), "
-        "payment_provider=COALESCE(?, payment_provider), "
-        "upgraded_at=? "
-        "WHERE id=?",
-        (stripe_customer_id, stripe_checkout_session_id, paddle_customer_id, paddle_transaction_id,
-         provider, datetime.utcnow().isoformat(), user_id)
-    )
-    conn.commit()
-    conn.close()
-
-
 # ---------------------------------------------------------------------------
-# Subscription plans (Free / Student / Annual / Pro AI)
-# ---------------------------------------------------------------------------
-# "annual" is billing-cycle, not a separate feature tier -- it grants the same
-# access as "student". Rank is used for tier comparisons (e.g. "does this
-# user have at least student-level access").
-PLAN_RANK = {"free": 0, "student": 1, "annual": 1, "pro_ai": 2}
-
-
-def get_effective_plan(user):
-    """Returns the plan that should govern access right now. Falls back to
-    the legacy one-time-payment flag for users who paid before the
-    subscription system existed, so they don't lose access."""
-    plan = (user.get("plan") or "free")
-    if plan == "free" and user.get("is_premium"):
-        return "student"
-    return plan
-
-
-def user_has_plan(user, required_plan):
-    """True if the user's effective plan is at or above required_plan's tier."""
-    effective = get_effective_plan(user)
-    return PLAN_RANK.get(effective, 0) >= PLAN_RANK.get(required_plan, 0)
-
-
-def upsert_subscription(user_id, paddle_subscription_id, plan, status, price_id=None,
-                         paddle_customer_id=None, current_period_start=None,
-                         current_period_end=None, cancel_at_period_end=False):
-    """Creates or updates the subscription row for a Paddle subscription id,
-    and syncs users.plan so access checks stay cheap (no join needed on
-    every request). Called from the Paddle webhook on subscription.created/
-    updated/canceled."""
-    now = datetime.utcnow().isoformat()
-    conn = get_connection()
-    existing = conn.execute(
-        "SELECT id FROM subscriptions WHERE paddle_subscription_id=?", (paddle_subscription_id,)
-    ).fetchone()
-    if existing:
-        conn.execute(
-            "UPDATE subscriptions SET plan=?, status=?, price_id=COALESCE(?, price_id), "
-            "current_period_start=COALESCE(?, current_period_start), "
-            "current_period_end=COALESCE(?, current_period_end), "
-            "cancel_at_period_end=?, updated_at=? WHERE paddle_subscription_id=?",
-            (plan, status, price_id, current_period_start, current_period_end,
-             int(cancel_at_period_end), now, paddle_subscription_id)
-        )
-    else:
-        conn.execute(
-            "INSERT INTO subscriptions (user_id, paddle_customer_id, paddle_subscription_id, plan, "
-            "status, price_id, current_period_start, current_period_end, cancel_at_period_end, "
-            "created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-            (user_id, paddle_customer_id, paddle_subscription_id, plan, status, price_id,
-             current_period_start, current_period_end, int(cancel_at_period_end), now, now)
-        )
-
-    # Sync the denormalized plan onto the user row. An active/trialing
-    # subscription grants the plan; anything else (canceled, past_due,
-    # paused) drops the user back to free -- we never trust "canceled but
-    # keep access" without an explicit currentPeriodEnd check, since Paddle
-    # sends a final period-end date and the frontend should show that
-    # separately rather than us silently extending access.
-    effective_plan = plan if status in ("active", "trialing") else "free"
-    conn.execute(
-        "UPDATE users SET plan=?, paddle_customer_id=COALESCE(?, paddle_customer_id), "
-        "payment_provider='paddle', upgraded_at=? WHERE id=?",
-        (effective_plan, paddle_customer_id, now, user_id)
-    )
-    conn.commit()
-    conn.close()
-
-
-def get_subscription_by_paddle_id(paddle_subscription_id):
-    conn = get_connection()
-    row = conn.execute(
-        "SELECT * FROM subscriptions WHERE paddle_subscription_id=?", (paddle_subscription_id,)
-    ).fetchone()
-    conn.close()
-    return dict(row) if row else None
-
-
-def get_active_subscription_for_user(user_id):
-    conn = get_connection()
-    row = conn.execute(
-        "SELECT * FROM subscriptions WHERE user_id=? AND status IN ('active','trialing') "
-        "ORDER BY updated_at DESC LIMIT 1", (user_id,)
-    ).fetchone()
-    conn.close()
-    return dict(row) if row else None
-
-
-# ---------------------------------------------------------------------------
-# Daily usage tracking (for Free-tier calculation limits and Pro-AI request
-# limits). Server-side only -- never trust a client-reported count.
+# Daily usage tracking. This is now purely informational (shown on the
+# account page) and used for the AI Tutor's flat cost-control cap — there
+# are no paid plans or calculation limits anymore.
 # ---------------------------------------------------------------------------
 
 def _today():
@@ -599,41 +435,6 @@ def increment_usage(user_id, calculations=0, ai_requests=0):
         "ai_request_count = usage_daily.ai_request_count + excluded.ai_request_count",
         (user_id, _today(), calculations, ai_requests)
     )
-    conn.commit()
-    conn.close()
-
-
-def get_user_by_stripe_customer_id(stripe_customer_id):
-    conn = get_connection()
-    row = conn.execute("SELECT * FROM users WHERE stripe_customer_id=?", (stripe_customer_id,)).fetchone()
-    conn.close()
-    return dict(row) if row else None
-
-
-# ---------------------------------------------------------------------------
-# Payment webhook idempotency (Stripe and Paddle)
-# ---------------------------------------------------------------------------
-
-def payment_event_already_processed(event_id):
-    conn = get_connection()
-    row = conn.execute("SELECT id FROM payment_events WHERE id=?", (event_id,)).fetchone()
-    conn.close()
-    return row is not None
-
-
-def mark_payment_event_processed(event_id, event_type):
-    conn = get_connection()
-    if USE_POSTGRES:
-        conn.execute(
-            "INSERT INTO payment_events (id, event_type, processed_at) VALUES (?, ?, ?) "
-            "ON CONFLICT (id) DO NOTHING",
-            (event_id, event_type, datetime.utcnow().isoformat())
-        )
-    else:
-        conn.execute(
-            "INSERT OR IGNORE INTO payment_events (id, event_type, processed_at) VALUES (?, ?, ?)",
-            (event_id, event_type, datetime.utcnow().isoformat())
-        )
     conn.commit()
     conn.close()
 

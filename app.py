@@ -14,8 +14,8 @@ import database as db
 
 # Load a local .env file if python-dotenv is installed and one is present.
 # Never required in production — real deployments should set real
-# environment variables (Stripe keys, secret key, etc.) through the host's
-# config, not a checked-in file.
+# environment variables (secret key, Anthropic API key, etc.) through the
+# host's config, not a checked-in file.
 try:
     from dotenv import load_dotenv
     load_dotenv()
@@ -46,10 +46,7 @@ from routes.practice import practice_bp
 from routes.admin import admin_bp
 from routes.export import export_bp
 from routes.auth import auth_bp
-from routes.billing import billing_bp
-from routes.billing_paddle import paddle_bp
 from routes.tutor import tutor_bp
-from routes.legal import legal_bp
 
 
 def create_app():
@@ -58,6 +55,7 @@ def create_app():
         "SECRET_KEY", "discrete-math-calculator-dev-secret-key-change-in-production"
     )
     app.config["JSON_SORT_KEYS"] = False
+    app.config["ADSENSE_PUBLISHER_ID"] = os.environ.get("ADSENSE_PUBLISHER_ID", "")
 
     app.register_blueprint(main_bp)
     app.register_blueprint(logic_bp)
@@ -83,21 +81,16 @@ def create_app():
     app.register_blueprint(admin_bp)
     app.register_blueprint(export_bp)
     app.register_blueprint(auth_bp)
-    app.register_blueprint(billing_bp)
-    app.register_blueprint(paddle_bp)
     app.register_blueprint(tutor_bp)
-    app.register_blueprint(legal_bp)
 
     @app.context_processor
     def inject_globals():
         from routes.main import MODULES
         from routes.auth import current_user
-        import database as db
         user = current_user()
         return {
             "nav_modules": MODULES,
             "current_user": user,
-            "effective_plan": db.get_effective_plan(user) if user else "free",
         }
 
     return app

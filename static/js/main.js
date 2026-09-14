@@ -20,6 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('dmc-theme', next);
     syncIcon();
+    themeToggle.classList.add('spin');
+    setTimeout(() => themeToggle.classList.remove('spin'), 400);
   });
 
   // ===== Sidebar toggle (mobile) =====
@@ -84,6 +86,51 @@ document.addEventListener('DOMContentLoaded', () => {
       searchResults.style.display = 'none';
     }
   });
+
+  // ===== Scroll-reveal: the one orchestrated stagger moment on a page
+  // (typically the module grid on the home page). Cards fade/lift into
+  // place as they enter the viewport, in document order, rather than
+  // every element on the page animating independently on load. =====
+  const revealEls = document.querySelectorAll('.reveal');
+  if (revealEls.length) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('in-view'), i * 45);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('in-view'));
+    }
+  }
+
+  // ===== Stat counters: animate each .stat-tile .value from 0 up to
+  // its real number once, when it scrolls into view. =====
+  const statEls = document.querySelectorAll('.stat-tile .value[data-count]');
+  if (statEls.length && 'IntersectionObserver' in window) {
+    const countIo = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10) || 0;
+        const duration = 900;
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        countIo.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    statEls.forEach(el => countIo.observe(el));
+  }
 });
 
 // ===== Shared helper functions used across module pages =====

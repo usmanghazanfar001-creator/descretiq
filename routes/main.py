@@ -1,4 +1,5 @@
-from flask import Blueprint, render_template, jsonify, request
+from flask import Blueprint, render_template, jsonify, request, Response
+import os
 import database as db
 
 main_bp = Blueprint("main", __name__)
@@ -91,3 +92,22 @@ def search():
         return jsonify([])
     results = [m for m in MODULES if query in m["title"].lower() or query in m["desc"].lower()]
     return jsonify(results)
+
+
+@main_bp.route("/ads.txt")
+def ads_txt():
+    """Required by Google AdSense (and the wider ad ecosystem's Authorized
+    Digital Sellers standard) to be served at the site root -- must be
+    exactly https://YOUR-DOMAIN/ads.txt, not /static/ads.txt, which is why
+    this needs its own route rather than a static file.
+
+    Set ADSENSE_PUBLISHER_ID (e.g. pub-1234567890123456) once you've
+    applied for and been approved for AdSense. Until then this returns an
+    empty file rather than a fake/placeholder publisher line."""
+    publisher_id = os.environ.get("ADSENSE_PUBLISHER_ID", "")
+    if not publisher_id:
+        return Response("", mimetype="text/plain")
+    return Response(
+        f"google.com, {publisher_id}, DIRECT, f08c47fec0942fa0\n",
+        mimetype="text/plain",
+    )
