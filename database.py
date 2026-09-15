@@ -24,10 +24,8 @@ Neon or Supabase Postgres works well) before pointing production
 traffic at it.
 """
 import os
-import re
 import hashlib
-from datetime import datetime, timedelta
-from werkzeug.security import generate_password_hash, check_password_hash
+from datetime import datetime
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
 USE_POSTGRES = bool(DATABASE_URL)
@@ -256,10 +254,6 @@ def migrate_db(conn):
 
     additions = {
         "email": "TEXT",
-        # Brute-force lockout bookkeeping -- see register_failed_login()
-        # and is_account_locked() below.
-        "failed_login_attempts": "INTEGER DEFAULT 0",
-        "locked_until": "TEXT",
     }
     for col, coltype in additions.items():
         if col not in existing_cols:
@@ -268,134 +262,35 @@ def migrate_db(conn):
 
 
 def hash_password(password):
-    """Salted, deliberately-slow hash (scrypt, via Werkzeug) -- replaces the
-    old hashlib.sha256(password) scheme, which had no per-user salt and was
-    fast enough to brute-force at billions of guesses/second on commodity
-    hardware, making precomputed rainbow-table attacks trivial against it.
-    See verify_password() for how existing accounts hashed under the old
-    scheme keep working and get upgraded automatically."""
-    return generate_password_hash(password)
+    return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
 
-_LEGACY_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+def update_admin_credentials(user_id, new_username=None, new_password=None):
+    """Updates the logged-in admin's own username and/or password. Only
+    ever called on the account already in session (routes/admin.py checks
+    is_logged_in() first) -- this never lets one admin edit another
+    account's credentials.
 
-
-def _is_legacy_hash(stored_hash):
-    """The old scheme produced a bare 64-char lowercase hex SHA-256 digest.
-    Every hash Werkzeug produces is prefixed with a named method, e.g.
-    'scrypt:...' or 'pbkdf2:sha256:...', so this pattern can never match a
-    hash created by the new scheme -- there's no ambiguity between formats."""
-    return bool(stored_hash) and bool(_LEGACY_SHA256_RE.match(stored_hash))
-
-
-def verify_password(stored_hash, password):
-    """Checks a password against a stored hash, transparently supporting
-    both the old and new hash formats. Legacy hashes are verified with the
-    old (weak) scheme purely so existing accounts don't get locked out;
-    authenticate() below re-hashes the password with hash_password() the
-    moment a legacy-hash login succeeds, so each account is migrated to the
-    stronger scheme automatically on its next successful login."""
-    if not stored_hash:
-        return False
-    if _is_legacy_hash(stored_hash):
-        return hashlib.sha256(password.encode("utf-8")).hexdigest() == stored_hash
-    return check_password_hash(stored_hash, password)
-
-
-def set_password_hash(user_id, password):
+    Returns (ok, error_message). error_message is a user-facing string
+    safe to flash directly (e.g. "that username is already taken")."""
     conn = get_connection()
-    conn.execute(
-        "UPDATE users SET password_hash=? WHERE id=?",
-        (hash_password(password), user_id),
-    )
-    conn.commit()
-    conn.close()
-
-
-# ===== Login rate limiting / brute-force lockout =====
-#
-# After MAX_FAILED_LOGIN_ATTEMPTS wrong passwords in a row, an account is
-# locked for LOGIN_LOCKOUT_MINUTES. Deliberately keyed by username (stored
-# in the users table itself) rather than by IP or an in-memory counter:
-# this app can run on Vercel's serverless functions, which have no shared
-# memory between invocations and no persistent disk, so anything not
-# written to the database would silently reset on every cold start.
-MAX_FAILED_LOGIN_ATTEMPTS = 5
-LOGIN_LOCKOUT_MINUTES = 15
-
-
-def is_account_locked(user):
-    """Returns (locked: bool, seconds_remaining: int) for an already-fetched
-    user row."""
-    locked_until = user["locked_until"] if user else None
-    if not locked_until:
-        return False, 0
-    remaining = (datetime.fromisoformat(locked_until) - datetime.utcnow()).total_seconds()
-    if remaining > 0:
-        return True, int(remaining)
-    return False, 0
-
-
-def register_failed_login(username):
-    """Increments the failed-attempt counter for an existing account and
-    locks it once MAX_FAILED_LOGIN_ATTEMPTS is reached. A no-op for
-    usernames that don't exist -- there's no account to protect, and
-    pretending to lock a nonexistent account would let an attacker use the
-    lockout message itself to enumerate which usernames are registered."""
-    conn = get_connection()
-    row = conn.execute(
-        "SELECT id, failed_login_attempts FROM users WHERE username=?", (username,)
-    ).fetchone()
-    if not row:
+    try:
+        if new_username:
+            existing = conn.execute(
+                "SELECT id FROM users WHERE username=? AND id != ?", (new_username, user_id)
+            ).fetchone()
+            if existing:
+                return False, "That username is already taken."
+            conn.execute("UPDATE users SET username=? WHERE id=?", (new_username, user_id))
+        if new_password:
+            conn.execute(
+                "UPDATE users SET password_hash=? WHERE id=?",
+                (hash_password(new_password), user_id)
+            )
+        conn.commit()
+        return True, None
+    finally:
         conn.close()
-        return
-    attempts = (row["failed_login_attempts"] or 0) + 1
-    if attempts >= MAX_FAILED_LOGIN_ATTEMPTS:
-        locked_until = (datetime.utcnow() + timedelta(minutes=LOGIN_LOCKOUT_MINUTES)).isoformat()
-        conn.execute(
-            "UPDATE users SET failed_login_attempts=?, locked_until=? WHERE id=?",
-            (attempts, locked_until, row["id"]),
-        )
-    else:
-        conn.execute(
-            "UPDATE users SET failed_login_attempts=? WHERE id=?", (attempts, row["id"])
-        )
-    conn.commit()
-    conn.close()
-
-
-def clear_failed_logins(user_id):
-    conn = get_connection()
-    conn.execute(
-        "UPDATE users SET failed_login_attempts=0, locked_until=NULL WHERE id=?", (user_id,)
-    )
-    conn.commit()
-    conn.close()
-
-
-def authenticate(username, password):
-    """Full login check: verifies credentials, enforces the lockout above,
-    and lazily upgrades legacy password hashes. Returns a dict:
-        {"user": <row or None>, "locked": bool, "retry_after": int}
-    "locked" True means the account exists but is temporarily locked out
-    (retry_after is seconds remaining) -- password isn't even checked in
-    that case. Otherwise "user" is the row on success, or None for any
-    invalid username/password combination.
-    """
-    user = get_user_by_username(username)
-    if user:
-        locked, remaining = is_account_locked(user)
-        if locked:
-            return {"user": None, "locked": True, "retry_after": remaining}
-
-    if not user or not verify_password(user["password_hash"], password):
-        register_failed_login(username)
-        return {"user": None, "locked": False, "retry_after": 0}
-
-    if _is_legacy_hash(user["password_hash"]):
-        set_password_hash(user["id"], password)
-    clear_failed_logins(user["id"])
-    return {"user": user, "locked": False, "retry_after": 0}
 
 
 def init_db():
@@ -418,20 +313,6 @@ def init_db():
     cur = conn.execute("SELECT COUNT(*) AS c FROM practice_problems")
     if cur.fetchone()["c"] == 0:
         seed_practice_problems(conn)
-
-    # Promote a real account to admin via an env var, instead of relying on
-    # (or sharing) the seeded demo admin/admin123 login. Set
-    # PROMOTE_TO_ADMIN=<username> in the environment and redeploy -- this
-    # runs on every startup, so it's safe to leave set permanently: it's a
-    # no-op once the account is already an admin, and does nothing at all
-    # if the named username doesn't exist yet (e.g. redeploying before
-    # that person has registered).
-    promote_username = os.environ.get("PROMOTE_TO_ADMIN", "").strip()
-    if promote_username:
-        conn.execute(
-            "UPDATE users SET is_admin=1 WHERE username=? AND is_admin=0",
-            (promote_username,),
-        )
 
     conn.commit()
     conn.close()
@@ -543,11 +424,10 @@ def get_user_by_id(user_id):
 
 
 def verify_login(username, password):
-    """Backward-compatible wrapper around authenticate() that returns just
-    the user row (or None), for any caller that doesn't need lockout
-    details. Prefer authenticate() directly in new code so a locked-out
-    account can be reported to the user distinctly from a wrong password."""
-    return authenticate(username, password)["user"]
+    user = get_user_by_username(username)
+    if user and user["password_hash"] == hash_password(password):
+        return user
+    return None
 
 
 # ---------------------------------------------------------------------------

@@ -1,32 +1,3 @@
-// ===== CSRF: attach token to every same-origin state-changing fetch() =====
-// The server (Flask-WTF) requires an X-CSRFToken header on every
-// POST/PUT/PATCH/DELETE request. Rather than editing every calculator
-// template's fetch() call individually, this patches the single global
-// fetch() function once -- since it runs before any click-triggered fetch
-// call can fire, every postJSON() call, every admin-panel action, quiz
-// submission, and PDF export automatically gets the header for free.
-(function initCsrfFetch() {
-  const tokenMeta = document.querySelector('meta[name="csrf-token"]');
-  const csrfToken = tokenMeta ? tokenMeta.getAttribute('content') : null;
-  if (!csrfToken) return;
-
-  const originalFetch = window.fetch.bind(window);
-  window.fetch = function (input, init) {
-    const method = ((init && init.method) || 'GET').toUpperCase();
-    const isStateChanging = !['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method);
-    const url = typeof input === 'string' ? input : (input && input.url) || '';
-    const isSameOrigin = url.startsWith('/') || url.startsWith(window.location.origin);
-
-    if (isStateChanging && isSameOrigin) {
-      init = init || {};
-      const headers = new Headers(init.headers || {});
-      headers.set('X-CSRFToken', csrfToken);
-      init = { ...init, headers };
-    }
-    return originalFetch(input, init);
-  };
-})();
-
 // ===== Theme (dark/light mode) =====
 (function initTheme(){
   const saved = localStorage.getItem('dmc-theme') || 'light';

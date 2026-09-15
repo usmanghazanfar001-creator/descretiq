@@ -111,76 +111,38 @@ def ads_txt():
     )
 
 
-@main_bp.route("/google0711ece6ac353e09.html")
-def google_site_verification():
-    """Google site-ownership verification (Search Console / AdSense).
-
-    Google's HTML-file verification method requires this exact file to be
-    reachable at the site root -- https://YOUR-DOMAIN/google0711ece6ac353e09.html,
-    not /static/google0711ece6ac353e09.html -- which is why it needs its own
-    route rather than living as a plain static file. The required content is
-    always this single fixed line naming the file itself; Google checks for
-    that line, nothing else.
-
-    Do not remove this route after verification succeeds -- Google re-checks
-    the file periodically to keep the site verified."""
-    return Response(
-        "google-site-verification: google0711ece6ac353e09.html",
-        mimetype="text/html",
-    )
-
-
-@main_bp.route("/sitemap.xml")
-def sitemap():
-    """XML sitemap for search engines, built from the same MODULES list that
-    drives navigation -- so every module is automatically included/excluded
-    from the sitemap exactly as it is from the site itself, with no second
-    list to keep in sync.
-
-    Only public, indexable pages are listed. Login-gated personal pages
-    (history, account) and the admin panel are deliberately left out --
-    listing pages a crawler can't actually read as a logged-out visitor
-    provides no SEO value and can look like cloaking."""
-    base = request.url_root.rstrip("/")
-    urls = [
-        {"loc": base + "/", "changefreq": "weekly", "priority": "1.0"},
-        {"loc": base + "/login", "changefreq": "yearly", "priority": "0.3"},
-        {"loc": base + "/register", "changefreq": "yearly", "priority": "0.3"},
-    ]
-    for m in MODULES:
-        urls.append({
-            "loc": f"{base}/{m['slug']}",
-            "changefreq": "monthly",
-            "priority": "0.8",
-        })
-
-    xml_parts = ['<?xml version="1.0" encoding="UTF-8"?>',
-                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u in urls:
-        xml_parts.append(
-            f"  <url><loc>{u['loc']}</loc>"
-            f"<changefreq>{u['changefreq']}</changefreq>"
-            f"<priority>{u['priority']}</priority></url>"
-        )
-    xml_parts.append("</urlset>")
-
-    return Response("\n".join(xml_parts), mimetype="application/xml")
-
-
 @main_bp.route("/robots.txt")
 def robots_txt():
-    """Standard robots.txt -- allows crawling of every public page and
-    points crawlers at /sitemap.xml, while disallowing the admin panel and
-    personal, login-gated pages (history, account) that provide no SEO
-    value and shouldn't be indexed."""
-    base = request.url_root.rstrip("/")
+    """Tells search-engine crawlers everything is indexable and points them
+    at the sitemap. Login-only/account pages are excluded since there's
+    nothing there for a crawler to index."""
+    base_url = os.environ.get("APP_BASE_URL", request.url_root.rstrip("/"))
     lines = [
         "User-agent: *",
         "Allow: /",
-        "Disallow: /admin/",
-        "Disallow: /history",
         "Disallow: /account",
-        "",
-        f"Sitemap: {base}/sitemap.xml",
+        "Disallow: /admin",
+        "Disallow: /api/",
+        f"Sitemap: {base_url}/sitemap.xml",
     ]
-    return Response("\n".join(lines), mimetype="text/plain")
+    return Response("\n".join(lines) + "\n", mimetype="text/plain")
+
+
+@main_bp.route("/sitemap.xml")
+def sitemap_xml():
+    """A basic XML sitemap covering every public page -- the home page,
+    all calculator modules, and quiz/practice/history. Regenerated on
+    every request from MODULES, so it can never drift out of sync with
+    the actual set of pages the way a hand-maintained file would."""
+    base_url = os.environ.get("APP_BASE_URL", request.url_root.rstrip("/"))
+    urls = [""] + [f"/{m['slug']}" for m in MODULES] + ["/history"]
+    entries = "".join(
+        f"<url><loc>{base_url}{path}</loc></url>" for path in urls
+    )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        f"{entries}"
+        "</urlset>"
+    )
+    return Response(xml, mimetype="application/xml")

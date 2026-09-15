@@ -135,18 +135,10 @@ def login():
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
-        result = db.authenticate(username, password)
-
-        if result["locked"]:
-            minutes = max(1, -(-result["retry_after"] // 60))  # ceil to whole minutes
-            flash(f"Too many failed attempts. Try again in about {minutes} minute(s).")
-            return render_template("login.html")
-
-        user = result["user"]
+        user = db.verify_login(username, password)
         if not user:
             flash("Invalid username or password.")
             return render_template("login.html")
-
         session["user_id"] = user["id"]
         session["username"] = user["username"]
         return redirect(request.form.get("next") or request.args.get("next") or url_for("main.home"))

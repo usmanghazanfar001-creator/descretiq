@@ -9,9 +9,7 @@ Run with:
 Then open http://127.0.0.1:5000 in your browser.
 """
 import os
-from flask import Flask, request, jsonify, redirect, url_for, flash
-from flask_wtf import CSRFProtect
-from flask_wtf.csrf import CSRFError
+from flask import Flask
 import database as db
 
 # Load a local .env file if python-dotenv is installed and one is present.
@@ -57,48 +55,7 @@ def create_app():
     )
     app.config["JSON_SORT_KEYS"] = False
     app.config["ADSENSE_PUBLISHER_ID"] = os.environ.get("ADSENSE_PUBLISHER_ID", "")
-
-    # ---- Secure session cookies ----
-    # HTTPONLY: stops any injected/third-party JS from reading the session
-    #   cookie (mitigates cookie theft via XSS).
-    # SAMESITE=Lax: the cookie isn't sent on cross-site requests initiated
-    #   by other sites (e.g. an <img>/<form> on some other domain), which
-    #   blocks the classic CSRF vector; still sent on normal top-level
-    #   navigation so following a link to the site works as expected.
-    # SECURE: browsers refuse to send a Secure cookie over plain HTTP, so
-    #   this is only turned on when we can be confident the site is being
-    #   served over HTTPS. Reuses the same DATABASE_URL/VERCEL signal the
-    #   database layer already uses to detect "this is a real deployment,
-    #   not `python app.py` on localhost" -- forcing it on unconditionally
-    #   would silently break login during local HTTP development.
-    is_production = bool(os.environ.get("DATABASE_URL") or os.environ.get("VERCEL"))
-    app.config["SESSION_COOKIE_HTTPONLY"] = True
-    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-    app.config["SESSION_COOKIE_SECURE"] = is_production
-
-    # ---- CSRF protection ----
-    # Applies to every POST/PUT/PATCH/DELETE route by default (safe GET/HEAD
-    # requests are never checked). The three plain HTML forms (login,
-    # register, admin login) carry the token as a hidden field. Every other
-    # POST in the app goes through fetch() -- postJSON() in main.js and the
-    # few templates with their own fetch() calls -- so static/js/main.js
-    # patches window.fetch once, globally, to attach the token as an
-    # X-CSRFToken header on same-origin requests. That single patch covers
-    # every calculator's /api/... endpoint and every /admin/... action
-    # without editing ~20 module templates individually.
-    csrf = CSRFProtect(app)
-
-    @app.errorhandler(CSRFError)
-    def handle_csrf_error(e):
-        # JSON API / admin-action requests expect a JSON body back, not an
-        # HTML error page the calling JS can't parse.
-        if request.path.startswith("/api/") or request.path.startswith("/admin/"):
-            return jsonify({
-                "ok": False,
-                "error": "Your session expired. Please refresh the page and try again.",
-            }), 400
-        flash("Your session expired. Please try again.")
-        return redirect(request.referrer or url_for("main.home"))
+    app.config["GOOGLE_SITE_VERIFICATION"] = os.environ.get("GOOGLE_SITE_VERIFICATION", "")
 
     app.register_blueprint(main_bp)
     app.register_blueprint(logic_bp)

@@ -13,19 +13,15 @@ def admin_login():
     if request.method == "POST":
         username = request.form.get("username", "")
         password = request.form.get("password", "")
-        result = db.authenticate(username, password)
-
-        if result["locked"]:
-            minutes = max(1, -(-result["retry_after"] // 60))  # ceil to whole minutes
-            flash(f"Too many failed attempts. Try again in about {minutes} minute(s).")
-            return render_template("admin_login.html")
-
-        user = result["user"]
-        if user and user["is_admin"]:
+        conn = db.get_connection()
+        row = conn.execute("SELECT * FROM users WHERE username=?", (username,)).fetchone()
+        conn.close()
+        if row and row["password_hash"] == db.hash_password(password) and row["is_admin"]:
             session["is_admin"] = True
             session["admin_username"] = username
+            session["admin_user_id"] = row["id"]
             return redirect(url_for("admin.admin_dashboard"))
-        flash("Invalid credentials. (Default demo login: admin / admin123)")
+        flash("Invalid credentials.")
     return render_template("admin_login.html")
 
 
@@ -33,7 +29,54 @@ def admin_login():
 def admin_logout():
     session.pop("is_admin", None)
     session.pop("admin_username", None)
+    session.pop("admin_user_id", None)
     return redirect(url_for("admin.admin_login"))
+
+
+@admin_bp.route("/admin/change-credentials", methods=["POST"])
+def admin_change_credentials():
+    if not is_logged_in():
+        return redirect(url_for("admin.admin_login"))
+
+    current_password = request.form.get("current_password", "")
+    new_username = request.form.get("new_username", "").strip()
+    new_password = request.form.get("new_password", "")
+    confirm_password = request.form.get("confirm_password", "")
+
+    user_id = session.get("admin_user_id")
+    conn = db.get_connection()
+    row = conn.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
+    conn.close()
+
+    # Re-checking the current password here (not just trusting the active
+    # session) means a browser left logged in on a shared computer still
+    # can't have its credentials silently changed by someone else walking
+    # up to it.
+    if not row or row["password_hash"] != db.hash_password(current_password):
+        flash("Current password is incorrect. No changes were made.")
+        return redirect(url_for("admin.admin_dashboard"))
+
+    if new_password and new_password != confirm_password:
+        flash("New password and confirmation don't match. No changes were made.")
+        return redirect(url_for("admin.admin_dashboard"))
+
+    if new_password and len(new_password) < 6:
+        flash("New password must be at least 6 characters. No changes were made.")
+        return redirect(url_for("admin.admin_dashboard"))
+
+    ok, error = db.update_admin_credentials(
+        user_id,
+        new_username=new_username or None,
+        new_password=new_password or None,
+    )
+    if not ok:
+        flash(error)
+        return redirect(url_for("admin.admin_dashboard"))
+
+    if new_username:
+        session["admin_username"] = new_username
+    flash("Admin credentials updated. Use the new login next time.")
+    return redirect(url_for("admin.admin_dashboard"))
 
 
 @admin_bp.route("/admin")
@@ -47,7 +90,8 @@ def admin_dashboard():
     scores = conn.execute("SELECT * FROM scores ORDER BY id DESC LIMIT 50").fetchall()
     conn.close()
     return render_template("admin_dashboard.html", questions=questions, problems=problems,
-                            users=users, scores=scores)
+                            users=users, scores=scores,
+                            admin_username=session.get("admin_username"))
 
 
 @admin_bp.route("/admin/question/add", methods=["POST"])
