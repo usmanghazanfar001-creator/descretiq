@@ -57,6 +57,7 @@ def create_app():
     )
     app.config["JSON_SORT_KEYS"] = False
     app.config["ADSENSE_PUBLISHER_ID"] = os.environ.get("ADSENSE_PUBLISHER_ID", "")
+    app.config["GA_MEASUREMENT_ID"] = os.environ.get("GA_MEASUREMENT_ID", "")
 
     # ---- Secure session cookies ----
     # HTTPONLY: stops any injected/third-party JS from reading the session
