@@ -1,4 +1,5 @@
 import random
+from datetime import datetime
 from flask import Blueprint, render_template, request, jsonify, session
 import database as db
 from routes.auth import premium_required, resolve_history_username
@@ -69,9 +70,10 @@ def api_quiz_submit():
             "explanation": row["explanation"] if row else ""
         })
     total = len(answers)
+    saved_at = datetime.utcnow().isoformat()
     conn.execute(
-        "INSERT INTO scores (username, topic, score, total, time_taken_seconds, taken_at) VALUES (?,?,?,?,?,datetime('now'))",
-        (username, topic, score, total, time_taken)
+        "INSERT INTO scores (username, topic, score, total, time_taken_seconds, taken_at) VALUES (?,?,?,?,?,?)",
+        (username, topic, score, total, time_taken, saved_at)
     )
     conn.commit()
     conn.close()
@@ -83,9 +85,14 @@ def api_quiz_submit():
 def api_leaderboard():
     conn = db.get_connection()
     rows = conn.execute(
-        "SELECT username, topic, score, total, time_taken_seconds, taken_at, "
-        "ROUND(100.0*score/total, 1) AS percentage "
-        "FROM scores ORDER BY percentage DESC, time_taken_seconds ASC LIMIT 20"
+        "SELECT username, topic, score, total, time_taken_seconds, taken_at "
+        "FROM scores"
     ).fetchall()
     conn.close()
-    return jsonify([dict(r) for r in rows])
+    results = []
+    for r in rows:
+        row = dict(r)
+        row["percentage"] = round(100.0 * row["score"] / row["total"], 1) if row["total"] else 0.0
+        results.append(row)
+    results.sort(key=lambda r: (-r["percentage"], r["time_taken_seconds"]))
+    return jsonify(results[:20])

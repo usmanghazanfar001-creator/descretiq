@@ -118,6 +118,13 @@ document.getElementById('submitQuizBtn').addEventListener('click', async () => {
   });
   document.getElementById('quizArea').style.display = 'none';
   const resultArea = document.getElementById('quizResultArea');
+  if (status !== 200 || !data || !data.ok) {
+    resultArea.innerHTML = `<div class="card-ledger p-4">
+      <p class="text-danger">Something went wrong saving your quiz result. Please try again.</p>
+      <button class="btn btn-outline-ledger mt-2" onclick="location.reload()">Retry</button>
+    </div>`;
+    return;
+  }
   resultArea.innerHTML = `<div class="card-ledger p-4">
     <h3 style="font-size:1.2rem;">Score: ${data.score} / ${data.total}</h3>
     ${data.details.map(d => `
