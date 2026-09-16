@@ -110,6 +110,7 @@ document.getElementById('funcForm').addEventListener('submit', async (e) => {
         r.inverse_mapping.map(m => `${m.from} \u2192 ${m.to}`).join(', ') + `</p>`;
     }
   }
+  html += stepsHTML(r.steps, 'Step-by-step (easy method)');
   html += `</div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('funcContent', 'Function Analysis'));
@@ -130,6 +131,7 @@ document.getElementById('composeForm').addEventListener('submit', async (e) => {
   });
   html += `</table>`;
   if (r.errors.length) html += `<ul class="text-danger" style="font-size:0.85rem;">${r.errors.map(e=>`<li>${e}</li>`).join('')}</ul>`;
+  html += stepsHTML(r.steps, 'Step-by-step (easy method)');
   html += `</div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('composeContent', 'Function Composition'));

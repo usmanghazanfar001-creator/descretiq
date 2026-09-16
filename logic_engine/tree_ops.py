@@ -19,6 +19,21 @@ def is_tree(graph):
         reasons.append("graph is not connected")
     if not edge_condition:
         reasons.append(f"has {e} edges, but a tree on {n} vertices needs exactly {n-1}")
+
+    steps = [
+        f"Easy method \u2014 a graph is a tree iff it is (1) connected and (2) has exactly "
+        f"|V|-1 edges (no extra edges to form a cycle).",
+        f"Count vertices and edges: |V| = {n}, |E| = {e}. Required edges for a tree = "
+        f"|V|-1 = {n - 1}.",
+        f"Edge count check: {e} {'==' if edge_condition else '!='} {n - 1} "
+        f"\u2192 {'passes' if edge_condition else 'fails'}.",
+        f"Connectivity check (can every vertex reach every other vertex?): "
+        f"{'connected' if connected else 'NOT connected'} \u2192 "
+        f"{'passes' if connected else 'fails'}.",
+        f"Both conditions {'hold' if is_tree_result else 'do not both hold'} "
+        f"\u2192 {'this IS a tree.' if is_tree_result else 'this is NOT a tree (' + '; '.join(reasons) + ').'}",
+    ]
+
     return {
         "is_tree": is_tree_result,
         "vertex_count": n,
@@ -26,6 +41,7 @@ def is_tree(graph):
         "required_edges": n - 1,
         "connected": connected,
         "reasons": reasons,
+        "steps": steps,
     }
 
 
@@ -65,18 +81,34 @@ def parse_level_order(text):
 
 def traversals(root):
     pre, ino, post = [], [], []
+    steps = [
+        "Easy method \u2014 all three traversals visit left subtree, then node, then right "
+        "subtree, but write the node down at a different point:",
+        "Preorder: write node \u2192 go left \u2192 go right (node comes first).",
+        "Inorder: go left \u2192 write node \u2192 go right (node comes in the middle).",
+        "Postorder: go left \u2192 go right \u2192 write node (node comes last).",
+    ]
 
-    def visit(node):
+    def visit(node, depth=0):
         if node is None:
             return
         pre.append(node.val)
-        visit(node.left)
+        steps.append(f"{'  ' * depth}Visit {node.val}: preorder records it now \u2192 "
+                     f"[{', '.join(str(x) for x in pre)}].")
+        visit(node.left, depth + 1)
         ino.append(node.val)
-        visit(node.right)
+        steps.append(f"{'  ' * depth}Back at {node.val} after left subtree: inorder records "
+                     f"it now \u2192 [{', '.join(str(x) for x in ino)}].")
+        visit(node.right, depth + 1)
         post.append(node.val)
+        steps.append(f"{'  ' * depth}Back at {node.val} after right subtree: postorder records "
+                     f"it now \u2192 [{', '.join(str(x) for x in post)}].")
 
     visit(root)
-    return {"preorder": pre, "inorder": ino, "postorder": post}
+    steps.append(f"Final \u2014 Preorder: {' \u2192 '.join(str(x) for x in pre)}. "
+                 f"Inorder: {' \u2192 '.join(str(x) for x in ino)}. "
+                 f"Postorder: {' \u2192 '.join(str(x) for x in post)}.")
+    return {"preorder": pre, "inorder": ino, "postorder": post, "steps": steps}
 
 
 def tree_stats(root):

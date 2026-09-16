@@ -51,10 +51,10 @@ def api_equivalence():
     data = request.get_json()
     expr1, expr2 = data.get("expression1", ""), data.get("expression2", "")
     try:
-        equivalent, counter = pl.are_equivalent(expr1, expr2)
+        equivalent, counter, steps = pl.are_equivalent(expr1, expr2)
         db.log_history(resolve_history_username(data), "Propositional Logic", "Equivalence",
                         f"{expr1} vs {expr2}", str(equivalent))
-        return jsonify({"ok": True, "equivalent": equivalent, "counterexample": counter})
+        return jsonify({"ok": True, "equivalent": equivalent, "counterexample": counter, "steps": steps})
     except LogicSyntaxError as e:
         return jsonify({"ok": False, "error": str(e)}), 400
 

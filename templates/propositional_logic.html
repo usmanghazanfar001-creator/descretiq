@@ -96,13 +96,24 @@ document.getElementById('truthForm').addEventListener('submit', async (e) => {
   let html = `<div class="result-title">Normalized: <span class="mono">${t.normalized}</span></div>`;
   html += '<div class="table-responsive"><table class="table-ledger" id="truthTableContent"><thead><tr>';
   t.variables.forEach(v => html += `<th>${v}</th>`);
-  html += `<th>${t.normalized}</th></tr></thead><tbody>`;
+  // Sub-expression columns show the easy, build-it-up-piece-by-piece method:
+  // every intermediate step is evaluated and shown before the final column.
+  t.sub_expr_labels.forEach((lbl, i) => {
+    const isLast = i === t.sub_expr_labels.length - 1;
+    html += `<th${isLast ? ' style="border-left:2px solid var(--accent);"' : ''}>${lbl}</th>`;
+  });
+  html += `</tr></thead><tbody>`;
   t.rows.forEach(r => {
     html += '<tr>';
     t.variables.forEach(v => html += `<td>${r.assignment[v] ? 'T' : 'F'}</td>`);
-    html += `<td>${boolBadge(r.result)}</td></tr>`;
+    r.sub_results.forEach((sr, i) => {
+      const isLast = i === r.sub_results.length - 1;
+      html += `<td${isLast ? ' style="border-left:2px solid var(--accent);"' : ''}>${sr.value ? 'T' : 'F'}</td>`;
+    });
+    html += `</tr>`;
   });
   html += '</tbody></table></div>';
+  html += stepsHTML(t.steps, 'Step-by-step (easy method)');
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('truthTableContent', 'Truth Table'));
 });
@@ -117,7 +128,8 @@ document.getElementById('classifyForm').addEventListener('submit', async (e) => 
   const cls = data.result.classification;
   const badgeClass = cls === 'Contradiction' ? 'badge-false' : (cls === 'Tautology' ? 'badge-true' : 'badge-soft');
   let html = `<div id="classifyContent"><div class="result-title">Classification</div>
-    <span class="badge ${badgeClass}" style="font-size:1rem;">${cls}</span></div>`;
+    <span class="badge ${badgeClass}" style="font-size:1rem;">${cls}</span>
+    ${stepsHTML(data.result.steps, 'Step-by-step (easy method)')}</div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('classifyContent', 'Classification'));
 });
@@ -135,6 +147,7 @@ document.getElementById('equivForm').addEventListener('submit', async (e) => {
     ? `<span class="badge badge-true" style="font-size:1rem;">Logically Equivalent</span>`
     : `<span class="badge badge-false" style="font-size:1rem;">Not Equivalent</span>
        <p class="mt-2 mono">Counterexample: ${JSON.stringify(data.counterexample)}</p>`;
+  html += stepsHTML(data.steps, 'Step-by-step (easy method)');
   html += `</div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('equivContent', 'Equivalence Check'));
@@ -152,6 +165,7 @@ document.getElementById('simplifyForm').addEventListener('submit', async (e) => 
     <div class="result-title">Original</div><p class="mono">${r.original}</p>
     <div class="result-title">Rule-based Simplification</div><p class="mono">${r.rule_simplified}</p>
     <div class="result-title">Sum of Products (from truth table)</div><p class="mono">${r.sum_of_products}</p>
+    ${stepsHTML(r.steps, 'Step-by-step (easy method)')}
   </div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('simplifyContent', 'Simplification'));

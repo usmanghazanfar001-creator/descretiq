@@ -25,11 +25,13 @@
     <div class="text-center mb-3">
       <div class="brand-mark"><i class="bi bi-shield-lock"></i></div>
       <h1 style="font-size:1.35rem; margin-top:0.2rem;">Admin Panel</h1>
+      <p class="text-body-secondary" style="font-size:0.82rem;">Restricted access</p>
     </div>
     {% with messages = get_flashed_messages() %}
       {% if messages %}{% for msg in messages %}<div class="alert alert-warning py-2" style="font-size:0.85rem;">{{ msg }}</div>{% endfor %}{% endif %}
     {% endwith %}
     <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label class="form-label">Username</label>
       <input type="text" name="username" class="form-control mb-2" required>
       <label class="form-label">Password</label>

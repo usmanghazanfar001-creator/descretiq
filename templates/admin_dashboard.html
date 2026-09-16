@@ -12,7 +12,6 @@
   <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-problems">Practice Problems ({{ problems|length }})</button></li>
   <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-users">Users ({{ users|length }})</button></li>
   <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-scores">Quiz Results ({{ scores|length }})</button></li>
-  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-settings"><i class="bi bi-gear"></i> Settings</button></li>
 </ul>
 
 <div class="tab-content">
@@ -108,33 +107,6 @@
         {% endfor %}
         </tbody>
       </table>
-    </div>
-  </div>
-
-  <div class="tab-pane fade" id="tab-settings">
-    <div class="card-ledger p-4" style="max-width:420px;">
-      <h3 style="font-size:1rem;"><i class="bi bi-key"></i> Change Admin Credentials</h3>
-      <p class="text-body-secondary" style="font-size:0.82rem;">
-        Signed in as <strong>{{ admin_username }}</strong>. Leave the new username/password
-        fields blank to keep them unchanged &mdash; only the fields you fill in get updated.
-      </p>
-      <form method="POST" action="{{ url_for('admin.admin_change_credentials') }}">
-        <label class="form-label">Current Password <span class="text-danger">*</span></label>
-        <input type="password" name="current_password" class="form-control mb-3" required
-               placeholder="Required to confirm any change">
-
-        <label class="form-label">New Username</label>
-        <input type="text" name="new_username" class="form-control mb-3" placeholder="Leave blank to keep current">
-
-        <label class="form-label">New Password</label>
-        <input type="password" name="new_password" class="form-control mb-2" minlength="6"
-               placeholder="Leave blank to keep current">
-
-        <label class="form-label">Confirm New Password</label>
-        <input type="password" name="confirm_password" class="form-control mb-3" minlength="6">
-
-        <button type="submit" class="btn btn-accent w-100">Update Credentials</button>
-      </form>
     </div>
   </div>
 </div>

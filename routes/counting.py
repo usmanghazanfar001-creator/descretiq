@@ -19,6 +19,7 @@ def api_factorial():
         n = int(data.get("n"))
         result = cops.factorial(n)
         return jsonify({"ok": True, "result": result})
+
     except (cops.CountingError, ValueError) as e:
         return jsonify({"ok": False, "error": str(e)}), 400
 

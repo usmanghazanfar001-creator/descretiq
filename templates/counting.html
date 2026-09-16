@@ -92,15 +92,15 @@ async function handleSimple(formId, url, buildBody, resultId, formatFn){
 
 handleSimple('factForm', '/api/counting/factorial',
   () => ({n: document.getElementById('factN').value}),
-  'factResult', (d) => `<span class="mono">Result = ${d.result}</span>`);
+  'factResult', (d) => `<span class="mono">Result = ${d.result.result}</span>${stepsHTML(d.result.steps)}`);
 
 handleSimple('permForm', '/api/counting/permutation',
   () => ({n: document.getElementById('permN').value, r: document.getElementById('permR').value}),
-  'permResult', (d) => `<span class="mono">${d.formula}</span>`);
+  'permResult', (d) => `<span class="mono">${d.result.formula}</span>${stepsHTML(d.result.steps)}`);
 
 handleSimple('combForm', '/api/counting/combination',
   () => ({n: document.getElementById('combN').value, r: document.getElementById('combR').value}),
-  'combResult', (d) => `<span class="mono">${d.formula}</span>`);
+  'combResult', (d) => `<span class="mono">${d.result.formula}</span>${stepsHTML(d.result.steps)}`);
 
 handleSimple('addForm', '/api/counting/addition-rule',
   () => ({tasks: document.getElementById('addTasks').value.split(',').map(s=>s.trim())}),

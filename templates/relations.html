@@ -142,6 +142,7 @@ document.getElementById('relForm').addEventListener('submit', async (e) => {
     html += `<div class="result-title mt-2">Equivalence Classes</div><p class="mono">` +
       r.equivalence_classes.map(c => `{${c.join(', ')}}`).join(', ') + `</p>`;
   }
+  html += stepsHTML(r.steps, 'Step-by-step (easy method)');
   html += `</div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('relContent', 'Relation Analysis'));
@@ -160,6 +161,7 @@ document.getElementById('closureForm').addEventListener('submit', async (e) => {
   let html = `<div id="closureContent">
     <div class="result-title">Original</div><p class="mono">${r.original.map(p=>`(${p[0]},${p[1]})`).join(', ')}</p>
     <div class="result-title">${r.closure_type} closure</div><p class="mono">${r.closure.map(p=>`(${p[0]},${p[1]})`).join(', ')}</p>
+    ${stepsHTML(r.steps, 'Step-by-step (easy method)')}
   </div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('closureContent', 'Relation Closure'));
@@ -174,7 +176,7 @@ document.getElementById('relComposeForm').addEventListener('submit', async (e) =
   });
   if (status !== 200) { panel.innerHTML = `<div class="text-danger">${data.error}</div>`; return; }
   const r = data.result;
-  let html = `<div id="relComposeContent"><div class="result-title">S &#8728; R</div><p class="mono">${r.S_composed_R.map(p=>`(${p[0]},${p[1]})`).join(', ')}</p></div>`;
+  let html = `<div id="relComposeContent"><div class="result-title">S &#8728; R</div><p class="mono">${r.S_composed_R.map(p=>`(${p[0]},${p[1]})`).join(', ')}</p>${stepsHTML(r.steps, 'Step-by-step (easy method)')}</div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('relComposeContent', 'Relation Composition'));
 });

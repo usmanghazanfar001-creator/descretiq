@@ -55,6 +55,7 @@ document.getElementById('isTreeForm').addEventListener('submit', async (e) => {
       <tr><td>Connected</td><td>${boolBadge(r.connected)}</td></tr>
     </table>`;
   if (r.reasons.length) html += `<p style="font-size:0.85rem;">${r.reasons.join('; ')}</p>`;
+  html += stepsHTML(r.steps, 'Step-by-step (easy method)');
   panel.innerHTML = html;
 });
 
@@ -78,6 +79,7 @@ document.getElementById('travForm').addEventListener('submit', async (e) => {
       <tr><td>Full binary tree?</td><td>${boolBadge(r.is_full_binary_tree)}</td></tr>
       <tr><td>Complete binary tree?</td><td>${boolBadge(r.is_complete_binary_tree)}</td></tr>
     </table>`;
+  html += stepsHTML(r.steps, 'Step-by-step (easy method)');
   panel.innerHTML = html;
 });
 </script>

@@ -1,3 +1,32 @@
+// ===== CSRF: attach token to every same-origin state-changing fetch() =====
+// The server (Flask-WTF) requires an X-CSRFToken header on every
+// POST/PUT/PATCH/DELETE request. Rather than editing every calculator
+// template's fetch() call individually, this patches the single global
+// fetch() function once -- since it runs before any click-triggered fetch
+// call can fire, every postJSON() call, every admin-panel action, quiz
+// submission, and PDF export automatically gets the header for free.
+(function initCsrfFetch() {
+  const tokenMeta = document.querySelector('meta[name="csrf-token"]');
+  const csrfToken = tokenMeta ? tokenMeta.getAttribute('content') : null;
+  if (!csrfToken) return;
+
+  const originalFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    const method = ((init && init.method) || 'GET').toUpperCase();
+    const isStateChanging = !['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes(method);
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const isSameOrigin = url.startsWith('/') || url.startsWith(window.location.origin);
+
+    if (isStateChanging && isSameOrigin) {
+      init = init || {};
+      const headers = new Headers(init.headers || {});
+      headers.set('X-CSRFToken', csrfToken);
+      init = { ...init, headers };
+    }
+    return originalFetch(input, init);
+  };
+})();
+
 // ===== Theme (dark/light mode) =====
 (function initTheme(){
   const saved = localStorage.getItem('dmc-theme') || 'light';
@@ -147,6 +176,14 @@ async function postJSON(url, body){
   });
   const data = await res.json();
   return {status: res.status, data};
+}
+
+function stepsHTML(steps, title){
+  if (!steps || !steps.length) return '';
+  const items = steps.map(s => `<li class="mono" style="margin-bottom:4px;">${s}</li>`).join('');
+  return `<details class="mt-2" open><summary style="cursor:pointer; font-weight:600;">${title || 'Step-by-step'}</summary>
+    <ol style="font-size:0.85rem; padding-left:1.2rem; margin-top:0.5rem;">${items}</ol>
+  </details>`;
 }
 
 function boolBadge(value){

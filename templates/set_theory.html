@@ -102,6 +102,7 @@ document.getElementById('setsForm').addEventListener('submit', async (e) => {
     <details class="mt-2"><summary style="cursor:pointer;">Show Power Set of A</summary>
       <p style="word-break:break-all;">${r.power_set_A.join(', ')}</p>
     </details>
+    ${stepsHTML(r.steps, 'Step-by-step (easy method)')}
   </div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('setsContent', 'Set Operations'));

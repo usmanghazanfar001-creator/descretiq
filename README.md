@@ -31,7 +31,9 @@ practice-problem generator, and an admin panel — built with **Flask**,
 - **Module 10 — Practice**: randomized practice problems with hints and
   full solutions, filterable by topic and difficulty.
 - **Admin Panel**: add/remove quiz questions and practice problems, manage
-  users, and review quiz results (login: `admin` / `admin123`).
+  users, and review quiz results. Access is restricted to a single admin
+  account you control via `ADMIN_USERNAME`/`ADMIN_PASSWORD` (see "Admin
+  Access" below) — no default credentials are shipped.
 - **Extras**: dark/light mode, global module search, calculation history log,
   PDF export, print, and copy-to-clipboard on results.
 
@@ -96,13 +98,19 @@ admin account) are created automatically on first run.
 
 ## Admin Access
 
-Navigate to `/admin/login`.
+Navigate to `/admin/login`. No default admin account is seeded — you
+control exactly who that is:
 
-- **Username:** `admin`
-- **Password:** `admin123`
-
-> Change these credentials before any real deployment — they are seeded
-> for demonstration purposes only.
+- **Recommended:** set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in your
+  environment (see `.env.example`) before starting the app. That exact
+  account is created/updated as the sole admin on every startup, so only
+  someone with your server's environment variables can log in as admin.
+- **If left unset:** on first run only, a random strong password is
+  generated for a user named `admin` and printed **once** to the server
+  console/log — it is never shown in the browser or stored anywhere in
+  plaintext. Log in with it, then change it immediately from `/account`.
+- You can also promote an existing normal account to admin by setting
+  `PROMOTE_TO_ADMIN=<your-username>` in the environment and restarting.
 
 ## Deploying to Vercel (or another serverless host)
 
