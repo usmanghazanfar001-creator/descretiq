@@ -41,6 +41,29 @@
   </div>
 </div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Set Theory</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Set theory studies collections of distinct objects, called sets, and the operations that combine or compare them. It provides the basic vocabulary for nearly all of mathematics: functions, relations, and even numbers themselves are typically defined in terms of sets. This calculator computes the standard set operations directly, but understanding how each one is built up from individual elements is what makes the results predictable rather than mysterious.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Union (A &cup; B)</strong>: every element that belongs to A, to B, or to both.</li>
+        <li><strong>Intersection (A &cap; B)</strong>: only the elements that belong to both A and B.</li>
+        <li><strong>Difference (A - B)</strong>: elements in A that are not in B.</li>
+        <li><strong>Complement (A&#772;)</strong>: elements of the universal set U that are not in A.</li>
+        <li><strong>Subset (A &sube; B)</strong>: every element of A is also an element of B.</li>
+        <li><strong>Cartesian Product (A &times; B)</strong>: the set of all ordered pairs (a, b) with a in A and b in B.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Let A = {1,2,3,4} and B = {3,4,5,6}. Then A &cup; B = {1,2,3,4,5,6} (combine everything, no duplicates), A &cap; B = {3,4} (only what's shared), and A - B = {1,2} (what's in A but disappears once we remove B's elements). Notice |A &times; B| = |A| &times; |B| = 16, one pair for every combination of an A-element with a B-element.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Database theory: joins, unions, and filters in SQL mirror set operations directly.</li>
+        <li>Probability theory, where events are modeled as sets and outcomes as elements.</li>
+        <li>Software engineering: deduplication, permission systems, and tag filtering all use set logic.</li>
+        <li>Venn diagram reasoning in everyday problem solving and data analysis.</li>
+  </ul>
+</div>
+
 {% endblock %}
 
 {% block extra_scripts %}

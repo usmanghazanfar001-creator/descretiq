@@ -68,6 +68,29 @@
   </div>
 </div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Probability</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Probability quantifies uncertainty: given a set of possible outcomes, it assigns each a number between 0 and 1 representing how likely it is. Discrete probability &mdash; where outcomes can be counted rather than measured continuously &mdash; connects directly to the combinatorics covered in the Counting module, since most probabilities here reduce to counting favorable outcomes over total outcomes.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Sample space</strong>: the set of all possible outcomes of an experiment.</li>
+        <li><strong>Event</strong>: any subset of the sample space.</li>
+        <li><strong>P(A) = favorable outcomes / total outcomes</strong>, for equally likely outcomes.</li>
+        <li><strong>Independence</strong>: events A and B are independent if P(A &cap; B) = P(A)&middot;P(B).</li>
+        <li><strong>Conditional probability P(A|B)</strong>: the probability of A given that B has already occurred, = P(A &cap; B) / P(B).</li>
+        <li><strong>Bayes' theorem</strong>: relates P(A|B) to P(B|A), letting you "flip" conditional probabilities.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Rolling two fair dice, what's the probability the sum is 7? There are 36 equally likely outcomes total, and exactly 6 of them sum to 7: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1). So P(sum=7) = 6/36 = 1/6 &mdash; the most likely single sum when rolling two dice.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Risk assessment in insurance and finance.</li>
+        <li>Machine learning models (naive Bayes classifiers, probabilistic reasoning).</li>
+        <li>Genetics and inheritance probability calculations.</li>
+        <li>Game design and gambling odds calculation.</li>
+  </ul>
+</div>
+
 {% endblock %}
 {% block extra_scripts %}
 <script>

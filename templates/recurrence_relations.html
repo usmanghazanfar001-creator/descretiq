@@ -41,6 +41,27 @@
   <strong>Example:</strong> Fibonacci is a<sub>n</sub>=a<sub>n-1</sub>+a<sub>n-2</sub> with a<sub>0</sub>=0, a<sub>1</sub>=1 (c<sub>1</sub>=1, c<sub>2</sub>=1) — try the defaults above.
 </div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Recurrence Relations</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A recurrence relation defines each term of a sequence in terms of earlier terms, like the Fibonacci sequence where each number is the sum of the two before it. Solving a recurrence means finding a direct (closed-form) formula that computes any term without needing all the previous ones &mdash; essential for analyzing how fast recursive algorithms run.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Recurrence relation</strong>: a rule like a<sub>n</sub> = a<sub>n-1</sub> + a<sub>n-2</sub>, plus base case(s).</li>
+        <li><strong>Closed-form solution</strong>: a direct formula for a<sub>n</sub> not requiring earlier terms.</li>
+        <li><strong>Characteristic equation</strong>: for linear recurrences, substituting a<sub>n</sub> = r<sup>n</sup> turns the recurrence into a polynomial equation whose roots determine the closed form.</li>
+        <li><strong>Master theorem</strong>: gives closed-form time complexity for divide-and-conquer recurrences like T(n) = aT(n/b) + f(n).</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">For a<sub>n</sub> = 5a<sub>n-1</sub> - 6a<sub>n-2</sub>, the characteristic equation is r&sup2; - 5r + 6 = 0, which factors to (r-2)(r-3) = 0, giving roots r = 2 and r = 3. The closed form is therefore a<sub>n</sub> = C&#8321;&middot;2<sup>n</sup> + C&#8322;&middot;3<sup>n</sup>, with constants found from the base cases.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Analyzing recursive algorithm runtime (e.g. merge sort's T(n) = 2T(n/2) + n).</li>
+        <li>Population growth and financial compound-interest models.</li>
+        <li>Dynamic programming, which is fundamentally about efficiently evaluating a recurrence.</li>
+        <li>Fractal geometry and self-similar structure analysis.</li>
+  </ul>
+</div>
+
 {% endblock %}
 {% block extra_scripts %}
 <script>

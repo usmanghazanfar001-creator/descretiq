@@ -60,6 +60,29 @@
   </ul>
 </div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Graph Theory</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A graph is a collection of vertices (nodes) connected by edges, used to model any system of pairwise relationships: social networks, road maps, computer networks, and dependency chains all reduce to graphs. This module lets you build a graph and immediately see its structural properties &mdash; degree, connectivity, cycles &mdash; which are the building blocks for the algorithms covered in the Graph Algorithms module.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Vertex degree</strong>: the number of edges touching a vertex.</li>
+        <li><strong>Path</strong>: a sequence of edges connecting a sequence of distinct vertices.</li>
+        <li><strong>Cycle</strong>: a path that starts and ends at the same vertex with no repeated edges.</li>
+        <li><strong>Connected graph</strong>: every pair of vertices has a path between them.</li>
+        <li><strong>Directed vs. undirected</strong>: edges can be one-way (directed) or two-way (undirected).</li>
+        <li><strong>Bipartite graph</strong>: vertices split into two groups with edges only between groups, never within.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">A graph with vertices {1,2,3} and edges {(1,2),(2,3)} has 3 vertices and 2 edges &mdash; exactly one less edge than vertices, and it's connected with no cycles, which means (as this calculator's tree-checker confirms) it satisfies both conditions required to be a tree.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Social network analysis (friend/follower graphs).</li>
+        <li>GPS routing and network topology design.</li>
+        <li>Dependency resolution in build systems and package managers.</li>
+        <li>Circuit design, where components and wires form a graph.</li>
+  </ul>
+</div>
+
 {% endblock %}
 
 {% block extra_scripts %}

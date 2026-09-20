@@ -23,6 +23,28 @@
 
 <div class="result-panel" id="circuitResult"></div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Logic Circuits</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Logic circuits are physical or simulated networks of logic gates (AND, OR, NOT, XOR, NAND, NOR) that implement boolean functions in hardware. Every digital device, from a calculator to a CPU, is built from these fundamental building blocks wired together. This module lets you evaluate a circuit's output for given inputs and see how gates combine to produce more complex behavior.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>AND gate</strong>: outputs 1 only when all inputs are 1.</li>
+        <li><strong>OR gate</strong>: outputs 1 when at least one input is 1.</li>
+        <li><strong>NOT gate (inverter)</strong>: flips a single input.</li>
+        <li><strong>XOR gate</strong>: outputs 1 when inputs differ (exactly one is 1).</li>
+        <li><strong>NAND / NOR gates</strong>: AND/OR followed by a NOT; NAND alone is "functionally complete" &mdash; any boolean function can be built from NAND gates only.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">A half-adder circuit (adds two single bits) uses an XOR gate for the sum bit and an AND gate for the carry bit: inputs 1 and 1 give XOR = 0 (sum) and AND = 1 (carry), correctly representing 1 + 1 = 10 in binary.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>CPU arithmetic logic units (ALUs) built from chains of adders like the example above.</li>
+        <li>Memory and storage circuits (flip-flops built from NAND/NOR gates).</li>
+        <li>Embedded systems and microcontroller design.</li>
+        <li>FPGA (field-programmable gate array) programming.</li>
+  </ul>
+</div>
+
 {% endblock %}
 {% block extra_scripts %}
 <script>

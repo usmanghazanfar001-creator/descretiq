@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy &middot; Discrete Math Calculator{% endblock %}
+{% block content %}
+
+<div class="mb-3">
+  <h1 style="font-size:1.6rem;">Privacy Policy</h1>
+  <p class="text-body-secondary" style="font-size:0.85rem;">Last updated: {{ policy_last_updated }}</p>
+</div>
+
+<div class="card-ledger p-4" style="font-size:0.92rem; line-height:1.7;">
+
+  <p>This Privacy Policy explains what information Discrete Math Calculator ("the Site", "we", "us") collects, how it
+  is used, and the choices available to you. By using this Site, you agree to the collection and use of information
+  as described here.</p>
+
+  <h2 style="font-size:1.1rem; margin-top:1.3rem;">Information We Collect Directly</h2>
+  <ul>
+    <li><strong>Account information</strong>: if you register, we store your username and a securely hashed (never
+      plaintext) version of your password. We never store or have access to your actual password.</li>
+    <li><strong>Usage data you generate</strong>: quiz scores, quiz history, and leaderboard entries you submit while
+      using the Site's features.</li>
+  </ul>
+
+  <h2 style="font-size:1.1rem; margin-top:1.3rem;">Cookies and Similar Technologies</h2>
+  <p>We use cookies for two purposes:</p>
+  <ul>
+    <li><strong>Essential cookies</strong>: a session cookie that keeps you logged in. The Site cannot function
+      (login, admin access) without this.</li>
+    <li><strong>Advertising and analytics cookies</strong>: if enabled on this deployment, we use
+      <strong>Google AdSense</strong> to display ads and <strong>Google Analytics</strong> to understand how the Site
+      is used. These Google services may set cookies, use web beacons, IP addresses, or similar identifiers on your
+      browser. Google and its partners may use this information to serve ads based on your prior visits to this Site
+      and other sites on the internet.</li>
+  </ul>
+
+  <h2 style="font-size:1.1rem; margin-top:1.3rem;">Your Choices About Advertising Cookies</h2>
+  <p>You can control or opt out of personalized advertising:</p>
+  <ul>
+    <li>Use the cookie consent banner shown on your first visit to accept or decline personalized ads. If you
+      decline, you may still see ads, but they will not be based on your browsing history.</li>
+    <li>Visit <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a> to
+      control personalized advertising across all sites that use Google ad services.</li>
+    <li>Learn more about how Google uses information from sites that use its services at
+      <a href="https://www.google.com/policies/privacy/partners/" target="_blank" rel="noopener">
+      How Google uses data when you use our partners' sites or apps</a>.</li>
+    <li>Visit <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a> for a
+      way to opt out of many third-party ad networks at once.</li>
+  </ul>
+
+  <h2 style="font-size:1.1rem; margin-top:1.3rem;">Children's Privacy</h2>
+  <p>This Site is not directed at children under 13, and we do not knowingly collect personal information from
+  children under 13. We do not use Google's advertising or analytics services to target ads based on the activity of
+  any user we know to be under 13. If you believe a child under 13 has provided us with personal information, please
+  contact us so we can remove it.</p>
+
+  <h2 style="font-size:1.1rem; margin-top:1.3rem;">Data Sharing</h2>
+  <p>We do not sell your personal information. We share data only with the service providers necessary to operate
+  the Site: our hosting provider, our database provider, and (where enabled) Google, for advertising (AdSense) and
+  analytics (Google Analytics) purposes as described above.</p>
+
+  <h2 style="font-size:1.1rem; margin-top:1.3rem;">Data Security</h2>
+  <p>Passwords are hashed using industry-standard salted hashing and are never stored or transmitted in plain text.
+  Administrative access is restricted to a single account controlled via server-side configuration, separate from
+  regular user accounts.</p>
+
+  <h2 style="font-size:1.1rem; margin-top:1.3rem;">Your Rights</h2>
+  <p>Depending on your location, you may have rights to access, correct, or delete your personal information, and to
+  object to or restrict certain processing. To exercise these rights, contact us using the details below.</p>
+
+  <h2 style="font-size:1.1rem; margin-top:1.3rem;">Changes to This Policy</h2>
+  <p>We may update this Privacy Policy from time to time. Changes take effect when posted on this page, with the
+  "Last updated" date above revised accordingly.</p>
+
+  <h2 style="font-size:1.1rem; margin-top:1.3rem;">Contact Us</h2>
+  <p>If you have questions about this Privacy Policy, please contact us at
+  <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</p>
+
+</div>
+
+{% endblock %}

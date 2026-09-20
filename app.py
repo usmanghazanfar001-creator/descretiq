@@ -134,6 +134,10 @@ def create_app():
         return {
             "nav_modules": MODULES,
             "current_user": user,
+            # Bump this string only when privacy_policy.html / terms_of_service.html
+            # text actually changes -- it should NOT reflect the current date.
+            "policy_last_updated": "September 20, 2026",
+            "contact_email": os.environ.get("CONTACT_EMAIL", "support@example.com"),
         }
 
     return app

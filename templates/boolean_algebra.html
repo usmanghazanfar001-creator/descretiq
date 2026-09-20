@@ -24,6 +24,29 @@
   <strong>Examples:</strong> <code class="mono">A XOR B</code> &middot; <code class="mono">A NAND B</code> &middot; <code class="mono">(A OR B) AND NOT C</code>
 </div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Boolean Algebra</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Boolean algebra is the mathematics of binary values (0/1, true/false) and the operations AND, OR, and NOT that combine them. It is the direct mathematical foundation of digital electronics: every logic gate, processor, and digital circuit is, underneath, a physical implementation of a boolean expression. Simplifying these expressions using boolean laws reduces real hardware cost and improves circuit speed.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Boolean variable</strong>: a value that is either 0 (false) or 1 (true).</li>
+        <li><strong>AND (&middot;)</strong>: result is 1 only if both inputs are 1.</li>
+        <li><strong>OR (+)</strong>: result is 1 if at least one input is 1.</li>
+        <li><strong>NOT (complement, x&#772;)</strong>: flips 0 to 1 and 1 to 0.</li>
+        <li><strong>De Morgan's laws</strong>: (A&middot;B)&#772; = A&#772;+B&#772;, and (A+B)&#772; = A&#772;&middot;B&#772;.</li>
+        <li><strong>Sum of Products (SOP)</strong>: a boolean expression written as OR'd together AND terms, directly derivable from a truth table.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Simplifying A&middot;B + A&middot;B&#772; using the distributive law: factor out A to get A&middot;(B + B&#772;), and since B + B&#772; is always 1 (a tautology), the whole expression reduces to just A &mdash; a smaller circuit that computes the exact same result with fewer gates.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Digital circuit design and simplification (fewer gates = cheaper, faster hardware).</li>
+        <li>CPU and processor architecture design.</li>
+        <li>Programming language boolean expression optimization by compilers.</li>
+        <li>Search engine query logic (AND/OR/NOT search operators).</li>
+  </ul>
+</div>
+
 {% endblock %}
 {% block extra_scripts %}
 <script>

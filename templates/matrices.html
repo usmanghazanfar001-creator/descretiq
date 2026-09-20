@@ -36,6 +36,28 @@
 
 <div class="result-panel" id="matrixResult"></div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Matrices</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A matrix is a rectangular grid of numbers used to represent linear transformations, systems of equations, and structured data. Discrete mathematics uses matrix operations to solve systems efficiently, represent graphs (adjacency matrices), and model transformations &mdash; skills that carry directly into computer graphics, machine learning, and network analysis.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Matrix addition</strong>: add corresponding entries; requires matrices of the same dimensions.</li>
+        <li><strong>Matrix multiplication</strong>: the entry in row i, column j of A&times;B is the dot product of row i of A and column j of B.</li>
+        <li><strong>Determinant</strong>: a single number summarizing a square matrix, non-zero exactly when the matrix is invertible.</li>
+        <li><strong>Inverse (A&#8315;&sup1;)</strong>: the matrix such that A &times; A&#8315;&sup1; = the identity matrix, used to "undo" a transformation.</li>
+        <li><strong>Transpose (A&#7488;)</strong>: flips a matrix over its diagonal, swapping rows and columns.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Multiplying a 2&times;2 matrix [[1,2],[3,4]] by [[5,6],[7,8]] gives [[1&times;5+2&times;7, 1&times;6+2&times;8], [3&times;5+4&times;7, 3&times;6+4&times;8]] = [[19,22],[43,50]] &mdash; each output entry is the dot product of a row from the first matrix and a column from the second.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Computer graphics transformations (rotation, scaling, projection).</li>
+        <li>Representing and analyzing graphs via adjacency matrices.</li>
+        <li>Solving systems of linear equations in engineering and economics.</li>
+        <li>Machine learning, where data and model weights are stored and manipulated as matrices.</li>
+  </ul>
+</div>
+
 {% endblock %}
 {% block extra_scripts %}
 <script>

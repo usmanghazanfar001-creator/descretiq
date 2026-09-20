@@ -76,6 +76,29 @@
     </div>
   </div>
 </div>
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Counting (Combinatorics)</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Combinatorics answers a deceptively simple question: how many ways can something happen? Rather than listing every possibility by hand, counting techniques let us compute exact totals for arrangements (permutations), selections (combinations), and more complex overlapping scenarios (inclusion-exclusion, pigeonhole). These tools show up anywhere you need to reason about probability, resource allocation, or the size of a search space in an algorithm.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Factorial (n!)</strong>: the number of ways to arrange n distinct items in order, n &times; (n-1) &times; ... &times; 1.</li>
+        <li><strong>Permutation P(n,r)</strong>: the number of ordered arrangements of r items chosen from n, = n! / (n-r)!.</li>
+        <li><strong>Combination C(n,r)</strong>: the number of unordered selections of r items from n, = n! / (r!(n-r)!).</li>
+        <li><strong>Addition rule</strong>: if tasks are mutually exclusive, add the number of ways to do each.</li>
+        <li><strong>Product rule</strong>: if tasks are independent and sequential, multiply the number of ways to do each.</li>
+        <li><strong>Pigeonhole principle</strong>: if more than n items are placed into n boxes, at least one box holds more than one item.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">How many ways can you choose a 3-person committee from 5 people, where order doesn't matter? That's C(5,3) = 5!/(3!&times;2!) = (5&times;4)/(2&times;1) = 10. If instead you needed to assign 3 distinct roles (president, secretary, treasurer) to 3 of the 5 people, order matters, so it becomes P(5,3) = 5&times;4&times;3 = 60.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Probability calculations, where combinations count favorable outcomes.</li>
+        <li>Algorithm analysis, estimating the size of search spaces (e.g. password cracking time).</li>
+        <li>Cryptographic key-space sizing.</li>
+        <li>Scheduling and resource allocation problems in operations research.</li>
+  </ul>
+</div>
+
 {% endblock %}
 
 {% block extra_scripts %}

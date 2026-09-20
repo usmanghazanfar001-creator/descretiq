@@ -33,6 +33,29 @@
   </div>
 </div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Trees</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A tree is a special kind of graph: connected, with no cycles, and exactly one fewer edge than vertices. This simple structure turns out to be one of the most useful in computer science, because it naturally represents hierarchy &mdash; file systems, organization charts, decision processes, and search structures are all trees. This module lets you check whether a graph qualifies as a tree and walk through the three classic ways to visit every node.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Root</strong>: the top node of a tree, with no parent.</li>
+        <li><strong>Leaf</strong>: a node with no children.</li>
+        <li><strong>Binary tree</strong>: every node has at most two children.</li>
+        <li><strong>Preorder traversal</strong>: visit node, then left subtree, then right subtree.</li>
+        <li><strong>Inorder traversal</strong>: visit left subtree, then node, then right subtree.</li>
+        <li><strong>Postorder traversal</strong>: visit left subtree, then right subtree, then node.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">For the tree with root 1, left child 2, and right child 3 (2 also has a right child 5): preorder visits 1 &rarr; 2 &rarr; 5 &rarr; 3 (node first, then dive left before right), while inorder visits 2 &rarr; 5 &rarr; 1 &rarr; 3 (left subtree fully processed before the node itself is recorded).</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>File system directory structures.</li>
+        <li>Binary search trees for fast lookup, insertion, and deletion.</li>
+        <li>Parsing expressions in compilers (expression/syntax trees).</li>
+        <li>Decision trees in machine learning and rule-based systems.</li>
+  </ul>
+</div>
+
 {% endblock %}
 {% block extra_scripts %}
 <script>

@@ -40,6 +40,29 @@
   </div>
 </div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Algorithms &amp; Complexity</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Algorithmic complexity measures how an algorithm's running time or memory use grows as its input grows, using Big-O notation to abstract away hardware-specific constants and focus on the trend that actually matters at scale. Knowing an algorithm's complexity class lets you predict whether it will finish in milliseconds or centuries before ever running it on real, large-scale data.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>O(1)</strong> &mdash; constant time: runtime doesn't depend on input size (e.g. array index lookup).</li>
+        <li><strong>O(log n)</strong> &mdash; logarithmic: runtime grows very slowly (e.g. binary search).</li>
+        <li><strong>O(n)</strong> &mdash; linear: runtime grows proportionally with input size.</li>
+        <li><strong>O(n log n)</strong>: typical of efficient sorting algorithms like merge sort.</li>
+        <li><strong>O(n&sup2;)</strong> &mdash; quadratic: typical of simple nested-loop algorithms like bubble sort.</li>
+        <li><strong>O(2<sup>n</sup>)</strong> &mdash; exponential: typical of brute-force search over all subsets; becomes infeasible quickly.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Searching an unsorted list of a million items one by one takes up to a million comparisons (O(n)). Sorting it once with an O(n log n) algorithm costs about 20 million comparisons, but then every future search can use binary search at O(log n) &mdash; about 20 comparisons &mdash; a trade worth making if you'll search the same data many times.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Choosing the right algorithm and data structure for large-scale software systems.</li>
+        <li>Estimating server costs and scalability limits before deployment.</li>
+        <li>Security: many cryptographic schemes rely on certain problems being computationally infeasible (exponential time).</li>
+        <li>Technical interviews and competitive programming, where complexity analysis is a core skill.</li>
+  </ul>
+</div>
+
 {% endblock %}
 {% block extra_scripts %}
 <script>

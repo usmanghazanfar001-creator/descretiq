@@ -42,6 +42,28 @@
   </form>
   <div class="result-panel" id="proofResult"></div>
 </div>
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Mathematical Proofs</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A proof is a logically airtight argument that a statement is always true, built from definitions, previously proven results, and valid rules of inference. Learning the standard proof techniques &mdash; direct proof, contrapositive, contradiction, and induction &mdash; gives you a toolkit for tackling almost any theorem, and understanding *why* each technique works (rather than memorizing steps) is what separates a mechanical exercise from real mathematical reasoning.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Direct proof</strong>: assume the hypothesis, apply definitions and known results, arrive at the conclusion.</li>
+        <li><strong>Proof by contrapositive</strong>: to prove P &rarr; Q, instead prove &not;Q &rarr; &not;P (logically equivalent, sometimes far easier).</li>
+        <li><strong>Proof by contradiction</strong>: assume the statement is false, derive a logical impossibility, conclude the original statement must be true.</li>
+        <li><strong>Mathematical induction</strong>: prove a base case, then prove that if the statement holds for n, it holds for n+1 &mdash; this establishes it for all n.</li>
+        <li><strong>Counterexample</strong>: a single case where a claimed universal statement fails, sufficient to disprove &forall;x, P(x).</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">To prove "if n&sup2; is even, then n is even" by contrapositive: assume n is odd, so n = 2k+1 for some integer k. Then n&sup2; = 4k&sup2; + 4k + 1 = 2(2k&sup2;+2k) + 1, which is odd. We've shown &not;(n even) &rarr; &not;(n&sup2; even), which is logically equivalent to the original statement &mdash; and often much easier to work with directly.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Verifying algorithm correctness (loop invariants use induction directly).</li>
+        <li>Establishing the security guarantees of cryptographic protocols.</li>
+        <li>Formal software verification and compiler correctness proofs.</li>
+        <li>Any rigorous mathematical or scientific claim that needs to hold in all cases, not just tested ones.</li>
+  </ul>
+</div>
+
 {% endblock %}
 
 {% block extra_scripts %}

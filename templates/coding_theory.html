@@ -53,6 +53,28 @@
   </div>
 </div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Coding Theory</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Coding theory studies how to encode information so that errors introduced during transmission or storage can be detected, and ideally corrected, without needing to resend the data. Every time a CD plays despite a scratch, a QR code scans despite partial damage, or a deep-space probe sends a clean image across billions of miles, an error-correcting code is doing the work behind the scenes.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Hamming distance</strong>: the number of positions in which two equal-length strings differ &mdash; the basic measure of how "far apart" two codewords are.</li>
+        <li><strong>Error detection</strong>: a code can detect up to d-1 errors, where d is the minimum Hamming distance between any two codewords.</li>
+        <li><strong>Error correction</strong>: a code can correct up to &lfloor;(d-1)/2&rfloor; errors.</li>
+        <li><strong>Parity bit</strong>: a simple extra bit added so the total number of 1s is even (or odd), catching single-bit errors.</li>
+        <li><strong>Hamming code</strong>: a classic scheme using multiple parity bits placed at specific positions to both detect and correct single-bit errors.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">The codewords 0000 and 1111 have Hamming distance 4. If only these two codewords are used, up to 3 bit-flips can be detected (since no combination of 3 flips turns one into the other), and up to 1 error can be corrected by always assuming the closer codeword is the intended one.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>CDs, DVDs, and hard drives, which use error-correcting codes to survive physical damage/wear.</li>
+        <li>Wireless and satellite communication, where signal noise causes bit errors.</li>
+        <li>QR codes, which remain scannable even when partially obscured.</li>
+        <li>RAID storage systems and network data transmission protocols (e.g. checksums in TCP/IP).</li>
+  </ul>
+</div>
+
 {% endblock %}
 {% block extra_scripts %}
 <script>

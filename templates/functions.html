@@ -53,6 +53,28 @@
     </div>
   </div>
 </div>
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Functions</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A function is a rule that assigns exactly one output to every input from a given domain. Discrete mathematics focuses heavily on classifying functions by their behavior &mdash; whether they hit every possible output, whether two different inputs can ever share an output, and whether they can be reliably reversed. These classifications aren't just theoretical: they determine whether a piece of code can be safely inverted, whether a hash function is prone to collisions, and whether an encoding scheme loses information.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Injective (one-to-one)</strong>: no two distinct inputs map to the same output.</li>
+        <li><strong>Surjective (onto)</strong>: every element of the codomain is hit by at least one input.</li>
+        <li><strong>Bijective</strong>: both injective and surjective &mdash; a function that pairs up domain and codomain perfectly and therefore has an inverse.</li>
+        <li><strong>Composition (f &compfn; g)(x)</strong>: apply g first, then feed the result into f.</li>
+        <li><strong>Inverse (f&#8315;&sup1;)</strong>: exists only for bijective functions; swaps every input/output pair.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Let f = {1&rarr;a, 2&rarr;b, 3&rarr;c} from {1,2,3} to {a,b,c}. Since every input maps to a different output (injective) and every codomain element is used (surjective), f is bijective, so its inverse exists: f&#8315;&sup1; = {a&rarr;1, b&rarr;2, c&rarr;3}, found simply by reversing every arrow.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Cryptography, where encoding/decoding functions must be bijective to be reversible.</li>
+        <li>Hash tables and hashing algorithms, where injectivity minimizes collisions.</li>
+        <li>Database keys and lookups, which rely on functions being well-defined and often one-to-one.</li>
+        <li>Compiler theory, where type-checking relies on precisely defined mappings.</li>
+  </ul>
+</div>
+
 {% endblock %}
 
 {% block extra_scripts %}

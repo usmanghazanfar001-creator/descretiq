@@ -148,6 +148,28 @@
     </div>
   </div>
 </div>
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Number Theory</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Number theory studies the properties of integers, especially divisibility, prime numbers, and the relationships between them. This module focuses on two of its most practically important tools: the greatest common divisor (via the Euclidean algorithm) and the Chinese Remainder Theorem, both of which sit at the heart of modern cryptography, including the RSA algorithm that secures much of the internet.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>GCD(a,b)</strong>: the largest integer dividing both a and b, computed efficiently by repeated division (the Euclidean algorithm).</li>
+        <li><strong>B&eacute;zout's identity</strong>: for any a, b, there exist integers x, y such that ax + by = GCD(a,b) &mdash; a "linear combination" that the extended Euclidean algorithm finds directly.</li>
+        <li><strong>Coprime (relatively prime)</strong>: two numbers whose GCD is 1.</li>
+        <li><strong>Chinese Remainder Theorem (CRT)</strong>: given a system of congruences with pairwise coprime moduli, there's a unique solution modulo the product of the moduli.</li>
+        <li><strong>Modular arithmetic</strong>: arithmetic that "wraps around" after reaching a fixed modulus, written a &equiv; b (mod n).</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">GCD(48, 18) via the Euclidean algorithm: 48 = 2&times;18 + 12, then 18 = 1&times;12 + 6, then 12 = 2&times;6 + 0, so GCD = 6. Working backwards through those steps (the extended algorithm) also expresses 6 as a linear combination: 6 = 1&times;18 - 1&times;12 = ... eventually 6 = (-1)&times;48 + 3&times;18, confirming ax + by = GCD directly.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>RSA and other public-key cryptography, built on GCD, coprimality, and modular arithmetic.</li>
+        <li>Error-correcting codes and checksums.</li>
+        <li>Hashing and pseudo-random number generation.</li>
+        <li>Scheduling problems solved via the Chinese Remainder Theorem (e.g. recurring calendar events).</li>
+  </ul>
+</div>
+
 {% endblock %}
 
 {% block extra_scripts %}

@@ -92,6 +92,16 @@ def search():
     return jsonify(results)
 
 
+@main_bp.route("/privacy-policy")
+def privacy_policy():
+    return render_template("privacy_policy.html")
+
+
+@main_bp.route("/terms-of-service")
+def terms_of_service():
+    return render_template("terms_of_service.html")
+
+
 @main_bp.route("/ads.txt")
 def ads_txt():
     """Required by Google AdSense (and the wider ad ecosystem's Authorized
@@ -146,8 +156,17 @@ def sitemap():
         {"loc": base + "/", "changefreq": "weekly", "priority": "1.0"},
         {"loc": base + "/login", "changefreq": "yearly", "priority": "0.3"},
         {"loc": base + "/register", "changefreq": "yearly", "priority": "0.3"},
+        {"loc": base + "/privacy-policy", "changefreq": "yearly", "priority": "0.3"},
+        {"loc": base + "/terms-of-service", "changefreq": "yearly", "priority": "0.3"},
     ]
+    # 'quiz' and 'practice' are real MODULES entries (they appear in site
+    # navigation) but their routes are gated by @premium_required (login
+    # required), so a crawler can't actually read them -- excluded here for
+    # the same reason /history and /account are excluded below.
+    LOGIN_GATED_SLUGS = {"quiz", "practice"}
     for m in MODULES:
+        if m["slug"] in LOGIN_GATED_SLUGS:
+            continue
         urls.append({
             "loc": f"{base}/{m['slug']}",
             "changefreq": "monthly",
@@ -180,6 +199,8 @@ def robots_txt():
         "Disallow: /admin/",
         "Disallow: /history",
         "Disallow: /account",
+        "Disallow: /quiz",
+        "Disallow: /practice",
         "",
         f"Sitemap: {base}/sitemap.xml",
     ]

@@ -81,6 +81,30 @@
   </div>
 
 </div>
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Propositional Logic</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Propositional logic is the branch of mathematical logic that deals with statements (propositions) that are either true or false, and the ways these statements combine using logical connectives. Every argument, computer program condition, and digital circuit ultimately reduces to combinations of true/false statements linked by AND, OR, NOT, implication, and biconditional operators. Learning to build and read truth tables is the foundation for everything else in discrete mathematics, since more advanced topics like predicate logic, proofs, and boolean algebra all build directly on these rules.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Negation (&not;P)</strong>: true when P is false, and vice versa.</li>
+        <li><strong>Conjunction (P &and; Q)</strong>: true only when both P and Q are true.</li>
+        <li><strong>Disjunction (P &or; Q)</strong>: true when at least one of P, Q is true.</li>
+        <li><strong>Implication (P &rarr; Q)</strong>: false only when P is true and Q is false; otherwise true.</li>
+        <li><strong>Biconditional (P &harr; Q)</strong>: true when P and Q have the same truth value.</li>
+        <li><strong>Tautology</strong>: a formula that is true in every row of its truth table (e.g. P &or; &not;P).</li>
+        <li><strong>Contradiction</strong>: a formula that is false in every row (e.g. P &and; &not;P).</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Consider the formula (P &rarr; Q) &harr; (&not;P &or; Q). Building the truth table across all 4 combinations of P and Q shows both sides always match &mdash; this identity is exactly why implication can always be rewritten as a disjunction, a rule used constantly when simplifying logical circuits and program conditions.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Writing correct <code>if</code> conditions and boolean expressions in programming.</li>
+        <li>Designing digital logic gates and circuits in computer engineering.</li>
+        <li>Formal verification of algorithms and mathematical proofs.</li>
+        <li>Database query conditions (SQL WHERE clauses are propositional formulas).</li>
+  </ul>
+</div>
+
 {% endblock %}
 
 {% block extra_scripts %}

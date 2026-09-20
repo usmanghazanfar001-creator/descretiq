@@ -84,6 +84,28 @@
     </div>
   </div>
 </div>
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Relations</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A relation describes how elements of one set connect to elements of another (or the same) set, as a collection of ordered pairs. Beyond simple pairings, discrete math cares about three specific properties &mdash; reflexivity, symmetry, and transitivity &mdash; because together they determine whether a relation behaves like an equality (an equivalence relation) or like an ordering (a partial order), which shapes how we can group, sort, or compare the underlying elements.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Reflexive</strong>: every element relates to itself, i.e. (a,a) is in R for all a.</li>
+        <li><strong>Symmetric</strong>: if (a,b) is in R, then (b,a) must be too.</li>
+        <li><strong>Transitive</strong>: if (a,b) and (b,c) are in R, then (a,c) must be too.</li>
+        <li><strong>Equivalence relation</strong>: reflexive, symmetric, and transitive all at once &mdash; it partitions the set into equivalence classes.</li>
+        <li><strong>Closure</strong>: the smallest relation containing R that also satisfies a given property (e.g. transitive closure).</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Let A = {1,2,3} and R = {(1,1),(2,2),(3,3),(1,2),(2,1)}. R is reflexive (every (a,a) pair is present) and symmetric (1,2) and (2,1) both appear), and checking all chains confirms it's transitive too &mdash; so R is an equivalence relation that splits A into the classes {1,2} and {3}.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Database normalization, where functional dependencies are relations with specific properties.</li>
+        <li>Scheduling and task ordering, modeled with partial order relations.</li>
+        <li>Grouping/clustering algorithms, which rely on equivalence-like relations.</li>
+        <li>Graph theory, since every graph is fundamentally a relation on its vertex set.</li>
+  </ul>
+</div>
+
 {% endblock %}
 
 {% block extra_scripts %}

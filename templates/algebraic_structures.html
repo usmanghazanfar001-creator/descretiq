@@ -29,6 +29,28 @@
   <strong>Example above:</strong> &Zopf;<sub>4</sub> under addition mod 4 &mdash; a classic Abelian Group.
 </div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Algebraic Structures</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Algebraic structures generalize ordinary arithmetic to abstract sets equipped with operations that follow specific rules. A group, for instance, is any set with an operation that behaves enough like addition or multiplication to support solving equations. This abstraction lets a single proven theorem apply simultaneously to numbers, matrices, symmetries, and even cryptographic operations, wherever the same underlying rules hold.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Group</strong>: a set with an operation that is closed, associative, has an identity element, and every element has an inverse.</li>
+        <li><strong>Abelian group</strong>: a group where the operation is also commutative (order doesn't matter).</li>
+        <li><strong>Ring</strong>: a set with two operations (like + and &times;) satisfying group-like and distributive laws.</li>
+        <li><strong>Field</strong>: a ring where every non-zero element also has a multiplicative inverse (like the rational or real numbers).</li>
+        <li><strong>Closure</strong>: applying the operation to elements of the set always produces another element of the set.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">The integers under addition form an abelian group: adding two integers gives an integer (closed), addition is associative and commutative, 0 is the identity (n+0=n), and every n has an inverse -n (n + (-n) = 0). But the integers under multiplication are NOT a group, since most integers (e.g. 5) have no integer multiplicative inverse.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Cryptography, where groups (especially over elliptic curves) underlie modern encryption.</li>
+        <li>Error-correcting codes, built using ring and field theory.</li>
+        <li>Symmetry analysis in physics and chemistry (crystal structures, particle physics).</li>
+        <li>Computer algebra systems and abstract algebra software.</li>
+  </ul>
+</div>
+
 {% endblock %}
 {% block extra_scripts %}
 <script>

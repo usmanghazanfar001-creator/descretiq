@@ -56,6 +56,28 @@
   <strong>Example above:</strong> accepts binary strings ending in "01".
 </div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Automata Theory</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Automata theory studies abstract machines &mdash; simplified computational models &mdash; and the languages (sets of strings) they can recognize. A finite automaton is the simplest such machine: a fixed set of states, transitions between them based on input symbols, and rules for which states count as "accepting." These models sit underneath every regular expression engine, lexical analyzer, and simple pattern-matching system in computer science.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Finite Automaton (FA)</strong>: a machine with a finite set of states, a start state, accepting states, and transitions.</li>
+        <li><strong>Deterministic FA (DFA)</strong>: exactly one transition per state per input symbol.</li>
+        <li><strong>Nondeterministic FA (NFA)</strong>: a state can have multiple (or zero) transitions for the same symbol; every NFA has an equivalent DFA.</li>
+        <li><strong>Regular language</strong>: any language recognizable by a finite automaton, equivalently by a regular expression.</li>
+        <li><strong>Acceptance</strong>: a string is accepted if, starting from the start state and following its symbols, the machine ends in an accepting state.</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">A DFA that accepts binary strings ending in "1" needs just two states: state A (start, also reached on any 0) and state B (reached on 1, accepting). Reading "101": start at A, read 1 &rarr; B, read 0 &rarr; A, read 1 &rarr; B (accepting) &mdash; correctly accepted since the string ends in 1.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Regular expression engines used in text editors, search tools, and programming languages.</li>
+        <li>Lexical analysis in compilers (tokenizing source code).</li>
+        <li>Network protocol state machines.</li>
+        <li>Digital circuit design for sequential logic (finite state machines in hardware).</li>
+  </ul>
+</div>
+
 {% endblock %}
 {% block extra_scripts %}
 <script>

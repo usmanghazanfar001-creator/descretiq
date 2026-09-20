@@ -126,6 +126,28 @@
     </div>
   </div>
 </div>
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Predicate Logic</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Predicate logic (also called first-order logic) extends propositional logic by introducing predicates that depend on variables, together with quantifiers that describe how many objects satisfy a property. Where propositional logic can only say "it is raining," predicate logic can say "for every city, if it is raining there, then the streets are wet" &mdash; letting us reason precisely about entire classes of objects, which is essential for writing rigorous mathematical proofs and formal specifications.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Predicate</strong>: a statement P(x) whose truth depends on the value substituted for x, e.g. P(x): "x is even."</li>
+        <li><strong>Universal quantifier (&forall;x, P(x))</strong>: true when P(x) holds for every x in the domain.</li>
+        <li><strong>Existential quantifier (&exist;x, P(x))</strong>: true when P(x) holds for at least one x in the domain.</li>
+        <li><strong>Negating quantifiers</strong>: &not;(&forall;x, P(x)) is equivalent to &exist;x, &not;P(x), and vice versa.</li>
+        <li><strong>Nested quantifiers</strong>: order matters &mdash; &forall;x&exist;y P(x,y) is generally not the same as &exist;y&forall;x P(x,y).</li>
+  </ul>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Let P(x): "x &gt; 0" over the domain of all integers. The statement &forall;x, P(x) is false (x = -1 is a counterexample), while &exist;x, P(x) is true (e.g. x = 1 works). Negating the first statement gives &exist;x, &not;P(x) &mdash; "there exists an integer that is not positive" &mdash; which correctly matches our counterexample.</p>
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li>Writing precise mathematical definitions and theorem statements.</li>
+        <li>Specifying correctness conditions for software (pre/post-conditions in formal verification).</li>
+        <li>Database query languages, where SQL's EXISTS and ALL map directly onto &exist; and &forall;.</li>
+        <li>Artificial intelligence knowledge representation and automated reasoning systems.</li>
+  </ul>
+</div>
+
 {% endblock %}
 
 {% block extra_scripts %}
