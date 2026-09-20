@@ -58,6 +58,7 @@ def create_app():
     app.config["JSON_SORT_KEYS"] = False
     app.config["ADSENSE_PUBLISHER_ID"] = os.environ.get("ADSENSE_PUBLISHER_ID", "")
     app.config["GA_MEASUREMENT_ID"] = os.environ.get("GA_MEASUREMENT_ID", "")
+    app.config["CANONICAL_DOMAIN"] = os.environ.get("CANONICAL_DOMAIN", "").rstrip("/")
 
     # ---- Secure session cookies ----
     # HTTPONLY: stops any injected/third-party JS from reading the session
@@ -100,6 +101,22 @@ def create_app():
             }), 400
         flash("Your session expired. Please try again.")
         return redirect(request.referrer or url_for("main.home"))
+
+    @app.before_request
+    def redirect_legacy_domain_to_canonical():
+        # SEO: if a canonical domain is configured and this request arrived
+        # on the old domain (e.g. the original *.vercel.app URL from before
+        # a custom domain was set up), 301-redirect to the same path on the
+        # canonical domain. This consolidates ranking signals onto one URL
+        # instead of letting both domains rank as duplicate content.
+        canonical = app.config.get("CANONICAL_DOMAIN")
+        legacy_hosts = {h.strip().lower() for h in os.environ.get("LEGACY_DOMAINS", "").split(",") if h.strip()}
+        if not canonical or not legacy_hosts:
+            return None
+        if request.host.lower() in legacy_hosts:
+            target = canonical.rstrip("/") + request.full_path.rstrip("?")
+            return redirect(target, code=301)
+        return None
 
     app.register_blueprint(main_bp)
     app.register_blueprint(logic_bp)

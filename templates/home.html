@@ -1,9 +1,23 @@
 {% extends "base.html" %}
 {% block title %}Home &middot; Discrete Mathematics Calculator{% endblock %}
+{% block meta_description %}Free discrete mathematics calculator with step-by-step solutions for logic, sets, graphs, number theory, and 20 topics. See the working, not just the answer.{% endblock %}
 {% block content %}
-<title>DiscreteSolver – Discrete Mathematics Calculator</title>
-<meta name="description"
-  content="DiscreteMathCalculator is an intelligent online platform for solving and practicing Discrete Mathematics, covering logic, sets, relations, functions, counting, number theory, quizzes, and more.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Discrete Math Calculator",
+  "url": "{{ (config.get('CANONICAL_DOMAIN') or request.url_root.rstrip('/')) }}/",
+  "description": "Free discrete mathematics calculator with step-by-step solutions for logic, sets, graphs, number theory, and 20 topics.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 
 <div class="hero-panel mb-4">
   <div class="orb orb-a"></div>
