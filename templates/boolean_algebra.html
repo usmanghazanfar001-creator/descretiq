@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Boolean Algebra Calculator &middot; Truth Tables &amp; SOP{% endblock %}
-{% block meta_description %}Build truth tables, derive Sum of Products, and simplify boolean expressions with Quine-McCluskey. Free boolean algebra calculator for digital logic.{% endblock %}
+{% block title %}Boolean Algebra Calculator &ndash; Truth Tables &amp; SOP Simplification{% endblock %}
+{% block meta_description %}Free boolean algebra calculator with truth tables, Sum of Products derivation, and boolean expression simplification for digital logic.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -25,10 +25,26 @@
   <strong>Examples:</strong> <code class="mono">A XOR B</code> &middot; <code class="mono">A NAND B</code> &middot; <code class="mono">(A OR B) AND NOT C</code>
 </div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is a Sum of Products (SOP) expression?", "acceptedAnswer": {"@type": "Answer", "text": "SOP writes a boolean function as OR'd-together AND terms, one term per row of the truth table where the output is 1. It can be read directly off any truth table without additional simplification."}},
+    {"@type": "Question", "name": "What do De Morgan's laws say?", "acceptedAnswer": {"@type": "Answer", "text": "De Morgan's laws state (A&middot;B)&#772; = A&#772;+B&#772; and (A+B)&#772; = A&#772;&middot;B&#772; &mdash; the complement of an AND becomes an OR of complements, and vice versa. They're essential for simplifying and converting boolean expressions."}},
+    {"@type": "Question", "name": "Why is NAND called \"functionally complete\"?", "acceptedAnswer": {"@type": "Answer", "text": "Any boolean function &mdash; AND, OR, NOT, anything &mdash; can be built using only NAND gates. This matters in circuit manufacturing, where using a single gate type simplifies production."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Boolean Algebra</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">Boolean algebra is the mathematics of binary values (0/1, true/false) and the operations AND, OR, and NOT that combine them. It is the direct mathematical foundation of digital electronics: every logic gate, processor, and digital circuit is, underneath, a physical implementation of a boolean expression. Simplifying these expressions using boolean laws reduces real hardware cost and improves circuit speed.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Boolean Algebra?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Boolean algebra is the mathematics of binary (0/1) values combined with AND, OR, and NOT. It's the direct mathematical foundation of every digital circuit, from logic gates to full processors.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Type a boolean expression using AND/OR/NOT (or &middot; + and an overline), and the calculator builds the truth table, derives the Sum of Products form, and applies simplification rules step by step.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>Boolean variable</strong>: a value that is either 0 (false) or 1 (true).</li>
         <li><strong>AND (&middot;)</strong>: result is 1 only if both inputs are 1.</li>
@@ -37,17 +53,31 @@
         <li><strong>De Morgan's laws</strong>: (A&middot;B)&#772; = A&#772;+B&#772;, and (A+B)&#772; = A&#772;&middot;B&#772;.</li>
         <li><strong>Sum of Products (SOP)</strong>: a boolean expression written as OR'd together AND terms, directly derivable from a truth table.</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">Simplifying A&middot;B + A&middot;B&#772; using the distributive law: factor out A to get A&middot;(B + B&#772;), and since B + B&#772; is always 1 (a tautology), the whole expression reduces to just A &mdash; a smaller circuit that computes the exact same result with fewer gates.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>Digital circuit design and simplification (fewer gates = cheaper, faster hardware).</li>
-        <li>CPU and processor architecture design.</li>
-        <li>Programming language boolean expression optimization by compilers.</li>
-        <li>Search engine query logic (AND/OR/NOT search operators).</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What is a Sum of Products (SOP) expression?</p>
+        <p style="margin-bottom:0;">SOP writes a boolean function as OR'd-together AND terms, one term per row of the truth table where the output is 1. It can be read directly off any truth table without additional simplification.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What do De Morgan's laws say?</p>
+        <p style="margin-bottom:0;">De Morgan's laws state (A&middot;B)&#772; = A&#772;+B&#772; and (A+B)&#772; = A&#772;&middot;B&#772; &mdash; the complement of an AND becomes an OR of complements, and vice versa. They're essential for simplifying and converting boolean expressions.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">Why is NAND called "functionally complete"?</p>
+        <p style="margin-bottom:0;">Any boolean function &mdash; AND, OR, NOT, anything &mdash; can be built using only NAND gates. This matters in circuit manufacturing, where using a single gate type simplifies production.</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/logic-circuits" class="btn btn-outline-ledger btn-sm">Logic Circuits</a>
+        <a href="/propositional-logic" class="btn btn-outline-ledger btn-sm">Propositional Logic</a>
+        <a href="/automata" class="btn btn-outline-ledger btn-sm">Automata</a>
+  </div>
+</div>
 {% endblock %}
 {% block extra_scripts %}
 <script>

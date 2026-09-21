@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Recurrence Relations Calculator &middot; Closed-Form Solver{% endblock %}
-{% block meta_description %}Solve linear recurrence relations and find closed-form solutions via characteristic equations. Free recurrence relation solver with step-by-step algebra.{% endblock %}
+{% block title %}Recurrence Relation Solver &ndash; Closed-Form Solutions Online{% endblock %}
+{% block meta_description %}Free recurrence relation solver that finds closed-form solutions via characteristic equations with full step-by-step algebra shown.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -42,27 +42,57 @@
   <strong>Example:</strong> Fibonacci is a<sub>n</sub>=a<sub>n-1</sub>+a<sub>n-2</sub> with a<sub>0</sub>=0, a<sub>1</sub>=1 (c<sub>1</sub>=1, c<sub>2</sub>=1) — try the defaults above.
 </div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is a closed-form solution?", "acceptedAnswer": {"@type": "Answer", "text": "A closed-form solution computes any term of a sequence directly from its index n, without needing to calculate every earlier term first &mdash; much faster than repeatedly applying the recurrence."}},
+    {"@type": "Question", "name": "What is a characteristic equation?", "acceptedAnswer": {"@type": "Answer", "text": "For a linear recurrence, substituting a&#8345; = r&#8319; turns the recurrence into a polynomial equation in r. The roots of this equation determine the structure of the closed-form solution."}},
+    {"@type": "Question", "name": "Why does algorithm analysis use recurrence relations?", "acceptedAnswer": {"@type": "Answer", "text": "Recursive algorithms naturally define their own runtime as a recurrence (e.g. merge sort: T(n) = 2T(n/2) + n). Solving that recurrence gives the algorithm's actual time complexity."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Recurrence Relations</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">A recurrence relation defines each term of a sequence in terms of earlier terms, like the Fibonacci sequence where each number is the sum of the two before it. Solving a recurrence means finding a direct (closed-form) formula that computes any term without needing all the previous ones &mdash; essential for analyzing how fast recursive algorithms run.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Recurrence Relation Solver?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A recurrence relation defines each term of a sequence using earlier terms (like Fibonacci). Solving one means finding a direct formula that computes any term without needing all the previous ones.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Enter the coefficients of your linear recurrence relation and its base case(s). The solver derives the characteristic equation, finds its roots, and builds the closed-form solution step by step.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>Recurrence relation</strong>: a rule like a<sub>n</sub> = a<sub>n-1</sub> + a<sub>n-2</sub>, plus base case(s).</li>
         <li><strong>Closed-form solution</strong>: a direct formula for a<sub>n</sub> not requiring earlier terms.</li>
         <li><strong>Characteristic equation</strong>: for linear recurrences, substituting a<sub>n</sub> = r<sup>n</sup> turns the recurrence into a polynomial equation whose roots determine the closed form.</li>
         <li><strong>Master theorem</strong>: gives closed-form time complexity for divide-and-conquer recurrences like T(n) = aT(n/b) + f(n).</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">For a<sub>n</sub> = 5a<sub>n-1</sub> - 6a<sub>n-2</sub>, the characteristic equation is r&sup2; - 5r + 6 = 0, which factors to (r-2)(r-3) = 0, giving roots r = 2 and r = 3. The closed form is therefore a<sub>n</sub> = C&#8321;&middot;2<sup>n</sup> + C&#8322;&middot;3<sup>n</sup>, with constants found from the base cases.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>Analyzing recursive algorithm runtime (e.g. merge sort's T(n) = 2T(n/2) + n).</li>
-        <li>Population growth and financial compound-interest models.</li>
-        <li>Dynamic programming, which is fundamentally about efficiently evaluating a recurrence.</li>
-        <li>Fractal geometry and self-similar structure analysis.</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What is a closed-form solution?</p>
+        <p style="margin-bottom:0;">A closed-form solution computes any term of a sequence directly from its index n, without needing to calculate every earlier term first &mdash; much faster than repeatedly applying the recurrence.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What is a characteristic equation?</p>
+        <p style="margin-bottom:0;">For a linear recurrence, substituting a&#8345; = r&#8319; turns the recurrence into a polynomial equation in r. The roots of this equation determine the structure of the closed-form solution.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">Why does algorithm analysis use recurrence relations?</p>
+        <p style="margin-bottom:0;">Recursive algorithms naturally define their own runtime as a recurrence (e.g. merge sort: T(n) = 2T(n/2) + n). Solving that recurrence gives the algorithm's actual time complexity.</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/counting" class="btn btn-outline-ledger btn-sm">Counting</a>
+        <a href="/algorithms-complexity" class="btn btn-outline-ledger btn-sm">Algorithms & Complexity</a>
+        <a href="/proofs" class="btn btn-outline-ledger btn-sm">Proofs</a>
+  </div>
+</div>
 {% endblock %}
 {% block extra_scripts %}
 <script>

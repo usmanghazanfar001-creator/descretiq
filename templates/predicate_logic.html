@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Predicate Logic Calculator &middot; Quantifiers &amp; Translation{% endblock %}
-{% block meta_description %}Evaluate quantified statements with ∀ and ∃, translate predicates, and check logical equivalence. Free predicate logic calculator with worked examples.{% endblock %}
+{% block title %}Predicate Logic Calculator &ndash; Quantifiers &amp; Translation Solver{% endblock %}
+{% block meta_description %}Free predicate logic calculator for quantified statements, universal and existential quantifiers, and translation with step-by-step reasoning.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -127,10 +127,26 @@
     </div>
   </div>
 </div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What's the difference between &forall; and &exist;?", "acceptedAnswer": {"@type": "Answer", "text": "&forall;x P(x) means P(x) is true for every x in the domain (\"for all\"). &exist;x P(x) means P(x) is true for at least one x (\"there exists\"). Negating one gives the other with the predicate negated."}},
+    {"@type": "Question", "name": "How do you negate a quantified statement?", "acceptedAnswer": {"@type": "Answer", "text": "&not;(&forall;x, P(x)) is equivalent to &exist;x, &not;P(x), and &not;(&exist;x, P(x)) is equivalent to &forall;x, &not;P(x). In words: \"not all\" becomes \"there exists one that isn't\", and vice versa."}},
+    {"@type": "Question", "name": "Does the order of nested quantifiers matter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. &forall;x&exist;y P(x,y) generally means something different from &exist;y&forall;x P(x,y). The first says \"for every x, some y works\" (y can depend on x); the second says \"some single y works for every x\"."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Predicate Logic</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">Predicate logic (also called first-order logic) extends propositional logic by introducing predicates that depend on variables, together with quantifiers that describe how many objects satisfy a property. Where propositional logic can only say "it is raining," predicate logic can say "for every city, if it is raining there, then the streets are wet" &mdash; letting us reason precisely about entire classes of objects, which is essential for writing rigorous mathematical proofs and formal specifications.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Predicate Logic?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Predicate logic extends propositional logic with quantifiers (&forall; for "for all", &exist; for "there exists") so statements can reason about entire classes of objects, not just fixed true/false facts.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Enter a quantified statement using &forall; (for all) or &exist; (there exists) together with a predicate, then evaluate it or check equivalence. The tool walks through what the quantifier means for the given domain.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>Predicate</strong>: a statement P(x) whose truth depends on the value substituted for x, e.g. P(x): "x is even."</li>
         <li><strong>Universal quantifier (&forall;x, P(x))</strong>: true when P(x) holds for every x in the domain.</li>
@@ -138,17 +154,31 @@
         <li><strong>Negating quantifiers</strong>: &not;(&forall;x, P(x)) is equivalent to &exist;x, &not;P(x), and vice versa.</li>
         <li><strong>Nested quantifiers</strong>: order matters &mdash; &forall;x&exist;y P(x,y) is generally not the same as &exist;y&forall;x P(x,y).</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">Let P(x): "x &gt; 0" over the domain of all integers. The statement &forall;x, P(x) is false (x = -1 is a counterexample), while &exist;x, P(x) is true (e.g. x = 1 works). Negating the first statement gives &exist;x, &not;P(x) &mdash; "there exists an integer that is not positive" &mdash; which correctly matches our counterexample.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>Writing precise mathematical definitions and theorem statements.</li>
-        <li>Specifying correctness conditions for software (pre/post-conditions in formal verification).</li>
-        <li>Database query languages, where SQL's EXISTS and ALL map directly onto &exist; and &forall;.</li>
-        <li>Artificial intelligence knowledge representation and automated reasoning systems.</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between &forall; and &exist;?</p>
+        <p style="margin-bottom:0;">&forall;x P(x) means P(x) is true for every x in the domain ("for all"). &exist;x P(x) means P(x) is true for at least one x ("there exists"). Negating one gives the other with the predicate negated.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">How do you negate a quantified statement?</p>
+        <p style="margin-bottom:0;">&not;(&forall;x, P(x)) is equivalent to &exist;x, &not;P(x), and &not;(&exist;x, P(x)) is equivalent to &forall;x, &not;P(x). In words: "not all" becomes "there exists one that isn't", and vice versa.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">Does the order of nested quantifiers matter?</p>
+        <p style="margin-bottom:0;">Yes. &forall;x&exist;y P(x,y) generally means something different from &exist;y&forall;x P(x,y). The first says "for every x, some y works" (y can depend on x); the second says "some single y works for every x".</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/propositional-logic" class="btn btn-outline-ledger btn-sm">Propositional Logic</a>
+        <a href="/proofs" class="btn btn-outline-ledger btn-sm">Proofs</a>
+        <a href="/set-theory" class="btn btn-outline-ledger btn-sm">Set Theory</a>
+  </div>
+</div>
 {% endblock %}
 
 {% block extra_scripts %}

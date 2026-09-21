@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Tree Calculator &middot; Traversals &amp; Tree Checker{% endblock %}
-{% block meta_description %}Check if a graph is a tree and walk through preorder, inorder, and postorder traversals step by step. Free binary tree calculator and traversal visualizer.{% endblock %}
+{% block title %}Binary Tree Calculator &ndash; Traversals &amp; Tree Checker{% endblock %}
+{% block meta_description %}Free binary tree calculator to check if a graph is a tree and walk through preorder, inorder, and postorder traversals step by step.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -34,10 +34,26 @@
   </div>
 </div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How do I know if a graph is a tree?", "acceptedAnswer": {"@type": "Answer", "text": "A graph is a tree if and only if it's connected and has exactly one fewer edge than vertices (|E| = |V| - 1). Both conditions must hold; either alone isn't sufficient."}},
+    {"@type": "Question", "name": "What's the difference between preorder and postorder traversal?", "acceptedAnswer": {"@type": "Answer", "text": "Preorder visits the node itself first, then its left and right subtrees. Postorder visits both subtrees first and records the node last. Inorder sits in between, visiting left subtree, then node, then right subtree."}},
+    {"@type": "Question", "name": "What is a leaf node?", "acceptedAnswer": {"@type": "Answer", "text": "A leaf is a node with no children &mdash; it sits at the \"end\" of a branch in the tree, with nothing beneath it."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Trees</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">A tree is a special kind of graph: connected, with no cycles, and exactly one fewer edge than vertices. This simple structure turns out to be one of the most useful in computer science, because it naturally represents hierarchy &mdash; file systems, organization charts, decision processes, and search structures are all trees. This module lets you check whether a graph qualifies as a tree and walk through the three classic ways to visit every node.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Binary Tree?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A tree is a connected graph with no cycles and exactly one fewer edge than vertices. Trees model hierarchy: file systems, org charts, and search structures. This calculator checks tree validity and walks through traversals.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Enter a binary tree using level-order notation (e.g. 1,2,3,,5 where blanks are empty children), then the calculator checks whether it's a valid tree and walks through preorder, inorder, and postorder traversals one node at a time.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>Root</strong>: the top node of a tree, with no parent.</li>
         <li><strong>Leaf</strong>: a node with no children.</li>
@@ -46,17 +62,31 @@
         <li><strong>Inorder traversal</strong>: visit left subtree, then node, then right subtree.</li>
         <li><strong>Postorder traversal</strong>: visit left subtree, then right subtree, then node.</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">For the tree with root 1, left child 2, and right child 3 (2 also has a right child 5): preorder visits 1 &rarr; 2 &rarr; 5 &rarr; 3 (node first, then dive left before right), while inorder visits 2 &rarr; 5 &rarr; 1 &rarr; 3 (left subtree fully processed before the node itself is recorded).</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>File system directory structures.</li>
-        <li>Binary search trees for fast lookup, insertion, and deletion.</li>
-        <li>Parsing expressions in compilers (expression/syntax trees).</li>
-        <li>Decision trees in machine learning and rule-based systems.</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">How do I know if a graph is a tree?</p>
+        <p style="margin-bottom:0;">A graph is a tree if and only if it's connected and has exactly one fewer edge than vertices (|E| = |V| - 1). Both conditions must hold; either alone isn't sufficient.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between preorder and postorder traversal?</p>
+        <p style="margin-bottom:0;">Preorder visits the node itself first, then its left and right subtrees. Postorder visits both subtrees first and records the node last. Inorder sits in between, visiting left subtree, then node, then right subtree.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What is a leaf node?</p>
+        <p style="margin-bottom:0;">A leaf is a node with no children &mdash; it sits at the "end" of a branch in the tree, with nothing beneath it.</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/graph-theory" class="btn btn-outline-ledger btn-sm">Graph Theory</a>
+        <a href="/graph-algorithms" class="btn btn-outline-ledger btn-sm">Graph Algorithms</a>
+        <a href="/recurrence-relations" class="btn btn-outline-ledger btn-sm">Recurrence Relations</a>
+  </div>
+</div>
 {% endblock %}
 {% block extra_scripts %}
 <script>

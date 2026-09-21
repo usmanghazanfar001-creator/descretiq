@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Graph Theory Calculator &middot; Build &amp; Analyze Graphs{% endblock %}
-{% block meta_description %}Build graphs and instantly see vertex degree, connectivity, cycles, and bipartite structure. Free graph theory calculator with visual graph rendering.{% endblock %}
+{% block title %}Graph Theory Calculator &ndash; Build &amp; Analyze Graphs Online{% endblock %}
+{% block meta_description %}Free graph theory calculator to build graphs and instantly see vertex degree, connectivity, cycles, and bipartite structure with visualization.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -61,10 +61,26 @@
   </ul>
 </div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What's the difference between a path and a cycle?", "acceptedAnswer": {"@type": "Answer", "text": "A path is a sequence of edges connecting distinct vertices with no repeats. A cycle is like a path but returns to its starting vertex, forming a closed loop."}},
+    {"@type": "Question", "name": "What does it mean for a graph to be connected?", "acceptedAnswer": {"@type": "Answer", "text": "A graph is connected if there's a path between every pair of vertices &mdash; no vertex or group of vertices is isolated from the rest of the graph."}},
+    {"@type": "Question", "name": "What's a bipartite graph?", "acceptedAnswer": {"@type": "Answer", "text": "A bipartite graph's vertices split into two groups where every edge connects a vertex in one group to a vertex in the other &mdash; never within the same group. Bipartite graphs are common in matching problems (e.g. job assignments)."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Graph Theory</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">A graph is a collection of vertices (nodes) connected by edges, used to model any system of pairwise relationships: social networks, road maps, computer networks, and dependency chains all reduce to graphs. This module lets you build a graph and immediately see its structural properties &mdash; degree, connectivity, cycles &mdash; which are the building blocks for the algorithms covered in the Graph Algorithms module.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Graph Theory?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A graph is a set of vertices connected by edges, used to model any pairwise relationship: social networks, road maps, or dependency chains. This calculator lets you build a graph and inspect its structural properties.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Enter your vertices (e.g. A,B,C,D) and edges (e.g. A-B,B-C), then the graph renders visually and the calculator reports vertex degree, connectivity, and cycle detection instantly.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>Vertex degree</strong>: the number of edges touching a vertex.</li>
         <li><strong>Path</strong>: a sequence of edges connecting a sequence of distinct vertices.</li>
@@ -73,17 +89,31 @@
         <li><strong>Directed vs. undirected</strong>: edges can be one-way (directed) or two-way (undirected).</li>
         <li><strong>Bipartite graph</strong>: vertices split into two groups with edges only between groups, never within.</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">A graph with vertices {1,2,3} and edges {(1,2),(2,3)} has 3 vertices and 2 edges &mdash; exactly one less edge than vertices, and it's connected with no cycles, which means (as this calculator's tree-checker confirms) it satisfies both conditions required to be a tree.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>Social network analysis (friend/follower graphs).</li>
-        <li>GPS routing and network topology design.</li>
-        <li>Dependency resolution in build systems and package managers.</li>
-        <li>Circuit design, where components and wires form a graph.</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between a path and a cycle?</p>
+        <p style="margin-bottom:0;">A path is a sequence of edges connecting distinct vertices with no repeats. A cycle is like a path but returns to its starting vertex, forming a closed loop.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What does it mean for a graph to be connected?</p>
+        <p style="margin-bottom:0;">A graph is connected if there's a path between every pair of vertices &mdash; no vertex or group of vertices is isolated from the rest of the graph.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What's a bipartite graph?</p>
+        <p style="margin-bottom:0;">A bipartite graph's vertices split into two groups where every edge connects a vertex in one group to a vertex in the other &mdash; never within the same group. Bipartite graphs are common in matching problems (e.g. job assignments).</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/graph-algorithms" class="btn btn-outline-ledger btn-sm">Graph Algorithms</a>
+        <a href="/trees" class="btn btn-outline-ledger btn-sm">Trees</a>
+        <a href="/relations" class="btn btn-outline-ledger btn-sm">Relations</a>
+  </div>
+</div>
 {% endblock %}
 
 {% block extra_scripts %}

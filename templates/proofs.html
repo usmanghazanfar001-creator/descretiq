@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Discrete Mathematics Proof Calculator &amp; Techniques{% endblock %}
-{% block meta_description %}Learn direct proof, contrapositive, contradiction, and mathematical induction with worked examples. Free interactive proof techniques reference and practice tool.{% endblock %}
+{% block title %}Proof Techniques Calculator &ndash; Induction, Contradiction &amp; Contrapositive{% endblock %}
+{% block meta_description %}Free proof techniques reference covering direct proof, contrapositive, contradiction, and mathematical induction with fully worked examples.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -43,10 +43,26 @@
   </form>
   <div class="result-panel" id="proofResult"></div>
 </div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "When should I use proof by contrapositive instead of direct proof?", "acceptedAnswer": {"@type": "Answer", "text": "Use contrapositive when the direct implication is awkward to work with but its logical opposite (&not;Q &rarr; &not;P) simplifies nicely &mdash; common when the hypothesis involves a property that's hard to use directly, like evenness derived from a squared term."}},
+    {"@type": "Question", "name": "What's the difference between proof by contradiction and contrapositive?", "acceptedAnswer": {"@type": "Answer", "text": "Contrapositive proves P &rarr; Q by proving &not;Q &rarr; &not;P directly. Contradiction assumes the entire statement (including P) is false and derives an impossibility, which is a more general technique that works even for statements without a clean if-then structure."}},
+    {"@type": "Question", "name": "Why does mathematical induction work?", "acceptedAnswer": {"@type": "Answer", "text": "Induction proves a base case holds, then proves that truth at step n guarantees truth at step n+1. Since the base case is true, step 2 follows, which makes step 3 true, and so on for every natural number &mdash; like an infinite row of dominoes."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Mathematical Proofs</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">A proof is a logically airtight argument that a statement is always true, built from definitions, previously proven results, and valid rules of inference. Learning the standard proof techniques &mdash; direct proof, contrapositive, contradiction, and induction &mdash; gives you a toolkit for tackling almost any theorem, and understanding *why* each technique works (rather than memorizing steps) is what separates a mechanical exercise from real mathematical reasoning.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Proof Techniques?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A mathematical proof is a logically airtight argument that a statement is always true. The standard techniques &mdash; direct proof, contrapositive, contradiction, and induction &mdash; each have specific situations where they work best.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">This module is a reference and practice tool: browse the four core proof techniques with fully worked examples, or paste your own proof attempt to check its structure against the pattern for each technique.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>Direct proof</strong>: assume the hypothesis, apply definitions and known results, arrive at the conclusion.</li>
         <li><strong>Proof by contrapositive</strong>: to prove P &rarr; Q, instead prove &not;Q &rarr; &not;P (logically equivalent, sometimes far easier).</li>
@@ -54,17 +70,31 @@
         <li><strong>Mathematical induction</strong>: prove a base case, then prove that if the statement holds for n, it holds for n+1 &mdash; this establishes it for all n.</li>
         <li><strong>Counterexample</strong>: a single case where a claimed universal statement fails, sufficient to disprove &forall;x, P(x).</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">To prove "if n&sup2; is even, then n is even" by contrapositive: assume n is odd, so n = 2k+1 for some integer k. Then n&sup2; = 4k&sup2; + 4k + 1 = 2(2k&sup2;+2k) + 1, which is odd. We've shown &not;(n even) &rarr; &not;(n&sup2; even), which is logically equivalent to the original statement &mdash; and often much easier to work with directly.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>Verifying algorithm correctness (loop invariants use induction directly).</li>
-        <li>Establishing the security guarantees of cryptographic protocols.</li>
-        <li>Formal software verification and compiler correctness proofs.</li>
-        <li>Any rigorous mathematical or scientific claim that needs to hold in all cases, not just tested ones.</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">When should I use proof by contrapositive instead of direct proof?</p>
+        <p style="margin-bottom:0;">Use contrapositive when the direct implication is awkward to work with but its logical opposite (&not;Q &rarr; &not;P) simplifies nicely &mdash; common when the hypothesis involves a property that's hard to use directly, like evenness derived from a squared term.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between proof by contradiction and contrapositive?</p>
+        <p style="margin-bottom:0;">Contrapositive proves P &rarr; Q by proving &not;Q &rarr; &not;P directly. Contradiction assumes the entire statement (including P) is false and derives an impossibility, which is a more general technique that works even for statements without a clean if-then structure.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">Why does mathematical induction work?</p>
+        <p style="margin-bottom:0;">Induction proves a base case holds, then proves that truth at step n guarantees truth at step n+1. Since the base case is true, step 2 follows, which makes step 3 true, and so on for every natural number &mdash; like an infinite row of dominoes.</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/propositional-logic" class="btn btn-outline-ledger btn-sm">Propositional Logic</a>
+        <a href="/predicate-logic" class="btn btn-outline-ledger btn-sm">Predicate Logic</a>
+        <a href="/recurrence-relations" class="btn btn-outline-ledger btn-sm">Recurrence Relations</a>
+  </div>
+</div>
 {% endblock %}
 
 {% block extra_scripts %}

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Propositional Logic Calculator &middot; Truth Table Solver{% endblock %}
-{% block meta_description %}Build truth tables and check tautologies, contradictions, and logical equivalence online. Free propositional logic calculator with step-by-step evaluation.{% endblock %}
+{% block title %}Propositional Logic Calculator &ndash; Truth Tables &amp; Step-by-Step Solutions{% endblock %}
+{% block meta_description %}Free propositional logic calculator with truth tables, logical equivalence, tautology checking, contradiction detection, and step-by-step solutions.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -82,10 +82,26 @@
   </div>
 
 </div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What's the difference between a tautology and a contradiction?", "acceptedAnswer": {"@type": "Answer", "text": "A tautology is a formula that's true in every row of its truth table (e.g. P &or; &not;P). A contradiction is false in every row (e.g. P &and; &not;P). Everything in between, true in some rows and false in others, is called a contingency."}},
+    {"@type": "Question", "name": "How many rows does a truth table have?", "acceptedAnswer": {"@type": "Answer", "text": "A truth table has 2&#8319; rows, where n is the number of distinct variables. Two variables give 4 rows, three variables give 8 rows, and so on."}},
+    {"@type": "Question", "name": "Is P &rarr; Q the same as Q &rarr; P?", "acceptedAnswer": {"@type": "Answer", "text": "No. P &rarr; Q (if P then Q) is not logically equivalent to its converse Q &rarr; P. It IS equivalent to its contrapositive, &not;Q &rarr; &not;P, which always has the same truth value."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Propositional Logic</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">Propositional logic is the branch of mathematical logic that deals with statements (propositions) that are either true or false, and the ways these statements combine using logical connectives. Every argument, computer program condition, and digital circuit ultimately reduces to combinations of true/false statements linked by AND, OR, NOT, implication, and biconditional operators. Learning to build and read truth tables is the foundation for everything else in discrete mathematics, since more advanced topics like predicate logic, proofs, and boolean algebra all build directly on these rules.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Propositional Logic?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Propositional logic is the branch of mathematical logic dealing with statements that are either true or false, combined using AND, OR, NOT, implication, and biconditional. It's the foundation for truth tables, digital circuits, and program logic.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Type a logical formula using AND, OR, NOT, XOR, IMPLIES (or symbols like &and; &or; &not; &rarr;) into the expression box, then choose Truth Table, Classify, Equivalence, or Simplify. The truth table view shows every sub-expression evaluated column by column, not just the final answer, so you can see exactly how each row was built up.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>Negation (&not;P)</strong>: true when P is false, and vice versa.</li>
         <li><strong>Conjunction (P &and; Q)</strong>: true only when both P and Q are true.</li>
@@ -95,17 +111,31 @@
         <li><strong>Tautology</strong>: a formula that is true in every row of its truth table (e.g. P &or; &not;P).</li>
         <li><strong>Contradiction</strong>: a formula that is false in every row (e.g. P &and; &not;P).</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">Consider the formula (P &rarr; Q) &harr; (&not;P &or; Q). Building the truth table across all 4 combinations of P and Q shows both sides always match &mdash; this identity is exactly why implication can always be rewritten as a disjunction, a rule used constantly when simplifying logical circuits and program conditions.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>Writing correct <code>if</code> conditions and boolean expressions in programming.</li>
-        <li>Designing digital logic gates and circuits in computer engineering.</li>
-        <li>Formal verification of algorithms and mathematical proofs.</li>
-        <li>Database query conditions (SQL WHERE clauses are propositional formulas).</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between a tautology and a contradiction?</p>
+        <p style="margin-bottom:0;">A tautology is a formula that's true in every row of its truth table (e.g. P &or; &not;P). A contradiction is false in every row (e.g. P &and; &not;P). Everything in between, true in some rows and false in others, is called a contingency.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">How many rows does a truth table have?</p>
+        <p style="margin-bottom:0;">A truth table has 2&#8319; rows, where n is the number of distinct variables. Two variables give 4 rows, three variables give 8 rows, and so on.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">Is P &rarr; Q the same as Q &rarr; P?</p>
+        <p style="margin-bottom:0;">No. P &rarr; Q (if P then Q) is not logically equivalent to its converse Q &rarr; P. It IS equivalent to its contrapositive, &not;Q &rarr; &not;P, which always has the same truth value.</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/predicate-logic" class="btn btn-outline-ledger btn-sm">Predicate Logic</a>
+        <a href="/boolean-algebra" class="btn btn-outline-ledger btn-sm">Boolean Algebra</a>
+        <a href="/proofs" class="btn btn-outline-ledger btn-sm">Proofs</a>
+  </div>
+</div>
 {% endblock %}
 
 {% block extra_scripts %}

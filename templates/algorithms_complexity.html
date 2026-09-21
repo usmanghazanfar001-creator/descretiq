@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Big O / Algorithm Complexity Calculator{% endblock %}
-{% block meta_description %}Compare Big-O growth rates and trace sorting and searching algorithms step by step. Free algorithm complexity calculator and visualizer.{% endblock %}
+{% block title %}Big O Calculator &ndash; Algorithm Complexity Analysis{% endblock %}
+{% block meta_description %}Free Big-O calculator to compare algorithm growth rates and trace sorting and searching algorithms step by step for complexity analysis.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -41,10 +41,26 @@
   </div>
 </div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What does O(n log n) mean in practice?", "acceptedAnswer": {"@type": "Answer", "text": "It describes runtime that grows faster than linear but much slower than quadratic &mdash; typical of efficient sorting algorithms like merge sort. Doubling the input roughly doubles the work plus a small log factor, not quadruples it."}},
+    {"@type": "Question", "name": "Why does Big-O ignore constants?", "acceptedAnswer": {"@type": "Answer", "text": "Big-O describes growth trend at scale, not exact runtime. An algorithm that takes 100n steps and one that takes 2n steps are both O(n), because what matters long-term is that both scale linearly, not the specific multiplier."}},
+    {"@type": "Question", "name": "What's the difference between best-case, average-case, and worst-case complexity?", "acceptedAnswer": {"@type": "Answer", "text": "Best-case is the fewest operations possible (e.g. searching finds the target immediately). Worst-case is the most operations possible. Average-case estimates typical performance across all possible inputs. Big-O usually refers to worst-case unless stated otherwise."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Algorithms &amp; Complexity</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">Algorithmic complexity measures how an algorithm's running time or memory use grows as its input grows, using Big-O notation to abstract away hardware-specific constants and focus on the trend that actually matters at scale. Knowing an algorithm's complexity class lets you predict whether it will finish in milliseconds or centuries before ever running it on real, large-scale data.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Big O?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Algorithmic complexity measures how an algorithm's runtime grows as input size grows, using Big-O notation. It lets you predict whether an algorithm finishes in milliseconds or centuries before ever running it on real data.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Choose a sorting or searching algorithm, enter your array (and a target for search), and watch the algorithm execute step by step while the calculator tracks its Big-O complexity class.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>O(1)</strong> &mdash; constant time: runtime doesn't depend on input size (e.g. array index lookup).</li>
         <li><strong>O(log n)</strong> &mdash; logarithmic: runtime grows very slowly (e.g. binary search).</li>
@@ -53,17 +69,31 @@
         <li><strong>O(n&sup2;)</strong> &mdash; quadratic: typical of simple nested-loop algorithms like bubble sort.</li>
         <li><strong>O(2<sup>n</sup>)</strong> &mdash; exponential: typical of brute-force search over all subsets; becomes infeasible quickly.</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">Searching an unsorted list of a million items one by one takes up to a million comparisons (O(n)). Sorting it once with an O(n log n) algorithm costs about 20 million comparisons, but then every future search can use binary search at O(log n) &mdash; about 20 comparisons &mdash; a trade worth making if you'll search the same data many times.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>Choosing the right algorithm and data structure for large-scale software systems.</li>
-        <li>Estimating server costs and scalability limits before deployment.</li>
-        <li>Security: many cryptographic schemes rely on certain problems being computationally infeasible (exponential time).</li>
-        <li>Technical interviews and competitive programming, where complexity analysis is a core skill.</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What does O(n log n) mean in practice?</p>
+        <p style="margin-bottom:0;">It describes runtime that grows faster than linear but much slower than quadratic &mdash; typical of efficient sorting algorithms like merge sort. Doubling the input roughly doubles the work plus a small log factor, not quadruples it.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">Why does Big-O ignore constants?</p>
+        <p style="margin-bottom:0;">Big-O describes growth trend at scale, not exact runtime. An algorithm that takes 100n steps and one that takes 2n steps are both O(n), because what matters long-term is that both scale linearly, not the specific multiplier.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between best-case, average-case, and worst-case complexity?</p>
+        <p style="margin-bottom:0;">Best-case is the fewest operations possible (e.g. searching finds the target immediately). Worst-case is the most operations possible. Average-case estimates typical performance across all possible inputs. Big-O usually refers to worst-case unless stated otherwise.</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/graph-algorithms" class="btn btn-outline-ledger btn-sm">Graph Algorithms</a>
+        <a href="/recurrence-relations" class="btn btn-outline-ledger btn-sm">Recurrence Relations</a>
+        <a href="/probability" class="btn btn-outline-ledger btn-sm">Probability</a>
+  </div>
+</div>
 {% endblock %}
 {% block extra_scripts %}
 <script>

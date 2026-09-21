@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Coding Theory Calculator &middot; Hamming Distance{% endblock %}
-{% block meta_description %}Calculate Hamming distance, parity bits, and Hamming(7,4) error-correcting codes online. Free coding theory calculator for error detection and correction.{% endblock %}
+{% block title %}Hamming Code Calculator &ndash; Error Detection &amp; Correction{% endblock %}
+{% block meta_description %}Free coding theory calculator for Hamming distance, parity bits, and Hamming(7,4) error-correcting codes with step-by-step working.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -54,10 +54,26 @@
   </div>
 </div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is Hamming distance?", "acceptedAnswer": {"@type": "Answer", "text": "Hamming distance is the number of positions where two equal-length strings differ. It's the basic measure of how \"far apart\" two codewords are, and directly determines how many errors a code can detect or correct."}},
+    {"@type": "Question", "name": "How many errors can a code correct?", "acceptedAnswer": {"@type": "Answer", "text": "A code with minimum Hamming distance d between any two codewords can correct up to &lfloor;(d-1)/2&rfloor; errors and detect up to d-1 errors."}},
+    {"@type": "Question", "name": "What does Hamming(7,4) mean?", "acceptedAnswer": {"@type": "Answer", "text": "Hamming(7,4) encodes 4 data bits into a 7-bit codeword by adding 3 parity bits at specific positions, allowing any single-bit error to be both detected and automatically corrected."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Coding Theory</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">Coding theory studies how to encode information so that errors introduced during transmission or storage can be detected, and ideally corrected, without needing to resend the data. Every time a CD plays despite a scratch, a QR code scans despite partial damage, or a deep-space probe sends a clean image across billions of miles, an error-correcting code is doing the work behind the scenes.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Hamming Code?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Coding theory studies how to encode information so errors introduced during transmission can be detected, and ideally corrected, without resending the data &mdash; the reason a scratched CD still plays.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Enter two binary strings to compare Hamming distance, or enter data bits to see them encoded into a Hamming(7,4) codeword with parity bits placed and calculated step by step.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>Hamming distance</strong>: the number of positions in which two equal-length strings differ &mdash; the basic measure of how "far apart" two codewords are.</li>
         <li><strong>Error detection</strong>: a code can detect up to d-1 errors, where d is the minimum Hamming distance between any two codewords.</li>
@@ -65,17 +81,31 @@
         <li><strong>Parity bit</strong>: a simple extra bit added so the total number of 1s is even (or odd), catching single-bit errors.</li>
         <li><strong>Hamming code</strong>: a classic scheme using multiple parity bits placed at specific positions to both detect and correct single-bit errors.</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">The codewords 0000 and 1111 have Hamming distance 4. If only these two codewords are used, up to 3 bit-flips can be detected (since no combination of 3 flips turns one into the other), and up to 1 error can be corrected by always assuming the closer codeword is the intended one.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>CDs, DVDs, and hard drives, which use error-correcting codes to survive physical damage/wear.</li>
-        <li>Wireless and satellite communication, where signal noise causes bit errors.</li>
-        <li>QR codes, which remain scannable even when partially obscured.</li>
-        <li>RAID storage systems and network data transmission protocols (e.g. checksums in TCP/IP).</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What is Hamming distance?</p>
+        <p style="margin-bottom:0;">Hamming distance is the number of positions where two equal-length strings differ. It's the basic measure of how "far apart" two codewords are, and directly determines how many errors a code can detect or correct.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">How many errors can a code correct?</p>
+        <p style="margin-bottom:0;">A code with minimum Hamming distance d between any two codewords can correct up to &lfloor;(d-1)/2&rfloor; errors and detect up to d-1 errors.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What does Hamming(7,4) mean?</p>
+        <p style="margin-bottom:0;">Hamming(7,4) encodes 4 data bits into a 7-bit codeword by adding 3 parity bits at specific positions, allowing any single-bit error to be both detected and automatically corrected.</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/number-theory" class="btn btn-outline-ledger btn-sm">Number Theory</a>
+        <a href="/automata" class="btn btn-outline-ledger btn-sm">Automata</a>
+        <a href="/algebraic-structures" class="btn btn-outline-ledger btn-sm">Algebraic Structures</a>
+  </div>
+</div>
 {% endblock %}
 {% block extra_scripts %}
 <script>

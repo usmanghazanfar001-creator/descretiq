@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Permutations and Combinations Calculator{% endblock %}
-{% block meta_description %}Calculate permutations, combinations, factorials, and apply the pigeonhole principle online. Free combinatorics calculator with formula substitution shown step by step.{% endblock %}
+{% block title %}Permutations &amp; Combinations Calculator &ndash; Step-by-Step Combinatorics{% endblock %}
+{% block meta_description %}Free permutations and combinations calculator with factorials, the pigeonhole principle, and step-by-step combinatorics formula substitution.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -77,10 +77,26 @@
     </div>
   </div>
 </div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "When should I use a permutation instead of a combination?", "acceptedAnswer": {"@type": "Answer", "text": "Use a permutation, P(n,r), when the order of selection matters (like ranking 1st/2nd/3rd place). Use a combination, C(n,r), when only the selection itself matters, not the order (like picking a committee)."}},
+    {"@type": "Question", "name": "What is the pigeonhole principle in simple terms?", "acceptedAnswer": {"@type": "Answer", "text": "If you place more than n items into n boxes, at least one box must contain more than one item. It sounds obvious but proves surprisingly powerful results, like guaranteeing two people in a room of 367 share a birthday."}},
+    {"@type": "Question", "name": "How is C(n,r) related to P(n,r)?", "acceptedAnswer": {"@type": "Answer", "text": "C(n,r) = P(n,r) / r!. A combination is a permutation with the ordering \"divided out\", since every group of r items can be arranged in r! different orders that a combination treats as identical."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Counting (Combinatorics)</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">Combinatorics answers a deceptively simple question: how many ways can something happen? Rather than listing every possibility by hand, counting techniques let us compute exact totals for arrangements (permutations), selections (combinations), and more complex overlapping scenarios (inclusion-exclusion, pigeonhole). These tools show up anywhere you need to reason about probability, resource allocation, or the size of a search space in an algorithm.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Permutations &amp; Combinations?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Combinatorics answers "how many ways can this happen?" using permutations (order matters), combinations (order doesn't), and rules like the pigeonhole principle, without listing every possibility by hand.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Choose factorial, permutation, or combination, enter n (and r where relevant), and get the result with the formula substitution shown step by step &mdash; not just the final number.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>Factorial (n!)</strong>: the number of ways to arrange n distinct items in order, n &times; (n-1) &times; ... &times; 1.</li>
         <li><strong>Permutation P(n,r)</strong>: the number of ordered arrangements of r items chosen from n, = n! / (n-r)!.</li>
@@ -89,17 +105,31 @@
         <li><strong>Product rule</strong>: if tasks are independent and sequential, multiply the number of ways to do each.</li>
         <li><strong>Pigeonhole principle</strong>: if more than n items are placed into n boxes, at least one box holds more than one item.</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">How many ways can you choose a 3-person committee from 5 people, where order doesn't matter? That's C(5,3) = 5!/(3!&times;2!) = (5&times;4)/(2&times;1) = 10. If instead you needed to assign 3 distinct roles (president, secretary, treasurer) to 3 of the 5 people, order matters, so it becomes P(5,3) = 5&times;4&times;3 = 60.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>Probability calculations, where combinations count favorable outcomes.</li>
-        <li>Algorithm analysis, estimating the size of search spaces (e.g. password cracking time).</li>
-        <li>Cryptographic key-space sizing.</li>
-        <li>Scheduling and resource allocation problems in operations research.</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">When should I use a permutation instead of a combination?</p>
+        <p style="margin-bottom:0;">Use a permutation, P(n,r), when the order of selection matters (like ranking 1st/2nd/3rd place). Use a combination, C(n,r), when only the selection itself matters, not the order (like picking a committee).</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What is the pigeonhole principle in simple terms?</p>
+        <p style="margin-bottom:0;">If you place more than n items into n boxes, at least one box must contain more than one item. It sounds obvious but proves surprisingly powerful results, like guaranteeing two people in a room of 367 share a birthday.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">How is C(n,r) related to P(n,r)?</p>
+        <p style="margin-bottom:0;">C(n,r) = P(n,r) / r!. A combination is a permutation with the ordering "divided out", since every group of r items can be arranged in r! different orders that a combination treats as identical.</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/probability" class="btn btn-outline-ledger btn-sm">Probability</a>
+        <a href="/number-theory" class="btn btn-outline-ledger btn-sm">Number Theory</a>
+        <a href="/recurrence-relations" class="btn btn-outline-ledger btn-sm">Recurrence Relations</a>
+  </div>
+</div>
 {% endblock %}
 
 {% block extra_scripts %}

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Matrix Calculator &middot; Multiply, Invert, Determinant{% endblock %}
-{% block meta_description %}Add, multiply, transpose matrices, and compute determinants and inverses online. Free matrix calculator with step-by-step linear algebra operations.{% endblock %}
+{% block title %}Matrix Calculator &ndash; Multiply, Invert &amp; Find Determinants{% endblock %}
+{% block meta_description %}Free matrix calculator for addition, multiplication, transpose, determinant, and inverse with step-by-step linear algebra operations.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -37,10 +37,26 @@
 
 <div class="result-panel" id="matrixResult"></div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Can you multiply any two matrices together?", "acceptedAnswer": {"@type": "Answer", "text": "No. Matrix multiplication A &times; B requires the number of columns in A to equal the number of rows in B. The result has A's row count and B's column count."}},
+    {"@type": "Question", "name": "What does it mean if a matrix's determinant is zero?", "acceptedAnswer": {"@type": "Answer", "text": "A zero determinant means the matrix is singular &mdash; it has no inverse, and the linear system it represents either has no solution or infinitely many."}},
+    {"@type": "Question", "name": "What's the difference between a matrix and its transpose?", "acceptedAnswer": {"@type": "Answer", "text": "The transpose flips a matrix over its main diagonal, turning rows into columns and columns into rows. A matrix that equals its own transpose is called symmetric."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Matrices</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">A matrix is a rectangular grid of numbers used to represent linear transformations, systems of equations, and structured data. Discrete mathematics uses matrix operations to solve systems efficiently, represent graphs (adjacency matrices), and model transformations &mdash; skills that carry directly into computer graphics, machine learning, and network analysis.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Matrix?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A matrix is a rectangular grid of numbers representing linear transformations, systems of equations, or structured data. This calculator handles the core operations: addition, multiplication, determinant, and inverse.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Enter your matrix values row by row, choose an operation (add, multiply, transpose, determinant, inverse), and the calculator shows every entry-by-entry computation, not just the resulting matrix.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>Matrix addition</strong>: add corresponding entries; requires matrices of the same dimensions.</li>
         <li><strong>Matrix multiplication</strong>: the entry in row i, column j of A&times;B is the dot product of row i of A and column j of B.</li>
@@ -48,17 +64,31 @@
         <li><strong>Inverse (A&#8315;&sup1;)</strong>: the matrix such that A &times; A&#8315;&sup1; = the identity matrix, used to "undo" a transformation.</li>
         <li><strong>Transpose (A&#7488;)</strong>: flips a matrix over its diagonal, swapping rows and columns.</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">Multiplying a 2&times;2 matrix [[1,2],[3,4]] by [[5,6],[7,8]] gives [[1&times;5+2&times;7, 1&times;6+2&times;8], [3&times;5+4&times;7, 3&times;6+4&times;8]] = [[19,22],[43,50]] &mdash; each output entry is the dot product of a row from the first matrix and a column from the second.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>Computer graphics transformations (rotation, scaling, projection).</li>
-        <li>Representing and analyzing graphs via adjacency matrices.</li>
-        <li>Solving systems of linear equations in engineering and economics.</li>
-        <li>Machine learning, where data and model weights are stored and manipulated as matrices.</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">Can you multiply any two matrices together?</p>
+        <p style="margin-bottom:0;">No. Matrix multiplication A &times; B requires the number of columns in A to equal the number of rows in B. The result has A's row count and B's column count.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What does it mean if a matrix's determinant is zero?</p>
+        <p style="margin-bottom:0;">A zero determinant means the matrix is singular &mdash; it has no inverse, and the linear system it represents either has no solution or infinitely many.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between a matrix and its transpose?</p>
+        <p style="margin-bottom:0;">The transpose flips a matrix over its main diagonal, turning rows into columns and columns into rows. A matrix that equals its own transpose is called symmetric.</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/algebraic-structures" class="btn btn-outline-ledger btn-sm">Algebraic Structures</a>
+        <a href="/graph-theory" class="btn btn-outline-ledger btn-sm">Graph Theory</a>
+        <a href="/recurrence-relations" class="btn btn-outline-ledger btn-sm">Recurrence Relations</a>
+  </div>
+</div>
 {% endblock %}
 {% block extra_scripts %}
 <script>

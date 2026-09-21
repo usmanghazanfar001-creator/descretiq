@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Logic Circuit Calculator &middot; Gates &amp; Adders{% endblock %}
-{% block meta_description %}Simulate half/full adders, subtractors, multiplexers, and demultiplexers with live truth tables. Free digital logic circuit calculator.{% endblock %}
+{% block title %}Logic Circuit Calculator &ndash; Gates, Adders &amp; Digital Logic{% endblock %}
+{% block meta_description %}Free digital logic circuit calculator to simulate half/full adders, subtractors, multiplexers, and demultiplexers with live truth tables.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -24,10 +24,26 @@
 
 <div class="result-panel" id="circuitResult"></div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What's the difference between a half adder and a full adder?", "acceptedAnswer": {"@type": "Answer", "text": "A half adder adds two single bits, producing a sum and carry, but can't accept an incoming carry. A full adder adds three bits (two inputs plus a carry-in), making it possible to chain adders together for multi-bit addition."}},
+    {"@type": "Question", "name": "What does a multiplexer (MUX) do?", "acceptedAnswer": {"@type": "Answer", "text": "A multiplexer selects one of several input signals to pass through to a single output, based on a select line. A 2-to-1 MUX picks between 2 inputs using 1 select bit."}},
+    {"@type": "Question", "name": "How are logic circuits related to boolean algebra?", "acceptedAnswer": {"@type": "Answer", "text": "Every logic circuit is a physical implementation of a boolean expression. Simplifying the boolean algebra before building the circuit directly reduces the number of gates needed."}}
+  ]
+}
+</script>
+
 <div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">Understanding Logic Circuits</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">Logic circuits are physical or simulated networks of logic gates (AND, OR, NOT, XOR, NAND, NOR) that implement boolean functions in hardware. Every digital device, from a calculator to a CPU, is built from these fundamental building blocks wired together. This module lets you evaluate a circuit's output for given inputs and see how gates combine to produce more complex behavior.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Key Definitions &amp; Formulas</h3>
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Logic Circuit?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Logic circuits are networks of logic gates that implement boolean functions in hardware. This calculator simulates the classic combinational building blocks &mdash; adders, subtractors, multiplexers &mdash; used inside real digital devices.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Click one of the preset circuits &mdash; Half Adder, Full Adder, Subtractor, MUX, DEMUX, Encoder, or Decoder &mdash; and the calculator shows its live truth table along with which gates produce each output bit.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
   <ul style="font-size:0.9rem; line-height:1.7;">
         <li><strong>AND gate</strong>: outputs 1 only when all inputs are 1.</li>
         <li><strong>OR gate</strong>: outputs 1 when at least one input is 1.</li>
@@ -35,17 +51,31 @@
         <li><strong>XOR gate</strong>: outputs 1 when inputs differ (exactly one is 1).</li>
         <li><strong>NAND / NOR gates</strong>: AND/OR followed by a NOT; NAND alone is "functionally complete" &mdash; any boolean function can be built from NAND gates only.</li>
   </ul>
+
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">A half-adder circuit (adds two single bits) uses an XOR gate for the sum bit and an AND gate for the carry bit: inputs 1 and 1 give XOR = 0 (sum) and AND = 1 (carry), correctly representing 1 + 1 = 10 in binary.</p>
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Where This Is Used</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li>CPU arithmetic logic units (ALUs) built from chains of adders like the example above.</li>
-        <li>Memory and storage circuits (flip-flops built from NAND/NOR gates).</li>
-        <li>Embedded systems and microcontroller design.</li>
-        <li>FPGA (field-programmable gate array) programming.</li>
-  </ul>
-</div>
 
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between a half adder and a full adder?</p>
+        <p style="margin-bottom:0;">A half adder adds two single bits, producing a sum and carry, but can't accept an incoming carry. A full adder adds three bits (two inputs plus a carry-in), making it possible to chain adders together for multi-bit addition.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">What does a multiplexer (MUX) do?</p>
+        <p style="margin-bottom:0;">A multiplexer selects one of several input signals to pass through to a single output, based on a select line. A 2-to-1 MUX picks between 2 inputs using 1 select bit.</p>
+      </div>
+      <div class="faq-item mb-2">
+        <p style="font-weight:600; margin-bottom:0.2rem;">How are logic circuits related to boolean algebra?</p>
+        <p style="margin-bottom:0;">Every logic circuit is a physical implementation of a boolean expression. Simplifying the boolean algebra before building the circuit directly reduces the number of gates needed.</p>
+      </div>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
+  <div class="d-flex gap-2 flex-wrap">
+        <a href="/boolean-algebra" class="btn btn-outline-ledger btn-sm">Boolean Algebra</a>
+        <a href="/automata" class="btn btn-outline-ledger btn-sm">Automata</a>
+        <a href="/coding-theory" class="btn btn-outline-ledger btn-sm">Coding Theory</a>
+  </div>
+</div>
 {% endblock %}
 {% block extra_scripts %}
 <script>
