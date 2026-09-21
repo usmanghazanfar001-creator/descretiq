@@ -31,6 +31,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>{% block title %}Discrete Mathematics Calculator{% endblock %}</title>
 
+{% block meta_description %}Discretiq - Discrete Math Calculator{% endblock %}
 {% set dmc_description = self.meta_description() if self.meta_description() else
   "Free discrete mathematics calculator with step-by-step solutions for logic, set theory, graphs, number theory, proofs, and 20 topics. Learn by seeing the working, not just the answer." %}
 <meta name="description" content="{{ dmc_description }}">
