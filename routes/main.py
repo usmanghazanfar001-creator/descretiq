@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, jsonify, request, Response
+from flask import Blueprint, render_template, jsonify, request, Response, current_app, send_from_directory
 import os
 import database as db
 
@@ -100,6 +100,17 @@ def privacy_policy():
 @main_bp.route("/terms-of-service")
 def terms_of_service():
     return render_template("terms_of_service.html")
+
+
+@main_bp.route("/favicon.ico")
+def favicon_root():
+    """Serve /favicon.ico at the true site root. Browsers and crawlers
+    (including Google's favicon fetcher) check this exact path as a
+    fallback convention, independent of any <link rel="icon"> tag in
+    <head> -- so relying on /static/favicon.ico alone leaves this path
+    404ing, which is a real reason Google can fail to pick up the icon."""
+    static_dir = os.path.join(current_app.root_path, "static")
+    return send_from_directory(static_dir, "favicon.ico", mimetype="image/vnd.microsoft.icon")
 
 
 @main_bp.route("/ads.txt")
