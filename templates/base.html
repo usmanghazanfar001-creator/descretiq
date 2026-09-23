@@ -98,9 +98,6 @@
     <a class="side-link {% if request.path == '/history' %}active{% endif %}" href="{{ url_for('main.history') }}">
       <i class="bi bi-clock-history"></i> Calculation History
     </a>
-    <a class="side-link {% if request.path.startswith('/admin') %}active{% endif %}" href="{{ url_for('admin.admin_login') }}">
-      <i class="bi bi-shield-lock"></i> Admin Panel
-    </a>
   </aside>
 
   <div class="main-col">

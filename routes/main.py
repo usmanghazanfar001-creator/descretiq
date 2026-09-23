@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, jsonify, request, Response, current_app, send_from_directory
 import os
 import database as db
+from routes.auth import login_required, current_user
 
 main_bp = Blueprint("main", __name__)
 
@@ -78,8 +79,10 @@ def home():
 
 
 @main_bp.route("/history")
+@login_required
 def history():
-    records = db.get_history(limit=200)
+    user = current_user()
+    records = db.get_history(username=user["username"], limit=200)
     return render_template("history.html", records=records)
 
 
