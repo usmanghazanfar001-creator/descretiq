@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Discrete Mathematics Glossary &middot; {{ terms | length }} Key Terms Defined{% endblock %}
+{% block meta_description %}A plain-language glossary of {{ terms | length }} discrete mathematics terms, from adjacency matrix to Venn diagram, each linked to the calculator and study guide for that topic.{% endblock %}
+{% block content %}
+<div class="prose">
+  <h1 style="font-size:1.6rem;">Discrete mathematics glossary</h1>
+  <p>Short definitions of the terms you will meet most often. Each entry links to the topic page with a calculator and a
+  worked study guide. Looking for an order to study in? See the <a href="{{ url_for('pages.learning_path') }}">learning path</a>.</p>
+
+  <p class="glossary-nav" aria-label="Jump to letter">{% for l in letters %}<a href="#letter-{{ l }}">{{ l }}</a>{% endfor %}</p>
+
+  <dl>
+  {% set ns = namespace(last='') %}
+  {% for term, definition, slug, anchor in terms %}
+    {% if term[0].upper() != ns.last %}
+      {% set ns.last = term[0].upper() %}
+      <h2 id="letter-{{ ns.last }}">{{ ns.last }}</h2>
+    {% endif %}
+    <dt id="{{ anchor }}">{{ term }}</dt>
+    <dd>{{ definition }} <a href="/{{ slug }}">See {{ titles[slug] }}</a>.</dd>
+  {% endfor %}
+  </dl>
+</div>
+{% endblock %}

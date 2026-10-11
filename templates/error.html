@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{# Error pages carry no publisher content, so base.html suppresses ads and adds noindex for them. #}
+{% set dmc_error_page = true %}
+{% block title %}{{ heading }} &middot; Discretiq{% endblock %}
+{% block meta_description %}{{ heading }}.{% endblock %}
+{% block content %}
+<div class="prose" style="max-width:60ch;">
+  <h1 style="font-size:1.6rem;">{{ heading }}</h1>
+  <p>{{ message }}</p>
+  <p>Try the <a href="{{ url_for('main.home') }}">home page</a>, browse the
+  <a href="{{ url_for('pages.learning_path') }}">learning path</a>, or look a term up in the
+  <a href="{{ url_for('pages.glossary') }}">glossary</a>.</p>
+</div>
+{% endblock %}

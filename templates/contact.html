@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Contact Discretiq &middot; Report an Error or Ask a Question{% endblock %}
+{% block meta_description %}Contact the Discretiq team to report a calculation error, suggest a topic, ask about privacy, or request the removal of your account data.{% endblock %}
+{% block content %}
+<div class="prose">
+  <h1 style="font-size:1.6rem;">Contact us</h1>
+  <p>The quickest way to reach us is by email:
+  <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>. We aim to reply within a few working days.</p>
+
+  <h2>What to write to us about</h2>
+  <ul>
+    <li><strong>A wrong or confusing result.</strong> Please include the page, the exact input you entered and the
+      output you expected. We treat accuracy reports as the highest priority.</li>
+    <li><strong>An error in a study guide or glossary entry.</strong> Tell us which section and what you think is wrong.</li>
+    <li><strong>A topic you would like covered</strong> or a feature that would help you study.</li>
+    <li><strong>Privacy requests,</strong> such as access to or deletion of your account data. See the
+      <a href="{{ url_for('main.privacy_policy') }}">privacy policy</a>.</li>
+    <li><strong>Accessibility problems.</strong> If something on the site is hard to use with your device or assistive
+      technology, let us know and we will try to fix it.</li>
+  </ul>
+
+  <p>Corrections we make are described in our <a href="{{ url_for('pages.editorial_policy') }}">editorial policy</a>.
+  Please do not send passwords or other sensitive information by email.</p>
+</div>
+{% endblock %}

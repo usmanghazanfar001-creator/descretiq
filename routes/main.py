@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, jsonify, request, Response, curren
 import os
 import database as db
 from routes.auth import login_required, current_user
+from content.glossary import GLOSSARY
 
 main_bp = Blueprint("main", __name__)
 
@@ -46,36 +47,29 @@ MODULES = [
      "desc": "DFA / NFA simulation over an input string.", "num": "19"},
     {"slug": "coding-theory", "title": "Coding Theory", "icon": "bi-shield-check",
      "desc": "Hamming distance, parity, Hamming(7,4) codes.", "num": "20"},
-    {"slug": "quiz", "title": "Quiz", "icon": "bi-question-circle",
-     "desc": "Timed quizzes with scoring and leaderboard.", "num": "21"},
-    {"slug": "practice", "title": "Practice", "icon": "bi-pencil-square",
-     "desc": "Random problems with hints and solutions.", "num": "22"},
+    {"slug": "quiz", "title": "Quiz", "icon": "bi-question-circle", "gated": True,
+     "desc": "Timed quizzes with scoring and leaderboard (free account).", "num": "21"},
+    {"slug": "practice", "title": "Practice", "icon": "bi-pencil-square", "gated": True,
+     "desc": "Random problems with hints and solutions (free account).", "num": "22"},
 ]
-
-TEAM = [
-    {"name": "Ayesha Khan", "role": "Lead Developer & Architecture"},
-    {"name": "Bilal Ahmed", "role": "Logic & Number Theory Modules"},
-    {"name": "Hina Raza", "role": "UI/UX & Frontend"},
-    {"name": "Usman Tariq", "role": "Quiz System & Database"},
-]
-
 
 @main_bp.route("/")
 def home():
     conn = db.get_connection()
     q_count = conn.execute("SELECT COUNT(*) c FROM quiz_questions").fetchone()["c"]
     p_count = conn.execute("SELECT COUNT(*) c FROM practice_problems").fetchone()["c"]
-    scores_count = conn.execute("SELECT COUNT(*) c FROM scores").fetchone()["c"]
-    history_count = conn.execute("SELECT COUNT(*) c FROM history").fetchone()["c"]
     conn.close()
+    # Only describe what the site offers. Usage counters (attempts, calculations
+    # run) were removed: on a young site they show small or zero numbers, which
+    # reads as "nobody uses this" to visitors and reviewers alike.
+    calculators = [m for m in MODULES if not m.get("gated")]
     stats = {
-        "modules": len(MODULES),
+        "modules": len(calculators),
         "quiz_questions": q_count,
         "practice_problems": p_count,
-        "quiz_attempts": scores_count,
-        "calculations_run": history_count,
+        "glossary_terms": len(GLOSSARY),
     }
-    return render_template("home.html", modules=MODULES, team=TEAM, stats=stats)
+    return render_template("home.html", modules=MODULES, stats=stats)
 
 
 @main_bp.route("/history")
@@ -126,13 +120,18 @@ def ads_txt():
     Set ADSENSE_PUBLISHER_ID (e.g. pub-1234567890123456) once you've
     applied for and been approved for AdSense. Until then this returns an
     empty file rather than a fake/placeholder publisher line."""
-    publisher_id = os.environ.get("ADSENSE_PUBLISHER_ID", "")
-    if not publisher_id:
+    publisher_id = current_app.config.get("ADSENSE_ADS_TXT_ID", "")
+    if publisher_id:
+        line = f"google.com, {publisher_id}, DIRECT, f08c47fec0942fa0\n"
+        return Response(line, mimetype="text/plain")
+    # Fall back to the ads.txt file committed at the project root, so the
+    # file is never silently empty just because an env var was not set.
+    path = os.path.join(current_app.root_path, "ads.txt")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return Response(fh.read().strip() + "\n", mimetype="text/plain")
+    except OSError:
         return Response("", mimetype="text/plain")
-    return Response(
-        f"google.com, {publisher_id}, DIRECT, f08c47fec0942fa0\n",
-        mimetype="text/plain",
-    )
 
 
 @main_bp.route("/google0711ece6ac353e09.html")
@@ -166,20 +165,22 @@ def sitemap():
     listing pages a crawler can't actually read as a logged-out visitor
     provides no SEO value and can look like cloaking."""
     base = request.url_root.rstrip("/")
+    lastmod = "2026-10-10"
     urls = [
         {"loc": base + "/", "changefreq": "weekly", "priority": "1.0"},
-        {"loc": base + "/login", "changefreq": "yearly", "priority": "0.3"},
-        {"loc": base + "/register", "changefreq": "yearly", "priority": "0.3"},
+        {"loc": base + "/learning-path", "changefreq": "monthly", "priority": "0.7"},
+        {"loc": base + "/glossary", "changefreq": "monthly", "priority": "0.7"},
+        {"loc": base + "/about", "changefreq": "yearly", "priority": "0.4"},
+        {"loc": base + "/contact", "changefreq": "yearly", "priority": "0.4"},
+        {"loc": base + "/editorial-policy", "changefreq": "yearly", "priority": "0.4"},
         {"loc": base + "/privacy-policy", "changefreq": "yearly", "priority": "0.3"},
         {"loc": base + "/terms-of-service", "changefreq": "yearly", "priority": "0.3"},
     ]
-    # 'quiz' and 'practice' are real MODULES entries (they appear in site
-    # navigation) but their routes are gated by @premium_required (login
-    # required), so a crawler can't actually read them -- excluded here for
-    # the same reason /history and /account are excluded below.
-    LOGIN_GATED_SLUGS = {"quiz", "practice"}
+    # /login and /register are deliberately NOT listed: they are thin utility
+    # screens with no publisher content. Quiz and practice are login-gated, so
+    # a crawler cannot read them either.
     for m in MODULES:
-        if m["slug"] in LOGIN_GATED_SLUGS:
+        if m.get("gated"):
             continue
         urls.append({
             "loc": f"{base}/{m['slug']}",
@@ -192,6 +193,7 @@ def sitemap():
     for u in urls:
         xml_parts.append(
             f"  <url><loc>{u['loc']}</loc>"
+            f"<lastmod>{lastmod}</lastmod>"
             f"<changefreq>{u['changefreq']}</changefreq>"
             f"<priority>{u['priority']}</priority></url>"
         )
@@ -208,6 +210,10 @@ def robots_txt():
     value and shouldn't be indexed."""
     base = request.url_root.rstrip("/")
     lines = [
+        # The AdSense crawler must be able to read every page that shows ads.
+        "User-agent: Mediapartners-Google",
+        "Allow: /",
+        "",
         "User-agent: *",
         "Allow: /",
         "Disallow: /admin/",

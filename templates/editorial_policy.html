@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Editorial and Accuracy Policy &middot; Discretiq{% endblock %}
+{% block meta_description %}How Discretiq produces and checks its discrete mathematics calculators and study guides, how we handle corrections, and what our limits are.{% endblock %}
+{% block content %}
+<div class="prose">
+  <h1 style="font-size:1.6rem;">Editorial and accuracy policy</h1>
+  <p class="text-body-secondary" style="font-size:0.85rem;">Last updated: {{ content_updated }}</p>
+
+  <h2>Calculators</h2>
+  <p>Every calculator computes its result with a deterministic algorithm that runs on our server: truth tables are
+  enumerated, the Euclidean algorithm is carried out step by step, shortest paths are found with the stated algorithm,
+  and so on. Results are not produced by a language model and are not looked up from a list of canned answers.
+  Where a topic supports it, the page shows the intermediate steps so you can verify the working yourself.</p>
+
+  <h2>Study guides, glossary and worked examples</h2>
+  <p>Written material is organised the same way on every topic page: an overview, the key ideas, worked examples, common
+  mistakes, applications and self-test questions. The numerical results in worked examples (for instance GCDs, shortest
+  distances, transitive closures, binary-search traces and Hamming codes) are checked by an automated test that
+  recomputes each one independently, so an example cannot silently drift out of date.</p>
+
+  <h2>Corrections</h2>
+  <p>If you find a mistake, please <a href="{{ url_for('pages.contact') }}">contact us</a>. We verify the report, fix the
+  calculator or text, and update the “last updated” date on the affected page.</p>
+
+  <h2>Limits you should know about</h2>
+  <ul>
+    <li>The site is an educational aid. It is not a substitute for a course, a textbook or your instructor. Do not rely on
+      it as the sole check for graded work or for decisions where an error would have serious consequences.</li>
+    <li>Some topics (for example, Hamiltonian cycles) have no efficient general algorithm, so calculators may restrict
+      input sizes.</li>
+    <li>Notation and conventions differ between textbooks (for example whether the height of a single-node tree is 0 or 1,
+      or the bit order in a Hamming code). Where this matters, we state the convention we use.</li>
+  </ul>
+
+  <h2>Advertising and independence</h2>
+  <p>The site is supported by advertising. Advertisers do not review or influence our content, and we do not publish
+  sponsored articles. Ads are not shown on account, login or error pages.</p>
+</div>
+{% endblock %}

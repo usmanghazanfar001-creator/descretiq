@@ -1,0 +1,73 @@
+{# Study guide for the current module page. Content lives in content/*.py.
+   Included at the bottom of each calculator template; slug comes from the URL. #}
+{% set guide_slug = request.path.strip('/') %}
+{% set guide = study_guide(guide_slug) %}
+{% if guide %}
+{% set mod = (nav_modules | selectattr('slug', 'equalto', guide_slug) | list | first) %}
+<article class="card-ledger p-4 mt-4 study-guide" id="studyGuide">
+  <header>
+    <h2 class="sg-title">Study guide: {{ mod.title if mod else guide_slug }}</h2>
+    <p class="sg-meta">Written for students learning this topic for the first time. Last updated {{ content_updated }}.</p>
+    <nav class="sg-toc" aria-label="Contents of this study guide">
+      <a href="#sg-overview">Overview</a>
+      <a href="#sg-concepts">Key ideas</a>
+      <a href="#sg-examples">Worked examples</a>
+      <a href="#sg-mistakes">Common mistakes</a>
+      <a href="#sg-uses">Where it is used</a>
+      <a href="#sg-practice">Test yourself</a>
+    </nav>
+  </header>
+
+  <section id="sg-overview">
+    <h3>Overview</h3>
+    {% for p in guide.intro %}<p>{{ p | inline_md }}</p>{% endfor %}
+  </section>
+
+  <section id="sg-concepts">
+    <h3>Key ideas explained</h3>
+    {% for title, body in guide.concepts %}
+    <h4>{{ title }}</h4>
+    <p>{{ body | inline_md }}</p>
+    {% endfor %}
+  </section>
+
+  <section id="sg-examples">
+    <h3>Worked examples</h3>
+    {% for ex in guide.examples %}
+    <div class="sg-example">
+      <h4>{{ ex.title }}</h4>
+      <p><strong>Problem.</strong> {{ ex.problem | inline_md }}</p>
+      <ol>{% for s in ex.steps %}<li>{{ s | inline_md }}</li>{% endfor %}</ol>
+      <p class="sg-answer"><strong>Answer.</strong> {{ ex.answer | inline_md }}</p>
+    </div>
+    {% endfor %}
+    <p class="sg-tip">Enter these same values in the calculator above and compare each step with the working shown here.</p>
+  </section>
+
+  <section id="sg-mistakes">
+    <h3>Common mistakes to avoid</h3>
+    <ul>{% for m in guide.mistakes %}<li>{{ m | inline_md }}</li>{% endfor %}</ul>
+  </section>
+
+  <section id="sg-uses">
+    <h3>Where this shows up in computer science</h3>
+    <ul>{% for a in guide.applications %}<li>{{ a | inline_md }}</li>{% endfor %}</ul>
+  </section>
+
+  <section id="sg-practice">
+    <h3>Test yourself</h3>
+    <p>Try each question before opening the answer.</p>
+    {% for q, a in guide.practice %}
+    <details class="sg-practice">
+      <summary>{{ q | inline_md }}</summary>
+      <p>{{ a | inline_md }}</p>
+    </details>
+    {% endfor %}
+  </section>
+
+  <footer class="sg-footer">
+    Spotted an error? <a href="{{ url_for('pages.contact') }}">Tell us</a>. See our
+    <a href="{{ url_for('pages.editorial_policy') }}">editorial and accuracy policy</a>.
+  </footer>
+</article>
+{% endif %}

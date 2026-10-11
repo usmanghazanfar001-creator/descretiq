@@ -9,7 +9,9 @@ Run with:
 Then open http://127.0.0.1:5000 in your browser.
 """
 import os
-from flask import Flask, request, jsonify, redirect, url_for, flash
+import re
+from flask import Flask, request, jsonify, redirect, url_for, flash, render_template
+from markupsafe import Markup, escape
 from flask_wtf import CSRFProtect
 from flask_wtf.csrf import CSRFError
 import database as db
@@ -48,6 +50,16 @@ from routes.practice import practice_bp
 from routes.admin import admin_bp
 from routes.export import export_bp
 from routes.auth import auth_bp
+from routes.pages import pages_bp
+from content import GUIDES
+
+
+# Shown on the Contact, Privacy and Terms pages. The old fallback was a
+# placeholder address on example.com, which looks like an unfinished site to a
+# reviewer and means real users cannot reach you. Set CONTACT_EMAIL in the
+# environment; a warning is logged at startup if it is missing.
+_CONTACT_RAW = os.environ.get("CONTACT_EMAIL", "").strip()
+CONTACT_EMAIL = _CONTACT_RAW or "SET-CONTACT_EMAIL@your-domain"
 
 
 def create_app():
@@ -56,7 +68,14 @@ def create_app():
         "SECRET_KEY", "discrete-math-calculator-dev-secret-key-change-in-production"
     )
     app.config["JSON_SORT_KEYS"] = False
-    app.config["ADSENSE_PUBLISHER_ID"] = os.environ.get("ADSENSE_PUBLISHER_ID", "")
+    # AdSense uses two spellings of the same ID: the page script needs the
+    # "ca-pub-XXXXXXXXXXXXXXXX" form, while ads.txt needs "pub-XXXXXXXXXXXXXXXX".
+    # Accept either in the environment variable and derive both, so one
+    # setting can never produce an invalid script URL or an invalid ads.txt.
+    _raw_pub = os.environ.get("ADSENSE_PUBLISHER_ID", "").strip()
+    _pub = _raw_pub[3:] if _raw_pub.startswith("ca-") else _raw_pub
+    app.config["ADSENSE_ADS_TXT_ID"] = _pub                       # pub-...
+    app.config["ADSENSE_PUBLISHER_ID"] = ("ca-" + _pub) if _pub else ""  # ca-pub-...
     app.config["GA_MEASUREMENT_ID"] = os.environ.get("GA_MEASUREMENT_ID", "")
     app.config["CANONICAL_DOMAIN"] = os.environ.get("CANONICAL_DOMAIN", "").rstrip("/")
 
@@ -142,6 +161,25 @@ def create_app():
     app.register_blueprint(admin_bp)
     app.register_blueprint(export_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(pages_bp)
+
+    @app.template_filter("inline_md")
+    def inline_md(text):
+        """Escape text, then allow only `code` and **bold** inline markup."""
+        out = str(escape(text))
+        out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
+        out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
+        return Markup(out)
+
+    @app.errorhandler(404)
+    def not_found(e):
+        return render_template("error.html", code=404, heading="Page not found",
+                               message="We could not find that page. It may have moved, or the address may be mistyped."), 404
+
+    @app.errorhandler(500)
+    def server_error(e):
+        return render_template("error.html", code=500, heading="Something went wrong",
+                               message="An unexpected error occurred on our side. Please try again in a moment."), 500
 
     @app.context_processor
     def inject_globals():
@@ -153,10 +191,16 @@ def create_app():
             "current_user": user,
             # Bump this string only when privacy_policy.html / terms_of_service.html
             # text actually changes -- it should NOT reflect the current date.
-            "policy_last_updated": "September 20, 2026",
-            "contact_email": os.environ.get("CONTACT_EMAIL", "support@example.com"),
+            "policy_last_updated": "October 10, 2026",
+            "content_updated": "October 2026",
+            "study_guide": GUIDES.get,
+            "site_owner": os.environ.get("SITE_OWNER_NAME", "").strip(),
+            "contact_email": CONTACT_EMAIL,
         }
 
+    if not _CONTACT_RAW or _CONTACT_RAW.endswith("example.com"):
+        app.logger.warning("CONTACT_EMAIL is not set to a real address; the Contact page, "
+                           "Privacy Policy and Terms will show a placeholder.")
     return app
 
 

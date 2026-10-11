@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}How to Learn Discrete Mathematics &middot; A Step-by-Step Study Order{% endblock %}
+{% block meta_description %}A suggested order for learning discrete mathematics in five stages, from logic and proofs to graphs, automata and coding theory, with a free calculator and study guide for each topic.{% endblock %}
+{% block content %}
+<div class="prose">
+  <h1 style="font-size:1.6rem;">How to learn discrete mathematics</h1>
+  <p>Discrete mathematics is a collection of topics rather than one linear subject, so it is easy to feel unsure where to
+  begin. The order below groups the topics so that each stage uses ideas from the one before. Courses differ, so treat it
+  as a sensible default and follow your syllabus if you have one.</p>
+
+  <h2>A method that works for most topics</h2>
+  <ol>
+    <li>Read the study guide on the topic page, focusing on the definitions.</li>
+    <li>Work each worked example by hand <em>before</em> reading the steps.</li>
+    <li>Make up a similar problem and solve it by hand, then check it with the calculator and compare the intermediate steps.</li>
+    <li>Try the “Test yourself” questions. If you miss one, find which definition you misapplied.</li>
+    <li>Return to the topic a few days later. Spaced repetition works far better than one long session.</li>
+  </ol>
+
+  {% for s in stages %}
+  <h2>{{ s.stage }}</h2>
+  <p>{{ s.why }}</p>
+  <ul>
+    {% for m in s.modules %}<li><a href="/{{ m.slug }}"><strong>{{ m.title }}</strong></a>: {{ m.desc }}</li>{% endfor %}
+  </ul>
+  {% endfor %}
+
+  <p>Unsure about a term? The <a href="{{ url_for('pages.glossary') }}">glossary</a> defines the most common ones.
+  Registered users can also try the quiz and practice problems.</p>
+</div>
+{% endblock %}

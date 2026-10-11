@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}About Discretiq &middot; Free Discrete Mathematics Calculators and Study Guides{% endblock %}
+{% block meta_description %}About Discretiq: a free educational site with step-by-step discrete mathematics calculators, study guides, a glossary and practice problems. Learn how it is built and funded.{% endblock %}
+{% block content %}
+<div class="prose">
+  <h1 style="font-size:1.6rem;">About Discretiq</h1>
+
+  <p>Discretiq is a free educational website for people learning discrete mathematics: logic, sets, relations,
+  counting, number theory, graphs, automata and related topics. It combines interactive calculators that
+  show their working with written study guides, so you can check an answer and also understand why it is correct.</p>
+
+  <h2>Why it exists</h2>
+  <p>Most calculators return a final number and nothing else. That is not much help when you are trying to learn a
+  method or find the step where your own working went wrong. Each tool on this site is designed to display the
+  intermediate steps (truth-table columns, Euclidean-algorithm remainders, shortest-path updates, automaton
+  transitions) and each topic page explains the underlying ideas, common mistakes and worked examples.</p>
+
+  <h2>What you will find here</h2>
+  <ul>
+    <li><strong>{{ nav_modules | length }} topic pages</strong>, each with a working calculator and a written
+      study guide. Browse them from the <a href="{{ url_for('main.home') }}#modules">home page</a>.</li>
+    <li>A <a href="{{ url_for('pages.glossary') }}">glossary</a> of discrete mathematics terms linked to the relevant tools.</li>
+    <li>A suggested <a href="{{ url_for('pages.learning_path') }}">learning path</a> showing a sensible order for the topics.</li>
+    <li>Quizzes and practice problems for registered users. Accounts are free.</li>
+  </ul>
+
+  <h2>How the calculators work</h2>
+  <p>Calculators run deterministic algorithms on our server. They do not guess or generate answers with a language
+  model. Details on how results and written content are checked are in our
+  <a href="{{ url_for('pages.editorial_policy') }}">editorial and accuracy policy</a>.</p>
+
+  <h2>Who runs the site</h2>
+  <p>{% if site_owner %}Discretiq is created and maintained by {{ site_owner }}.{% else %}Discretiq is an independent
+  educational project created and maintained by its owner.{% endif %}
+  You can reach us at <a href="{{ url_for('pages.contact') }}">the contact page</a>; we read every message about errors,
+  suggestions and accessibility problems.</p>
+
+  <h2>How the site is funded</h2>
+  <p>The site is free to use. It is supported by advertising served by Google AdSense. Advertisers have no influence on
+  what we write or how the calculators behave, and we do not accept paid placement in our content. See the
+  <a href="{{ url_for('main.privacy_policy') }}">privacy policy</a> for how advertising cookies work and how to opt out.</p>
+</div>
+{% endblock %}
