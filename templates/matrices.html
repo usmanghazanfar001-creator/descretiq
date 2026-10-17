@@ -1,11 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Matrix Calculator &ndash; Multiply, Invert &amp; Find Determinants{% endblock %}
-{% block meta_description %}Free matrix calculator for addition, multiplication, transpose, determinant, and inverse with step-by-step linear algebra operations.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 12</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Matrices</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">
     Enter a matrix as rows separated by <code class="mono">;</code>, entries by <code class="mono">,</code> — e.g. <code class="mono">1,2;3,4</code>.
   </p>
@@ -37,18 +35,6 @@
 
 <div class="result-panel" id="matrixResult"></div>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "Can you multiply any two matrices together?", "acceptedAnswer": {"@type": "Answer", "text": "No. Matrix multiplication A &times; B requires the number of columns in A to equal the number of rows in B. The result has A's row count and B's column count."}},
-    {"@type": "Question", "name": "What does it mean if a matrix's determinant is zero?", "acceptedAnswer": {"@type": "Answer", "text": "A zero determinant means the matrix is singular &mdash; it has no inverse, and the linear system it represents either has no solution or infinitely many."}},
-    {"@type": "Question", "name": "What's the difference between a matrix and its transpose?", "acceptedAnswer": {"@type": "Answer", "text": "The transpose flips a matrix over its main diagonal, turning rows into columns and columns into rows. A matrix that equals its own transpose is called symmetric."}}
-  ]
-}
-</script>
-
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Matrix?</h2>
   <p style="font-size:0.92rem; line-height:1.6;">A matrix is a rectangular grid of numbers representing linear transformations, systems of equations, or structured data. This calculator handles the core operations: addition, multiplication, determinant, and inverse.</p>
@@ -67,29 +53,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">Multiplying a 2&times;2 matrix [[1,2],[3,4]] by [[5,6],[7,8]] gives [[1&times;5+2&times;7, 1&times;6+2&times;8], [3&times;5+4&times;7, 3&times;6+4&times;8]] = [[19,22],[43,50]] &mdash; each output entry is the dot product of a row from the first matrix and a column from the second.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">Can you multiply any two matrices together?</p>
-        <p style="margin-bottom:0;">No. Matrix multiplication A &times; B requires the number of columns in A to equal the number of rows in B. The result has A's row count and B's column count.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What does it mean if a matrix's determinant is zero?</p>
-        <p style="margin-bottom:0;">A zero determinant means the matrix is singular &mdash; it has no inverse, and the linear system it represents either has no solution or infinitely many.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between a matrix and its transpose?</p>
-        <p style="margin-bottom:0;">The transpose flips a matrix over its main diagonal, turning rows into columns and columns into rows. A matrix that equals its own transpose is called symmetric.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/algebraic-structures" class="btn btn-outline-ledger btn-sm">Algebraic Structures</a>
-        <a href="/graph-theory" class="btn btn-outline-ledger btn-sm">Graph Theory</a>
-        <a href="/recurrence-relations" class="btn btn-outline-ledger btn-sm">Recurrence Relations</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 {% block extra_scripts %}
 <script>

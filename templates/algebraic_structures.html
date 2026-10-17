@@ -1,11 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Group Theory Calculator &ndash; Groups, Rings &amp; Algebraic Structures{% endblock %}
-{% block meta_description %}Free abstract algebra calculator to check whether a set and operation form a group, monoid, or semigroup using a Cayley table.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 17</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Algebraic Structures</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">
     Enter elements and a Cayley (operation) table. Rows separated by <code class="mono">;</code>, one row per element in order.
   </p>
@@ -30,18 +28,6 @@
   <strong>Example above:</strong> &Zopf;<sub>4</sub> under addition mod 4 &mdash; a classic Abelian Group.
 </div>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "What's the difference between a group and a monoid?", "acceptedAnswer": {"@type": "Answer", "text": "Both require an associative operation with an identity element. A group additionally requires every element to have an inverse; a monoid does not."}},
-    {"@type": "Question", "name": "Do the integers under multiplication form a group?", "acceptedAnswer": {"@type": "Answer", "text": "No. While multiplication is associative and 1 is the identity, most integers (e.g. 5) have no integer multiplicative inverse, so the inverse requirement fails."}},
-    {"@type": "Question", "name": "What makes a group abelian?", "acceptedAnswer": {"@type": "Answer", "text": "A group is abelian if its operation is commutative &mdash; a &middot; b = b &middot; a for every pair of elements. The integers under addition are abelian; matrix multiplication generally is not."}}
-  ]
-}
-</script>
-
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Group Theory?</h2>
   <p style="font-size:0.92rem; line-height:1.6;">Algebraic structures generalize ordinary arithmetic to abstract sets with operations following specific rules. A group, for example, is any set with an operation that behaves enough like addition to support solving equations.</p>
@@ -60,29 +46,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">The integers under addition form an abelian group: adding two integers gives an integer (closed), addition is associative and commutative, 0 is the identity (n+0=n), and every n has an inverse -n (n + (-n) = 0). But the integers under multiplication are NOT a group, since most integers (e.g. 5) have no integer multiplicative inverse.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between a group and a monoid?</p>
-        <p style="margin-bottom:0;">Both require an associative operation with an identity element. A group additionally requires every element to have an inverse; a monoid does not.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">Do the integers under multiplication form a group?</p>
-        <p style="margin-bottom:0;">No. While multiplication is associative and 1 is the identity, most integers (e.g. 5) have no integer multiplicative inverse, so the inverse requirement fails.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What makes a group abelian?</p>
-        <p style="margin-bottom:0;">A group is abelian if its operation is commutative &mdash; a &middot; b = b &middot; a for every pair of elements. The integers under addition are abelian; matrix multiplication generally is not.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/functions" class="btn btn-outline-ledger btn-sm">Functions</a>
-        <a href="/number-theory" class="btn btn-outline-ledger btn-sm">Number Theory</a>
-        <a href="/coding-theory" class="btn btn-outline-ledger btn-sm">Coding Theory</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 {% block extra_scripts %}
 <script>

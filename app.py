@@ -10,6 +10,9 @@ Then open http://127.0.0.1:5000 in your browser.
 """
 import os
 import re
+import hashlib
+from functools import lru_cache
+from urllib.parse import urlsplit
 from flask import Flask, request, jsonify, redirect, url_for, flash, render_template
 from markupsafe import Markup, escape
 from flask_wtf import CSRFProtect
@@ -52,6 +55,9 @@ from routes.export import export_bp
 from routes.auth import auth_bp
 from routes.pages import pages_bp
 from content import GUIDES
+from content.seo import page_for
+from content.faqs import FAQS
+from content.schema import build_jsonld
 
 
 # Shown on the Contact, Privacy and Terms pages. The old fallback was a
@@ -77,7 +83,13 @@ def create_app():
     app.config["ADSENSE_ADS_TXT_ID"] = _pub                       # pub-...
     app.config["ADSENSE_PUBLISHER_ID"] = ("ca-" + _pub) if _pub else ""  # ca-pub-...
     app.config["GA_MEASUREMENT_ID"] = os.environ.get("GA_MEASUREMENT_ID", "")
-    app.config["CANONICAL_DOMAIN"] = os.environ.get("CANONICAL_DOMAIN", "").rstrip("/")
+    # One preferred origin: https, non-www. All canonical tags, sitemap URLs and
+    # redirects are built from this, so http/www/old-domain variants cannot
+    # become duplicate pages in search results.
+    _canon = os.environ.get("CANONICAL_DOMAIN", "").strip().rstrip("/") or "https://descretiq.online"
+    _canon_host = urlsplit(_canon if "//" in _canon else "//" + _canon).netloc
+    app.config["CANONICAL_DOMAIN"] = "https://" + _canon_host
+    app.config["CANONICAL_HOST"] = _canon_host
 
     # ---- Secure session cookies ----
     # HTTPONLY: stops any injected/third-party JS from reading the session
@@ -122,20 +134,60 @@ def create_app():
         return redirect(request.referrer or url_for("main.home"))
 
     @app.before_request
-    def redirect_legacy_domain_to_canonical():
-        # SEO: if a canonical domain is configured and this request arrived
-        # on the old domain (e.g. the original *.vercel.app URL from before
-        # a custom domain was set up), 301-redirect to the same path on the
-        # canonical domain. This consolidates ranking signals onto one URL
-        # instead of letting both domains rank as duplicate content.
-        canonical = app.config.get("CANONICAL_DOMAIN")
-        legacy_hosts = {h.strip().lower() for h in os.environ.get("LEGACY_DOMAINS", "").split(",") if h.strip()}
-        if not canonical or not legacy_hosts:
+    def canonical_redirect():
+        """One 301 (never a chain) to the canonical https URL.
+
+        Handles: http -> https, www -> non-www, any LEGACY_DOMAINS host
+        (e.g. the old *.vercel.app URL), and a trailing slash on the path.
+        Only our own hosts are rewritten; localhost and Vercel preview URLs
+        are left alone apart from the trailing-slash fix.
+        X-Forwarded-Proto is read first because TLS ends at the proxy, so
+        request.scheme alone would always look like http and cause a loop.
+        """
+        if request.method not in ("GET", "HEAD"):
             return None
-        if request.host.lower() in legacy_hosts:
-            target = canonical.rstrip("/") + request.full_path.rstrip("?")
-            return redirect(target, code=301)
-        return None
+        canon_host = app.config["CANONICAL_HOST"]
+        host = request.host.split(":")[0].lower()
+        proto = (request.headers.get("X-Forwarded-Proto") or request.scheme).split(",")[0].strip().lower()
+        legacy = {h.strip().lower() for h in os.environ.get("LEGACY_DOMAINS", "").split(",") if h.strip()}
+        bare = canon_host[4:] if canon_host.startswith("www.") else canon_host
+        # Works for either preference: CANONICAL_DOMAIN may be the apex or the www host.
+        ours = host in (bare, "www." + bare) or request.host.lower() in legacy or host in legacy
+
+        path = request.path
+        new_path = path.rstrip("/") or "/" if path != "/" else "/"
+        wrong_origin = ours and (host != canon_host or proto != "https")
+        if not wrong_origin and new_path == path:
+            return None
+
+        origin = app.config["CANONICAL_DOMAIN"] if ours else request.host_url.rstrip("/")
+        target = origin + new_path
+        if request.query_string:
+            target += "?" + request.query_string.decode("utf-8", "ignore")
+        return redirect(target, code=301)
+
+    @lru_cache(maxsize=None)
+    def _asset_version(filename):
+        try:
+            with open(os.path.join(app.static_folder, filename), "rb") as fh:
+                return hashlib.md5(fh.read()).hexdigest()[:10]
+        except OSError:
+            return None
+
+    @app.url_defaults
+    def add_asset_version(endpoint, values):
+        # /static/css/style.css?v=<hash>: lets us cache assets for a year
+        # without ever serving a stale file after a deploy.
+        if endpoint == "static" and "filename" in values:
+            v = _asset_version(values["filename"])
+            if v:
+                values["v"] = v
+
+    @app.after_request
+    def static_cache_headers(resp):
+        if request.path.startswith("/static/") and resp.status_code == 200:
+            resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return resp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(logic_bp)
@@ -169,6 +221,9 @@ def create_app():
         out = str(escape(text))
         out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
         out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
+        out = re.sub(r"(?<![*\w])\*([^*\n]+)\*(?![*\w])", r"<em>\1</em>", out)
+        # internal links only: [text](/path)
+        out = re.sub(r"\[([^\]]+)\]\((/[a-z0-9/_-]*)\)", r'<a href="\2">\1</a>', out)
         return Markup(out)
 
     @app.errorhandler(404)
@@ -196,6 +251,23 @@ def create_app():
             "study_guide": GUIDES.get,
             "site_owner": os.environ.get("SITE_OWNER_NAME", "").strip(),
             "contact_email": CONTACT_EMAIL,
+            **_seo_context(),
+        }
+
+    def _seo_context():
+        base = app.config["CANONICAL_DOMAIN"]
+        key, data, is_tool = page_for(request.path)
+        if not data:
+            return {"seo": None}
+        url = base + ("/" if key == "home" else "/" + key)
+        seo = dict(data, key=key, is_tool=is_tool, url=url,
+                   faqs=FAQS.get(key, []))
+        graph = build_jsonld(key, data, is_tool, base, url)
+        return {
+            "seo": seo,
+            "canonical_url": url,
+            "og_image": base + "/static/img/og-default.png",
+            "jsonld": {"@context": "https://schema.org", "@graph": graph},
         }
 
     if not _CONTACT_RAW or _CONTACT_RAW.endswith("example.com"):

@@ -1,9 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Discrete Mathematics Glossary &middot; {{ terms | length }} Key Terms Defined{% endblock %}
-{% block meta_description %}A plain-language glossary of {{ terms | length }} discrete mathematics terms, from adjacency matrix to Venn diagram, each linked to the calculator and study guide for that topic.{% endblock %}
 {% block content %}
 <div class="prose">
-  <h1 style="font-size:1.6rem;">Discrete mathematics glossary</h1>
+  <h1 style="font-size:1.6rem;">{{ seo.h1 }}</h1>
   <p>Short definitions of the terms you will meet most often. Each entry links to the topic page with a calculator and a
   worked study guide. Looking for an order to study in? See the <a href="{{ url_for('pages.learning_path') }}">learning path</a>.</p>
 

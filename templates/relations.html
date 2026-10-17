@@ -1,11 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Relations Calculator &ndash; Reflexive, Symmetric &amp; Transitive Checker{% endblock %}
-{% block meta_description %}Free relations calculator to check reflexive, symmetric, and transitive properties, compute closures, and find equivalence classes step by step.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 05</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Relations</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">Set: <code class="mono">1,2,3</code> &middot; Pairs: <code class="mono">(1,1),(1,2),(2,1),(2,2),(3,3)</code></p>
 </div>
 
@@ -85,18 +83,6 @@
     </div>
   </div>
 </div>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "What makes a relation an equivalence relation?", "acceptedAnswer": {"@type": "Answer", "text": "A relation is an equivalence relation if it's simultaneously reflexive (every element relates to itself), symmetric (if a relates to b, b relates to a), and transitive (if a relates to b and b relates to c, a relates to c)."}},
-    {"@type": "Question", "name": "What's the difference between a relation and a function?", "acceptedAnswer": {"@type": "Answer", "text": "Every function is a relation, but not every relation is a function. A relation just pairs elements; a function additionally requires each input to map to exactly one output."}},
-    {"@type": "Question", "name": "What is the transitive closure of a relation?", "acceptedAnswer": {"@type": "Answer", "text": "The transitive closure is the smallest relation that contains the original relation and is also transitive &mdash; found by repeatedly adding (a,c) whenever (a,b) and (b,c) are present, until nothing new can be added."}}
-  ]
-}
-</script>
-
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Relations?</h2>
   <p style="font-size:0.92rem; line-height:1.6;">A relation describes how elements of a set connect to each other as ordered pairs. Whether a relation is reflexive, symmetric, and/or transitive determines if it behaves like an equality or an ordering.</p>
@@ -115,29 +101,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">Let A = {1,2,3} and R = {(1,1),(2,2),(3,3),(1,2),(2,1)}. R is reflexive (every (a,a) pair is present) and symmetric (1,2) and (2,1) both appear), and checking all chains confirms it's transitive too &mdash; so R is an equivalence relation that splits A into the classes {1,2} and {3}.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What makes a relation an equivalence relation?</p>
-        <p style="margin-bottom:0;">A relation is an equivalence relation if it's simultaneously reflexive (every element relates to itself), symmetric (if a relates to b, b relates to a), and transitive (if a relates to b and b relates to c, a relates to c).</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between a relation and a function?</p>
-        <p style="margin-bottom:0;">Every function is a relation, but not every relation is a function. A relation just pairs elements; a function additionally requires each input to map to exactly one output.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What is the transitive closure of a relation?</p>
-        <p style="margin-bottom:0;">The transitive closure is the smallest relation that contains the original relation and is also transitive &mdash; found by repeatedly adding (a,c) whenever (a,b) and (b,c) are present, until nothing new can be added.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/set-theory" class="btn btn-outline-ledger btn-sm">Set Theory</a>
-        <a href="/functions" class="btn btn-outline-ledger btn-sm">Functions</a>
-        <a href="/graph-theory" class="btn btn-outline-ledger btn-sm">Graph Theory</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}

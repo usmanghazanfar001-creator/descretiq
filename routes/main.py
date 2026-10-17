@@ -3,6 +3,7 @@ import os
 import database as db
 from routes.auth import login_required, current_user
 from content.glossary import GLOSSARY
+from content.seo import LASTMOD
 
 main_bp = Blueprint("main", __name__)
 
@@ -164,8 +165,10 @@ def sitemap():
     (history, account) and the admin panel are deliberately left out --
     listing pages a crawler can't actually read as a logged-out visitor
     provides no SEO value and can look like cloaking."""
-    base = request.url_root.rstrip("/")
-    lastmod = "2026-10-10"
+    # Always the canonical origin (https, non-www), never the host this
+    # request happened to arrive on, so the sitemap cannot list duplicate URLs.
+    base = current_app.config["CANONICAL_DOMAIN"]
+    lastmod = LASTMOD
     urls = [
         {"loc": base + "/", "changefreq": "weekly", "priority": "1.0"},
         {"loc": base + "/learning-path", "changefreq": "monthly", "priority": "0.7"},
@@ -208,7 +211,7 @@ def robots_txt():
     points crawlers at /sitemap.xml, while disallowing the admin panel and
     personal, login-gated pages (history, account) that provide no SEO
     value and shouldn't be indexed."""
-    base = request.url_root.rstrip("/")
+    base = current_app.config["CANONICAL_DOMAIN"]
     lines = [
         # The AdSense crawler must be able to read every page that shows ads.
         "User-agent: Mediapartners-Google",
@@ -221,6 +224,7 @@ def robots_txt():
         "Disallow: /account",
         "Disallow: /quiz",
         "Disallow: /practice",
+        "Disallow: /api/",
         "",
         f"Sitemap: {base}/sitemap.xml",
     ]

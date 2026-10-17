@@ -1,0 +1,13 @@
+{# FAQ shown to readers. The FAQPage JSON-LD in <head> is generated from the same
+   list (content/faqs.py), so schema and visible text always match. #}
+{% if seo and seo.faqs %}
+<section class="card-ledger p-4 mt-4 faq-section" id="faq">
+  <h2 style="font-size:1.2rem;">Frequently asked questions</h2>
+  {% for q, a in seo.faqs %}
+  <div class="faq-item mb-3">
+    <h3 style="font-size:0.98rem; font-weight:600; margin-bottom:0.2rem;">{{ q }}</h3>
+    <p style="margin-bottom:0; font-size:0.92rem; line-height:1.6;">{{ a }}</p>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}

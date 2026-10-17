@@ -1,17 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Hamming Code Calculator &ndash; Error Detection &amp; Correction{% endblock %}
-{% block meta_description %}Free coding theory calculator for Hamming distance, parity bits, and Hamming(7,4) error-correcting codes with step-by-step working.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 20</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Coding Theory</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
 </div>
 
 <div class="row g-3">
   <div class="col-lg-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Hamming Distance</h3>
+      <h2 style="font-size:1rem;">Hamming Distance</h2>
       <form id="hdForm" class="d-flex gap-2 mt-1">
         <input type="text" class="form-control mono" id="hd_a" value="101100" placeholder="binary string A">
         <input type="text" class="form-control mono" id="hd_b" value="101010" placeholder="binary string B">
@@ -22,7 +20,7 @@
   </div>
   <div class="col-lg-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Even Parity Bit</h3>
+      <h2 style="font-size:1rem;">Even Parity Bit</h2>
       <form id="parForm" class="d-flex gap-2 mt-1">
         <input type="text" class="form-control mono" id="par_bits" value="1011" placeholder="binary data">
         <button class="btn btn-accent">Add Parity</button>
@@ -32,7 +30,7 @@
   </div>
   <div class="col-lg-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Hamming(7,4) Encode</h3>
+      <h2 style="font-size:1rem;">Hamming(7,4) Encode</h2>
       <p class="text-body-secondary" style="font-size:0.78rem;">Encodes 4 data bits into a 7-bit error-correcting codeword.</p>
       <form id="hencForm" class="d-flex gap-2 mt-1">
         <input type="text" class="form-control mono" id="henc_data" value="1011" placeholder="4 data bits" maxlength="4">
@@ -43,7 +41,7 @@
   </div>
   <div class="col-lg-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Hamming(7,4) Decode &amp; Correct</h3>
+      <h2 style="font-size:1rem;">Hamming(7,4) Decode &amp; Correct</h2>
       <p class="text-body-secondary" style="font-size:0.78rem;">Detects and corrects a single-bit error in a 7-bit codeword.</p>
       <form id="hdecForm" class="d-flex gap-2 mt-1">
         <input type="text" class="form-control mono" id="hdec_codeword" value="0110011" placeholder="7-bit codeword" maxlength="7">
@@ -53,18 +51,6 @@
     </div>
   </div>
 </div>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "What is Hamming distance?", "acceptedAnswer": {"@type": "Answer", "text": "Hamming distance is the number of positions where two equal-length strings differ. It's the basic measure of how \"far apart\" two codewords are, and directly determines how many errors a code can detect or correct."}},
-    {"@type": "Question", "name": "How many errors can a code correct?", "acceptedAnswer": {"@type": "Answer", "text": "A code with minimum Hamming distance d between any two codewords can correct up to &lfloor;(d-1)/2&rfloor; errors and detect up to d-1 errors."}},
-    {"@type": "Question", "name": "What does Hamming(7,4) mean?", "acceptedAnswer": {"@type": "Answer", "text": "Hamming(7,4) encodes 4 data bits into a 7-bit codeword by adding 3 parity bits at specific positions, allowing any single-bit error to be both detected and automatically corrected."}}
-  ]
-}
-</script>
 
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Hamming Code?</h2>
@@ -84,29 +70,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">The codewords 0000 and 1111 have Hamming distance 4. If only these two codewords are used, up to 3 bit-flips can be detected (since no combination of 3 flips turns one into the other), and up to 1 error can be corrected by always assuming the closer codeword is the intended one.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What is Hamming distance?</p>
-        <p style="margin-bottom:0;">Hamming distance is the number of positions where two equal-length strings differ. It's the basic measure of how "far apart" two codewords are, and directly determines how many errors a code can detect or correct.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">How many errors can a code correct?</p>
-        <p style="margin-bottom:0;">A code with minimum Hamming distance d between any two codewords can correct up to &lfloor;(d-1)/2&rfloor; errors and detect up to d-1 errors.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What does Hamming(7,4) mean?</p>
-        <p style="margin-bottom:0;">Hamming(7,4) encodes 4 data bits into a 7-bit codeword by adding 3 parity bits at specific positions, allowing any single-bit error to be both detected and automatically corrected.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/number-theory" class="btn btn-outline-ledger btn-sm">Number Theory</a>
-        <a href="/automata" class="btn btn-outline-ledger btn-sm">Automata</a>
-        <a href="/algebraic-structures" class="btn btn-outline-ledger btn-sm">Algebraic Structures</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 {% block extra_scripts %}
 <script>

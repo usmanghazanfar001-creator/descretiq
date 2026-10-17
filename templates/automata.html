@@ -1,11 +1,9 @@
 {% extends "base.html" %}
-{% block title %}DFA / NFA Calculator &ndash; Automata Theory Simulator Online{% endblock %}
-{% block meta_description %}Free DFA and NFA simulator for finite automata theory, showing every state transition as your input string is processed step by step.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 19</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Automata (DFA / NFA)</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">
     Transitions: <code class="mono">state,symbol->target</code>, separated by <code class="mono">;</code>. For NFA, use <code class="mono">eps</code> as the symbol for an epsilon transition, and multiple comma-separated targets for non-determinism.
   </p>
@@ -57,18 +55,6 @@
   <strong>Example above:</strong> accepts binary strings ending in "01".
 </div>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "What's the difference between a DFA and an NFA?", "acceptedAnswer": {"@type": "Answer", "text": "A DFA (Deterministic Finite Automaton) has exactly one transition per state per input symbol. An NFA (Nondeterministic) can have multiple, or zero, transitions for the same symbol. Every NFA has an equivalent DFA, just potentially with more states."}},
-    {"@type": "Question", "name": "What is a regular language?", "acceptedAnswer": {"@type": "Answer", "text": "A regular language is any language (set of strings) that a finite automaton can recognize &mdash; equivalently, any language describable by a regular expression."}},
-    {"@type": "Question", "name": "Why can't a finite automaton count arbitrarily high?", "acceptedAnswer": {"@type": "Answer", "text": "A finite automaton has a fixed, finite number of states, so it can't remember an unbounded count. Languages requiring unlimited counting (like \"equal numbers of a's and b's\") need a more powerful model, like a pushdown automaton."}}
-  ]
-}
-</script>
-
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is DFA / NFA?</h2>
   <p style="font-size:0.92rem; line-height:1.6;">Automata theory studies abstract machines and the languages they recognize. A finite automaton (DFA/NFA) is the simplest such machine, sitting underneath every regular expression engine and lexical analyzer.</p>
@@ -87,29 +73,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">A DFA that accepts binary strings ending in "1" needs just two states: state A (start, also reached on any 0) and state B (reached on 1, accepting). Reading "101": start at A, read 1 &rarr; B, read 0 &rarr; A, read 1 &rarr; B (accepting) &mdash; correctly accepted since the string ends in 1.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between a DFA and an NFA?</p>
-        <p style="margin-bottom:0;">A DFA (Deterministic Finite Automaton) has exactly one transition per state per input symbol. An NFA (Nondeterministic) can have multiple, or zero, transitions for the same symbol. Every NFA has an equivalent DFA, just potentially with more states.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What is a regular language?</p>
-        <p style="margin-bottom:0;">A regular language is any language (set of strings) that a finite automaton can recognize &mdash; equivalently, any language describable by a regular expression.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">Why can't a finite automaton count arbitrarily high?</p>
-        <p style="margin-bottom:0;">A finite automaton has a fixed, finite number of states, so it can't remember an unbounded count. Languages requiring unlimited counting (like "equal numbers of a's and b's") need a more powerful model, like a pushdown automaton.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/boolean-algebra" class="btn btn-outline-ledger btn-sm">Boolean Algebra</a>
-        <a href="/logic-circuits" class="btn btn-outline-ledger btn-sm">Logic Circuits</a>
-        <a href="/coding-theory" class="btn btn-outline-ledger btn-sm">Coding Theory</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 {% block extra_scripts %}
 <script>

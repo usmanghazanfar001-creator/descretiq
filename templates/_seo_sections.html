@@ -1,0 +1,22 @@
+{# Extra long-form guide sections for pages targeting specific searches (content/seo.py). #}
+{% if seo and seo.sections %}
+{% for sec in seo.sections %}
+<section class="card-ledger p-4 mt-4 prose" id="{{ sec.id }}">
+  <h2>{{ sec.heading }}</h2>
+  {% for b in sec.blocks %}
+    {% if b[0] == 'p' %}<p>{{ b[1] | inline_md }}</p>
+    {% elif b[0] == 'h3' %}<h3 style="font-size:1.02rem; margin-top:1.2rem;">{{ b[1] }}</h3>
+    {% elif b[0] == 'ol' %}<ol>{% for i in b[1] %}<li>{{ i | inline_md }}</li>{% endfor %}</ol>
+    {% elif b[0] == 'ul' %}<ul>{% for i in b[1] %}<li>{{ i | inline_md }}</li>{% endfor %}</ul>
+    {% elif b[0] == 'table' %}
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead><tr>{% for h in b[1] %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in b[2] %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endfor %}
+{% endif %}

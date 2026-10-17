@@ -1,24 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Discretiq &middot; Free Discrete Mathematics Calculators and Study Guides{% endblock %}
-{% block meta_description %}Free discrete mathematics calculators that show every step, with study guides, worked examples, a glossary and practice problems for logic, sets, graphs, number theory, automata and more.{% endblock %}
 {% block content %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Discretiq",
-  "url": "{{ (config.get('CANONICAL_DOMAIN') or request.url_root.rstrip('/')) }}/",
-  "description": "Free discrete mathematics calculators with step-by-step solutions, study guides and a glossary.",
-  "applicationCategory": "EducationalApplication",
-  "operatingSystem": "Any (web browser)",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
-}
-</script>
-
 <div class="hero-panel mb-4">
   <div class="orb orb-a"></div>
   <div class="orb orb-b"></div>
-  <h1>Discrete mathematics, worked out in front of you</h1>
+  <h1>{{ seo.h1 }}</h1>
   <p class="lead">
     Enter a problem in logic, sets, graphs, number theory or automata and see it solved one step at a time.
     Every topic also has a written study guide with worked examples, so you learn the method and not just the answer.
@@ -49,7 +34,7 @@
 </div>
 
 <div class="card-ledger p-4 mb-4 prose">
-  <h2>What makes this different from an answer-only calculator</h2>
+  <h2>What makes these discrete mathematics calculators different</h2>
   <p>Discrete mathematics is usually taught through methods: build a truth table, run the Euclidean algorithm, trace
   Dijkstra's algorithm, simulate an automaton. If a calculator only prints the final result, you cannot tell where your
   own working went wrong. Each tool here is built to display the intermediate steps, and each topic page explains the

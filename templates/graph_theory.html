@@ -1,11 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Graph Theory Calculator &ndash; Build &amp; Analyze Graphs Online{% endblock %}
-{% block meta_description %}Free graph theory calculator to build graphs and instantly see vertex degree, connectivity, cycles, and bipartite structure with visualization.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 09</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Graph Theory</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">
     Enter edges like <code class="mono">A-B, B-C, C-A</code> (weights optional, e.g. <code class="mono">A-B:4</code>).
     Vertices are inferred from edges — list them separately only to include isolated vertices.
@@ -61,18 +59,6 @@
   </ul>
 </div>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "What's the difference between a path and a cycle?", "acceptedAnswer": {"@type": "Answer", "text": "A path is a sequence of edges connecting distinct vertices with no repeats. A cycle is like a path but returns to its starting vertex, forming a closed loop."}},
-    {"@type": "Question", "name": "What does it mean for a graph to be connected?", "acceptedAnswer": {"@type": "Answer", "text": "A graph is connected if there's a path between every pair of vertices &mdash; no vertex or group of vertices is isolated from the rest of the graph."}},
-    {"@type": "Question", "name": "What's a bipartite graph?", "acceptedAnswer": {"@type": "Answer", "text": "A bipartite graph's vertices split into two groups where every edge connects a vertex in one group to a vertex in the other &mdash; never within the same group. Bipartite graphs are common in matching problems (e.g. job assignments)."}}
-  ]
-}
-</script>
-
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Graph Theory?</h2>
   <p style="font-size:0.92rem; line-height:1.6;">A graph is a set of vertices connected by edges, used to model any pairwise relationship: social networks, road maps, or dependency chains. This calculator lets you build a graph and inspect its structural properties.</p>
@@ -92,29 +78,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">A graph with vertices {1,2,3} and edges {(1,2),(2,3)} has 3 vertices and 2 edges &mdash; exactly one less edge than vertices, and it's connected with no cycles, which means (as this calculator's tree-checker confirms) it satisfies both conditions required to be a tree.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between a path and a cycle?</p>
-        <p style="margin-bottom:0;">A path is a sequence of edges connecting distinct vertices with no repeats. A cycle is like a path but returns to its starting vertex, forming a closed loop.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What does it mean for a graph to be connected?</p>
-        <p style="margin-bottom:0;">A graph is connected if there's a path between every pair of vertices &mdash; no vertex or group of vertices is isolated from the rest of the graph.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What's a bipartite graph?</p>
-        <p style="margin-bottom:0;">A bipartite graph's vertices split into two groups where every edge connects a vertex in one group to a vertex in the other &mdash; never within the same group. Bipartite graphs are common in matching problems (e.g. job assignments).</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/graph-algorithms" class="btn btn-outline-ledger btn-sm">Graph Algorithms</a>
-        <a href="/trees" class="btn btn-outline-ledger btn-sm">Trees</a>
-        <a href="/relations" class="btn btn-outline-ledger btn-sm">Relations</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}

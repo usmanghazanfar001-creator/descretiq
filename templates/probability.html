@@ -1,17 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Probability Calculator &ndash; Conditional Probability &amp; Bayes' Theorem{% endblock %}
-{% block meta_description %}Free discrete probability calculator for conditional probability, Bayes' theorem, and expected value with fully worked examples.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 16</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Probability</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
 </div>
 
 <div class="row g-3">
   <div class="col-md-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Event Probability</h3>
+      <h2 style="font-size:1rem;">Event Probability</h2>
       <form id="eventForm" class="d-flex gap-2 mt-1">
         <input type="number" class="form-control mono" id="ev_fav" value="3" placeholder="favorable">
         <input type="number" class="form-control mono" id="ev_tot" value="6" placeholder="total">
@@ -22,7 +20,7 @@
   </div>
   <div class="col-md-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Conditional Probability P(A|B)</h3>
+      <h2 style="font-size:1rem;">Conditional Probability P(A|B)</h2>
       <form id="condForm" class="d-flex gap-2 mt-1">
         <input type="number" step="any" class="form-control mono" id="cd_ab" value="0.1" placeholder="P(A\u2229B)">
         <input type="number" step="any" class="form-control mono" id="cd_b" value="0.4" placeholder="P(B)">
@@ -33,7 +31,7 @@
   </div>
   <div class="col-md-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Independence Check</h3>
+      <h2 style="font-size:1rem;">Independence Check</h2>
       <form id="indepForm" class="d-flex gap-2 mt-1">
         <input type="number" step="any" class="form-control mono" id="in_a" value="0.5" placeholder="P(A)">
         <input type="number" step="any" class="form-control mono" id="in_b" value="0.5" placeholder="P(B)">
@@ -45,7 +43,7 @@
   </div>
   <div class="col-md-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Bayes' Theorem</h3>
+      <h2 style="font-size:1rem;">Bayes' Theorem</h2>
       <p class="text-body-secondary" style="font-size:0.78rem;">P(A) = prior, P(B|A) and P(B|A') = likelihoods.</p>
       <form id="bayesForm" class="row g-2 mt-1">
         <div class="col-4"><input type="number" step="any" class="form-control mono" id="by_a" value="0.01" placeholder="P(A)"></div>
@@ -58,7 +56,7 @@
   </div>
   <div class="col-md-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Expected Value &amp; Variance</h3>
+      <h2 style="font-size:1rem;">Expected Value &amp; Variance</h2>
       <form id="expForm" class="d-flex flex-column gap-2 mt-1">
         <input type="text" class="form-control mono" id="ex_values" value="1,2,3,4,5,6" placeholder="values">
         <input type="text" class="form-control mono" id="ex_probs" value="0.1667,0.1667,0.1667,0.1667,0.1667,0.1665" placeholder="probabilities (sum to 1)">
@@ -68,18 +66,6 @@
     </div>
   </div>
 </div>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "What's the difference between independent and mutually exclusive events?", "acceptedAnswer": {"@type": "Answer", "text": "Independent events don't affect each other's probability (P(A&cap;B) = P(A)&middot;P(B)). Mutually exclusive events can never both happen (P(A&cap;B) = 0). Two events with non-zero probability can't be both independent and mutually exclusive at once."}},
-    {"@type": "Question", "name": "What does Bayes' theorem actually do?", "acceptedAnswer": {"@type": "Answer", "text": "Bayes' theorem lets you \"flip\" a conditional probability: given P(B|A), it computes P(A|B). It's the mathematical basis for updating beliefs as new evidence arrives, used heavily in spam filters and medical testing."}},
-    {"@type": "Question", "name": "How do you calculate expected value?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply each possible outcome by its probability, then sum the results. It represents the long-run average value you'd expect if you repeated the experiment many times."}}
-  ]
-}
-</script>
 
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Probability?</h2>
@@ -100,29 +86,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">Rolling two fair dice, what's the probability the sum is 7? There are 36 equally likely outcomes total, and exactly 6 of them sum to 7: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1). So P(sum=7) = 6/36 = 1/6 &mdash; the most likely single sum when rolling two dice.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between independent and mutually exclusive events?</p>
-        <p style="margin-bottom:0;">Independent events don't affect each other's probability (P(A&cap;B) = P(A)&middot;P(B)). Mutually exclusive events can never both happen (P(A&cap;B) = 0). Two events with non-zero probability can't be both independent and mutually exclusive at once.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What does Bayes' theorem actually do?</p>
-        <p style="margin-bottom:0;">Bayes' theorem lets you "flip" a conditional probability: given P(B|A), it computes P(A|B). It's the mathematical basis for updating beliefs as new evidence arrives, used heavily in spam filters and medical testing.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">How do you calculate expected value?</p>
-        <p style="margin-bottom:0;">Multiply each possible outcome by its probability, then sum the results. It represents the long-run average value you'd expect if you repeated the experiment many times.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/counting" class="btn btn-outline-ledger btn-sm">Counting</a>
-        <a href="/algorithms-complexity" class="btn btn-outline-ledger btn-sm">Algorithms & Complexity</a>
-        <a href="/number-theory" class="btn btn-outline-ledger btn-sm">Number Theory</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 {% block extra_scripts %}
 <script>

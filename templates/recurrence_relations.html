@@ -1,17 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Recurrence Relation Solver &ndash; Closed-Form Solutions Online{% endblock %}
-{% block meta_description %}Free recurrence relation solver that finds closed-form solutions via characteristic equations with full step-by-step algebra shown.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 15</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Recurrence Relations</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
 </div>
 
 <div class="row g-3">
   <div class="col-lg-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">First-Order: a<sub>n</sub> = r&middot;a<sub>n-1</sub> + d</h3>
+      <h2 style="font-size:1rem;">First-Order: a<sub>n</sub> = r&middot;a<sub>n-1</sub> + d</h2>
       <form id="firstOrderForm" class="row g-2 mt-1">
         <div class="col-4"><label class="form-label">a<sub>0</sub></label><input type="number" class="form-control mono" id="fo_a0" value="1"></div>
         <div class="col-4"><label class="form-label">r</label><input type="number" class="form-control mono" id="fo_r" value="2"></div>
@@ -24,7 +22,7 @@
   </div>
   <div class="col-lg-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Second-Order: a<sub>n</sub> = c<sub>1</sub>a<sub>n-1</sub> + c<sub>2</sub>a<sub>n-2</sub></h3>
+      <h2 style="font-size:1rem;">Second-Order: a<sub>n</sub> = c<sub>1</sub>a<sub>n-1</sub> + c<sub>2</sub>a<sub>n-2</sub></h2>
       <form id="secondOrderForm" class="row g-2 mt-1">
         <div class="col-3"><label class="form-label">a<sub>0</sub></label><input type="number" class="form-control mono" id="so_a0" value="0"></div>
         <div class="col-3"><label class="form-label">a<sub>1</sub></label><input type="number" class="form-control mono" id="so_a1" value="1"></div>
@@ -41,18 +39,6 @@
 <div class="card-ledger p-3 mt-4" style="font-size:0.85rem;">
   <strong>Example:</strong> Fibonacci is a<sub>n</sub>=a<sub>n-1</sub>+a<sub>n-2</sub> with a<sub>0</sub>=0, a<sub>1</sub>=1 (c<sub>1</sub>=1, c<sub>2</sub>=1) — try the defaults above.
 </div>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "What is a closed-form solution?", "acceptedAnswer": {"@type": "Answer", "text": "A closed-form solution computes any term of a sequence directly from its index n, without needing to calculate every earlier term first &mdash; much faster than repeatedly applying the recurrence."}},
-    {"@type": "Question", "name": "What is a characteristic equation?", "acceptedAnswer": {"@type": "Answer", "text": "For a linear recurrence, substituting a&#8345; = r&#8319; turns the recurrence into a polynomial equation in r. The roots of this equation determine the structure of the closed-form solution."}},
-    {"@type": "Question", "name": "Why does algorithm analysis use recurrence relations?", "acceptedAnswer": {"@type": "Answer", "text": "Recursive algorithms naturally define their own runtime as a recurrence (e.g. merge sort: T(n) = 2T(n/2) + n). Solving that recurrence gives the algorithm's actual time complexity."}}
-  ]
-}
-</script>
 
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Recurrence Relation Solver?</h2>
@@ -71,29 +57,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">For a<sub>n</sub> = 5a<sub>n-1</sub> - 6a<sub>n-2</sub>, the characteristic equation is r&sup2; - 5r + 6 = 0, which factors to (r-2)(r-3) = 0, giving roots r = 2 and r = 3. The closed form is therefore a<sub>n</sub> = C&#8321;&middot;2<sup>n</sup> + C&#8322;&middot;3<sup>n</sup>, with constants found from the base cases.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What is a closed-form solution?</p>
-        <p style="margin-bottom:0;">A closed-form solution computes any term of a sequence directly from its index n, without needing to calculate every earlier term first &mdash; much faster than repeatedly applying the recurrence.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What is a characteristic equation?</p>
-        <p style="margin-bottom:0;">For a linear recurrence, substituting a&#8345; = r&#8319; turns the recurrence into a polynomial equation in r. The roots of this equation determine the structure of the closed-form solution.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">Why does algorithm analysis use recurrence relations?</p>
-        <p style="margin-bottom:0;">Recursive algorithms naturally define their own runtime as a recurrence (e.g. merge sort: T(n) = 2T(n/2) + n). Solving that recurrence gives the algorithm's actual time complexity.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/counting" class="btn btn-outline-ledger btn-sm">Counting</a>
-        <a href="/algorithms-complexity" class="btn btn-outline-ledger btn-sm">Algorithms & Complexity</a>
-        <a href="/proofs" class="btn btn-outline-ledger btn-sm">Proofs</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 {% block extra_scripts %}
 <script>

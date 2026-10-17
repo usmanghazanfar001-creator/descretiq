@@ -181,7 +181,8 @@ a:hover{ color: var(--accent-2); }
   color:#fff; font-size:1.15rem;
   box-shadow: 0 6px 16px -4px var(--glow);
 }
-.sidebar-brand h1{
+.sidebar-brand h1,
+.sidebar-brand .brand-title{
   font-size: 1.05rem;
   margin: 0;
   line-height:1.2;
@@ -661,3 +662,24 @@ footer.site-footer{
 .prose dd { margin-left: 0; }
 .glossary-nav a { margin-right: 0.6rem; }
 .module-card .lock { font-size: 0.75rem; opacity: .7; }
+
+/* ---- SEO pages: related tools, footer tool list ---- */
+.related-list { padding-left: 1.1rem; margin: 0; line-height: 1.9; font-size: 0.92rem; }
+.footer-tools { font-size: 0.78rem; line-height: 1.9; }
+.faq-section h3 { scroll-margin-top: 4.5rem; }
+
+/* ---- Mobile: nothing may force sideways scrolling, controls are easy to tap ---- */
+html, body { max-width: 100%; overflow-x: hidden; }
+.result-panel, .card-ledger, .prose { overflow-wrap: anywhere; }
+.result-panel table, .card-ledger pre { display: block; max-width: 100%; overflow-x: auto; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+.table-responsive { -webkit-overflow-scrolling: touch; }
+@media (pointer: coarse) {
+  .btn, .side-link, .nav-link, .form-control, .form-select, details > summary { min-height: 44px; }
+  .btn-sm { min-height: 40px; padding-top: .45rem; padding-bottom: .45rem; }
+  .footer-tools a, .site-footer a, .related-list a { display: inline-block; padding: .3rem .1rem; }
+}
+@media (max-width: 576px) {
+  .study-guide, .prose { font-size: 1rem; }
+  .form-control, .form-select { font-size: 16px; } /* stops iOS zooming into inputs */
+}

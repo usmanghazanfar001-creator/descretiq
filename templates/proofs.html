@@ -1,11 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Proof Techniques Calculator &ndash; Induction, Contradiction &amp; Contrapositive{% endblock %}
-{% block meta_description %}Free proof techniques reference covering direct proof, contrapositive, contradiction, and mathematical induction with fully worked examples.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 08</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Proofs</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">Reference examples for each technique, plus a structural checker for your own proof outline.</p>
 </div>
 
@@ -24,7 +22,7 @@
 </div>
 
 <div class="card-ledger p-4">
-  <h3 style="font-size:1.05rem;">Check Your Own Proof</h3>
+  <h2 style="font-size:1.05rem;">Check Your Own Proof</h2>
   <form id="proofForm">
     <label class="form-label">Technique</label>
     <select class="form-select mb-2" id="proofTechnique">
@@ -43,18 +41,6 @@
   </form>
   <div class="result-panel" id="proofResult"></div>
 </div>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "When should I use proof by contrapositive instead of direct proof?", "acceptedAnswer": {"@type": "Answer", "text": "Use contrapositive when the direct implication is awkward to work with but its logical opposite (&not;Q &rarr; &not;P) simplifies nicely &mdash; common when the hypothesis involves a property that's hard to use directly, like evenness derived from a squared term."}},
-    {"@type": "Question", "name": "What's the difference between proof by contradiction and contrapositive?", "acceptedAnswer": {"@type": "Answer", "text": "Contrapositive proves P &rarr; Q by proving &not;Q &rarr; &not;P directly. Contradiction assumes the entire statement (including P) is false and derives an impossibility, which is a more general technique that works even for statements without a clean if-then structure."}},
-    {"@type": "Question", "name": "Why does mathematical induction work?", "acceptedAnswer": {"@type": "Answer", "text": "Induction proves a base case holds, then proves that truth at step n guarantees truth at step n+1. Since the base case is true, step 2 follows, which makes step 3 true, and so on for every natural number &mdash; like an infinite row of dominoes."}}
-  ]
-}
-</script>
-
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Proof Techniques?</h2>
   <p style="font-size:0.92rem; line-height:1.6;">A mathematical proof is a logically airtight argument that a statement is always true. The standard techniques &mdash; direct proof, contrapositive, contradiction, and induction &mdash; each have specific situations where they work best.</p>
@@ -73,29 +59,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">To prove "if n&sup2; is even, then n is even" by contrapositive: assume n is odd, so n = 2k+1 for some integer k. Then n&sup2; = 4k&sup2; + 4k + 1 = 2(2k&sup2;+2k) + 1, which is odd. We've shown &not;(n even) &rarr; &not;(n&sup2; even), which is logically equivalent to the original statement &mdash; and often much easier to work with directly.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">When should I use proof by contrapositive instead of direct proof?</p>
-        <p style="margin-bottom:0;">Use contrapositive when the direct implication is awkward to work with but its logical opposite (&not;Q &rarr; &not;P) simplifies nicely &mdash; common when the hypothesis involves a property that's hard to use directly, like evenness derived from a squared term.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between proof by contradiction and contrapositive?</p>
-        <p style="margin-bottom:0;">Contrapositive proves P &rarr; Q by proving &not;Q &rarr; &not;P directly. Contradiction assumes the entire statement (including P) is false and derives an impossibility, which is a more general technique that works even for statements without a clean if-then structure.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">Why does mathematical induction work?</p>
-        <p style="margin-bottom:0;">Induction proves a base case holds, then proves that truth at step n guarantees truth at step n+1. Since the base case is true, step 2 follows, which makes step 3 true, and so on for every natural number &mdash; like an infinite row of dominoes.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/propositional-logic" class="btn btn-outline-ledger btn-sm">Propositional Logic</a>
-        <a href="/predicate-logic" class="btn btn-outline-ledger btn-sm">Predicate Logic</a>
-        <a href="/recurrence-relations" class="btn btn-outline-ledger btn-sm">Recurrence Relations</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}

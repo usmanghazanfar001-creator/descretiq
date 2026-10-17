@@ -1,11 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Set Theory Calculator &ndash; Union, Intersection &amp; Venn Operations{% endblock %}
-{% block meta_description %}Free set theory calculator for union, intersection, difference, complement, power set, and Cartesian product with step-by-step element reasoning.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 03</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Set Theory</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">Enter two sets, e.g. <code class="mono">{1,2,3}</code> and <code class="mono">{2,3,4}</code>. Universal set is optional.</p>
 </div>
 
@@ -42,18 +40,6 @@
   </div>
 </div>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "What's the difference between A - B and B - A?", "acceptedAnswer": {"@type": "Answer", "text": "A - B keeps elements that are in A but not in B. B - A keeps elements that are in B but not in A. These are generally different sets unless A and B are identical."}},
-    {"@type": "Question", "name": "What's the difference between union and intersection?", "acceptedAnswer": {"@type": "Answer", "text": "Union (A &cup; B) combines every element from both sets, no duplicates. Intersection (A &cap; B) keeps only elements present in both sets simultaneously. Union is always at least as large as either individual set; intersection is never larger than the smaller set."}},
-    {"@type": "Question", "name": "How many elements does a power set have?", "acceptedAnswer": {"@type": "Answer", "text": "The power set of a set with n elements has exactly 2&#8319; elements (subsets), including the empty set and the set itself."}}
-  ]
-}
-</script>
-
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Set Theory?</h2>
   <p style="font-size:0.92rem; line-height:1.6;">Set theory studies collections of distinct objects (sets) and the operations &mdash; union, intersection, difference, complement &mdash; that combine or compare them. It underlies nearly all of discrete mathematics.</p>
@@ -73,29 +59,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">Let A = {1,2,3,4} and B = {3,4,5,6}. Then A &cup; B = {1,2,3,4,5,6} (combine everything, no duplicates), A &cap; B = {3,4} (only what's shared), and A - B = {1,2} (what's in A but disappears once we remove B's elements). Notice |A &times; B| = |A| &times; |B| = 16, one pair for every combination of an A-element with a B-element.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between A - B and B - A?</p>
-        <p style="margin-bottom:0;">A - B keeps elements that are in A but not in B. B - A keeps elements that are in B but not in A. These are generally different sets unless A and B are identical.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between union and intersection?</p>
-        <p style="margin-bottom:0;">Union (A &cup; B) combines every element from both sets, no duplicates. Intersection (A &cap; B) keeps only elements present in both sets simultaneously. Union is always at least as large as either individual set; intersection is never larger than the smaller set.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">How many elements does a power set have?</p>
-        <p style="margin-bottom:0;">The power set of a set with n elements has exactly 2&#8319; elements (subsets), including the empty set and the set itself.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/relations" class="btn btn-outline-ledger btn-sm">Relations</a>
-        <a href="/functions" class="btn btn-outline-ledger btn-sm">Functions</a>
-        <a href="/counting" class="btn btn-outline-ledger btn-sm">Counting</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}

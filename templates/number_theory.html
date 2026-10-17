@@ -1,17 +1,15 @@
 {% extends "base.html" %}
-{% block title %}GCD &amp; CRT Calculator &ndash; Number Theory Step-by-Step Solver{% endblock %}
-{% block meta_description %}Free number theory calculator for GCD via the Euclidean algorithm and the Chinese Remainder Theorem, with full step-by-step working shown.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 07</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Number Theory</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
 </div>
 
 <div class="row g-3">
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Prime Checker</h3>
+      <h2 style="font-size:1rem;">Prime Checker</h2>
       <form id="primeForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="primeN" value="97">
         <button class="btn btn-accent">Check</button>
@@ -21,7 +19,7 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Prime Factorization</h3>
+      <h2 style="font-size:1rem;">Prime Factorization</h2>
       <form id="factorForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="factorN" value="360">
         <button class="btn btn-accent">Factorize</button>
@@ -31,7 +29,7 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">GCD (Euclidean Algorithm)</h3>
+      <h2 style="font-size:1rem;">GCD (Euclidean Algorithm)</h2>
       <form id="gcdForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="gcdA" value="252" placeholder="a">
         <input type="number" class="form-control mono" id="gcdB" value="105" placeholder="b">
@@ -42,7 +40,7 @@
   </div>
   <div class="col-md-6 col-lg-8">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">GCD as a Linear Combination</h3>
+      <h2 style="font-size:1rem;">GCD as a Linear Combination</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">Finds x, y such that ax + by = gcd(a,b) (B&eacute;zout's identity), via the Extended Euclidean Algorithm. Works for zero, negative, and equal inputs.</p>
       <form id="bezoutForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="bezoutA" value="252" placeholder="a">
@@ -54,7 +52,7 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">LCM</h3>
+      <h2 style="font-size:1rem;">LCM</h2>
       <form id="lcmForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="lcmA" value="12" placeholder="a">
         <input type="number" class="form-control mono" id="lcmB" value="18" placeholder="b">
@@ -65,7 +63,7 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Extended Euclidean Algorithm</h3>
+      <h2 style="font-size:1rem;">Extended Euclidean Algorithm</h2>
       <form id="extForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="extA" value="240" placeholder="a">
         <input type="number" class="form-control mono" id="extB" value="46" placeholder="b">
@@ -76,7 +74,7 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Modular Inverse</h3>
+      <h2 style="font-size:1rem;">Modular Inverse</h2>
       <form id="invForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="invA" value="3" placeholder="a">
         <input type="number" class="form-control mono" id="invM" value="7" placeholder="m">
@@ -87,7 +85,7 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Congruence Check</h3>
+      <h2 style="font-size:1rem;">Congruence Check</h2>
       <form id="congForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="congA" value="17" placeholder="a">
         <input type="number" class="form-control mono" id="congB" value="5" placeholder="b">
@@ -99,7 +97,7 @@
   </div>
   <div class="col-lg-8">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Chinese Remainder Theorem</h3>
+      <h2 style="font-size:1rem;">Chinese Remainder Theorem</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">
         Solve a system x &equiv; a<sub>i</sub> (mod m<sub>i</sub>). Add as many congruences as you need.
         Supports both pairwise coprime moduli and non-coprime moduli (when a solution exists).
@@ -116,7 +114,7 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Euler's Totient &phi;(n)</h3>
+      <h2 style="font-size:1rem;">Euler's Totient &phi;(n)</h2>
       <form id="totientForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="totientN" value="36">
         <button class="btn btn-accent">Go</button>
@@ -126,7 +124,7 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Fermat's Little Theorem</h3>
+      <h2 style="font-size:1rem;">Fermat's Little Theorem</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">Verifies a<sup>p-1</sup> &equiv; 1 (mod p) for prime p.</p>
       <form id="fermatForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="fermatA" value="7" placeholder="a">
@@ -138,7 +136,7 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Euler's Theorem</h3>
+      <h2 style="font-size:1rem;">Euler's Theorem</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">Verifies a<sup>&phi;(n)</sup> &equiv; 1 (mod n) for gcd(a,n)=1.</p>
       <form id="eulerThmForm" class="d-flex gap-2 mt-2">
         <input type="number" class="form-control mono" id="eulerA" value="7" placeholder="a">
@@ -149,18 +147,6 @@
     </div>
   </div>
 </div>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "What is the Euclidean algorithm used for?", "acceptedAnswer": {"@type": "Answer", "text": "It efficiently finds the greatest common divisor (GCD) of two integers by repeated division, without needing to factor either number &mdash; much faster than listing all divisors, especially for large numbers."}},
-    {"@type": "Question", "name": "What does it mean for two numbers to be coprime?", "acceptedAnswer": {"@type": "Answer", "text": "Two integers are coprime (relatively prime) if their GCD is 1 &mdash; they share no common factors other than 1, even if neither number is prime itself (e.g. 8 and 9 are coprime)."}},
-    {"@type": "Question", "name": "What is the Chinese Remainder Theorem used for?", "acceptedAnswer": {"@type": "Answer", "text": "It solves systems of simultaneous congruences with pairwise coprime moduli, guaranteeing a unique solution modulo the product of the moduli. It's used in cryptography, calendar calculations, and error-correcting codes."}}
-  ]
-}
-</script>
-
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is GCD &amp; CRT?</h2>
   <p style="font-size:0.92rem; line-height:1.6;">Number theory studies integer properties &mdash; divisibility, primes, and modular arithmetic. This calculator focuses on GCD (via the Euclidean algorithm) and the Chinese Remainder Theorem, both core to cryptography.</p>
@@ -179,29 +165,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">GCD(48, 18) via the Euclidean algorithm: 48 = 2&times;18 + 12, then 18 = 1&times;12 + 6, then 12 = 2&times;6 + 0, so GCD = 6. Working backwards through those steps (the extended algorithm) also expresses 6 as a linear combination: 6 = 1&times;18 - 1&times;12 = ... eventually 6 = (-1)&times;48 + 3&times;18, confirming ax + by = GCD directly.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What is the Euclidean algorithm used for?</p>
-        <p style="margin-bottom:0;">It efficiently finds the greatest common divisor (GCD) of two integers by repeated division, without needing to factor either number &mdash; much faster than listing all divisors, especially for large numbers.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What does it mean for two numbers to be coprime?</p>
-        <p style="margin-bottom:0;">Two integers are coprime (relatively prime) if their GCD is 1 &mdash; they share no common factors other than 1, even if neither number is prime itself (e.g. 8 and 9 are coprime).</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What is the Chinese Remainder Theorem used for?</p>
-        <p style="margin-bottom:0;">It solves systems of simultaneous congruences with pairwise coprime moduli, guaranteeing a unique solution modulo the product of the moduli. It's used in cryptography, calendar calculations, and error-correcting codes.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/counting" class="btn btn-outline-ledger btn-sm">Counting</a>
-        <a href="/coding-theory" class="btn btn-outline-ledger btn-sm">Coding Theory</a>
-        <a href="/algebraic-structures" class="btn btn-outline-ledger btn-sm">Algebraic Structures</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}

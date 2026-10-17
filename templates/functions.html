@@ -1,11 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Function Calculator &ndash; Injective, Surjective &amp; Bijective Checker{% endblock %}
-{% block meta_description %}Free function calculator to check injective, surjective, and bijective functions, compose functions, and find inverses with step-by-step breakdowns.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 04</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Functions</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">Define a domain, codomain, and mapping like <code class="mono">1->a, 2->b, 3->c</code>.</p>
 </div>
 
@@ -54,18 +52,6 @@
     </div>
   </div>
 </div>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "What does it mean for a function to be bijective?", "acceptedAnswer": {"@type": "Answer", "text": "A bijective function is both injective (no two inputs share an output) and surjective (every codomain element is used). Bijective functions always have a well-defined inverse."}},
-    {"@type": "Question", "name": "Can a function be surjective but not injective?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For example, f(x) = x&sup2; from all integers to non-negative integers is surjective (every non-negative integer is hit) but not injective (f(2) = f(-2) = 4)."}},
-    {"@type": "Question", "name": "How do you find the inverse of a function?", "acceptedAnswer": {"@type": "Answer", "text": "A function only has an inverse if it's bijective. To find it, simply reverse every input-output pair: if f maps a to b, then f&#8315;&sup1; maps b back to a."}}
-  ]
-}
-</script>
-
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Function?</h2>
   <p style="font-size:0.92rem; line-height:1.6;">A function assigns exactly one output to every input in its domain. Discrete math focuses on classifying functions as injective, surjective, or bijective, which determines whether they're reversible.</p>
@@ -84,29 +70,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">Let f = {1&rarr;a, 2&rarr;b, 3&rarr;c} from {1,2,3} to {a,b,c}. Since every input maps to a different output (injective) and every codomain element is used (surjective), f is bijective, so its inverse exists: f&#8315;&sup1; = {a&rarr;1, b&rarr;2, c&rarr;3}, found simply by reversing every arrow.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What does it mean for a function to be bijective?</p>
-        <p style="margin-bottom:0;">A bijective function is both injective (no two inputs share an output) and surjective (every codomain element is used). Bijective functions always have a well-defined inverse.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">Can a function be surjective but not injective?</p>
-        <p style="margin-bottom:0;">Yes. For example, f(x) = x&sup2; from all integers to non-negative integers is surjective (every non-negative integer is hit) but not injective (f(2) = f(-2) = 4).</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">How do you find the inverse of a function?</p>
-        <p style="margin-bottom:0;">A function only has an inverse if it's bijective. To find it, simply reverse every input-output pair: if f maps a to b, then f&#8315;&sup1; maps b back to a.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/relations" class="btn btn-outline-ledger btn-sm">Relations</a>
-        <a href="/set-theory" class="btn btn-outline-ledger btn-sm">Set Theory</a>
-        <a href="/algebraic-structures" class="btn btn-outline-ledger btn-sm">Algebraic Structures</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}

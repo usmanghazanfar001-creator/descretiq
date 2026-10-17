@@ -129,6 +129,31 @@ cw = enc(1,0,1,1); r = cw[:]; r[5] ^= 1
 check("".join(map(str, cw)) == "0110011" and "".join(map(str, r)) == "0110001" and syn(r) == 6, "Hamming(7,4) example")
 check(all(syn([bit ^ (i == e) for i, bit in enumerate(enc(*d))]) == e+1 for d in itertools.product([0,1], repeat=4) for e in range(7)) and 2**4*8 == 2**7, "Hamming(7,4) exhaustive")
 
+# --- SEO guide sections (content/seo.py): checked by brute force AND against the site's own engines
+# How to find a recurrence relation: Hanoi, no two consecutive 0s, regions made by n lines
+hn = [0]
+for n in range(1, 12): hn.append(2*hn[-1] + 1)
+check(hn[1:5] == [1, 3, 7, 15] and all(hn[n] == 2**n - 1 for n in range(12)), "Hanoi recurrence")
+def no00(n): return sum("00" not in "".join(t) for t in itertools.product("01", repeat=n))
+check([no00(n) for n in range(1, 9)] == [2, 3, 5, 8, 13, 21, 34, 55], "binary strings with no 00 (Fibonacci-type)")
+def regions(n):                      # brute-force regions by Euler's formula is overkill; use the incremental argument + known values
+    r = 1
+    for k in range(1, n+1): r += k
+    return r
+check([regions(n) for n in range(0, 5)] == [1, 2, 4, 7, 11] and all(regions(n) == 1 + n*(n+1)//2 for n in range(30)), "regions by n lines")
+from logic_engine import recurrence_ops as rc_ops, relations_ops as rel_ops, boolean_algebra as bo_eng
+check(list(rc_ops.first_order_terms(0, 2, 1, 5)) == [0, 1, 3, 7, 15], "engine: Hanoi terms")
+# transitive closure example, via brute force and via the site's engine
+R = {(1,2),(2,3),(3,4),(4,2)}
+expect = {(a, b) for a in range(1,5) for b in range(1,5) if (a, b) in tc(R)}
+check(len(expect) == 12 and expect == {(1,2),(1,3),(1,4),(2,2),(2,3),(2,4),(3,2),(3,3),(3,4),(4,2),(4,3),(4,4)}, "closure example (brute force)")
+eng = rel_ops.relation_closure("1,2,3,4", "(1,2),(2,3),(3,4),(4,2)", "transitive")
+check({tuple(p) for p in eng["closure"]} == expect, "closure example matches the site's engine")
+# boolean example
+tt = bo_eng.truth_table("(A AND B) OR (NOT A AND NOT B)")
+check(tt["minterms"] == [0, 3] and bo_eng.quine_mccluskey(tt["minterms"], 2, tt["variables"])[0] == "A'.B' + A.B", "boolean example matches the site's engine")
+check(all(((a_ == b_) == (a_*2 + b_ in (0, 3))) for a_ in Z for b_ in Z), "XNOR minterms")
+
 # --- schema
 from routes.main import MODULES
 calculators = {m["slug"] for m in MODULES if not m.get("gated")}

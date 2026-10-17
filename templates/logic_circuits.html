@@ -1,11 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Logic Circuit Calculator &ndash; Gates, Adders &amp; Digital Logic{% endblock %}
-{% block meta_description %}Free digital logic circuit calculator to simulate half/full adders, subtractors, multiplexers, and demultiplexers with live truth tables.{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 14</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Logic Circuits</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">Standard combinational circuit building blocks.</p>
 </div>
 
@@ -23,18 +21,6 @@
 </div>
 
 <div class="result-panel" id="circuitResult"></div>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "What's the difference between a half adder and a full adder?", "acceptedAnswer": {"@type": "Answer", "text": "A half adder adds two single bits, producing a sum and carry, but can't accept an incoming carry. A full adder adds three bits (two inputs plus a carry-in), making it possible to chain adders together for multi-bit addition."}},
-    {"@type": "Question", "name": "What does a multiplexer (MUX) do?", "acceptedAnswer": {"@type": "Answer", "text": "A multiplexer selects one of several input signals to pass through to a single output, based on a select line. A 2-to-1 MUX picks between 2 inputs using 1 select bit."}},
-    {"@type": "Question", "name": "How are logic circuits related to boolean algebra?", "acceptedAnswer": {"@type": "Answer", "text": "Every logic circuit is a physical implementation of a boolean expression. Simplifying the boolean algebra before building the circuit directly reduces the number of gates needed."}}
-  ]
-}
-</script>
 
 <div class="card-ledger p-4 mt-4" id="learnSection">
   <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Logic Circuit?</h2>
@@ -54,29 +40,11 @@
 
   <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
   <p style="font-size:0.92rem; line-height:1.6;">A half-adder circuit (adds two single bits) uses an XOR gate for the sum bit and an AND gate for the carry bit: inputs 1 and 1 give XOR = 0 (sum) and AND = 1 (carry), correctly representing 1 + 1 = 10 in binary.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Frequently Asked Questions</h3>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What's the difference between a half adder and a full adder?</p>
-        <p style="margin-bottom:0;">A half adder adds two single bits, producing a sum and carry, but can't accept an incoming carry. A full adder adds three bits (two inputs plus a carry-in), making it possible to chain adders together for multi-bit addition.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">What does a multiplexer (MUX) do?</p>
-        <p style="margin-bottom:0;">A multiplexer selects one of several input signals to pass through to a single output, based on a select line. A 2-to-1 MUX picks between 2 inputs using 1 select bit.</p>
-      </div>
-      <div class="faq-item mb-2">
-        <p style="font-weight:600; margin-bottom:0.2rem;">How are logic circuits related to boolean algebra?</p>
-        <p style="margin-bottom:0;">Every logic circuit is a physical implementation of a boolean expression. Simplifying the boolean algebra before building the circuit directly reduces the number of gates needed.</p>
-      </div>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Related Calculators</h3>
-  <div class="d-flex gap-2 flex-wrap">
-        <a href="/boolean-algebra" class="btn btn-outline-ledger btn-sm">Boolean Algebra</a>
-        <a href="/automata" class="btn btn-outline-ledger btn-sm">Automata</a>
-        <a href="/coding-theory" class="btn btn-outline-ledger btn-sm">Coding Theory</a>
-  </div>
 </div>
+{% include '_seo_sections.html' %}
 {% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 {% block extra_scripts %}
 <script>

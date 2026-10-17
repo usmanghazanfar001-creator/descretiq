@@ -1,0 +1,10 @@
+{% if seo and seo.related %}
+<nav class="card-ledger p-4 mt-4" aria-labelledby="related-heading">
+  <h2 id="related-heading" style="font-size:1.2rem;">Related discrete math tools</h2>
+  <ul class="related-list">
+    {% for slug, anchor, why in seo.related %}
+    <li><a href="/{{ slug }}">{{ anchor }}</a>: {{ why }}.</li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
