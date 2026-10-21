@@ -10,7 +10,9 @@ Then open http://127.0.0.1:5000 in your browser.
 """
 import os
 import re
+import gzip
 import hashlib
+import json
 from functools import lru_cache
 from urllib.parse import urlsplit
 from flask import Flask, request, jsonify, redirect, url_for, flash, render_template
@@ -166,6 +168,9 @@ def create_app():
             target += "?" + request.query_string.decode("utf-8", "ignore")
         return redirect(target, code=301)
 
+    with open(os.path.join(app.static_folder, "build-manifest.json"), encoding="utf-8") as _fh:
+        _assets = json.load(_fh)
+
     @lru_cache(maxsize=None)
     def _asset_version(filename):
         try:
@@ -178,15 +183,51 @@ def create_app():
     def add_asset_version(endpoint, values):
         # /static/css/style.css?v=<hash>: lets us cache assets for a year
         # without ever serving a stale file after a deploy.
-        if endpoint == "static" and "filename" in values:
+        # fonts/* already carry a content hash in their file name
+        if endpoint == "static" and "filename" in values and not values["filename"].startswith("fonts/"):
             v = _asset_version(values["filename"])
             if v:
                 values["v"] = v
 
+    _COMPRESSIBLE = ("text/", "application/json", "application/javascript", "application/xml", "image/svg+xml")
+
     @app.after_request
     def static_cache_headers(resp):
+        # Static files are served by this function on Vercel. s-maxage lets Vercel's CDN cache them at the edge
+        # (so they stop hitting the function), max-age/immutable lets browsers keep them for a year. URLs carry
+        # ?v=<hash> (or a hash in the file name), so a deploy never serves a stale file.
         if request.path.startswith("/static/") and resp.status_code == 200:
-            resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+            resp.headers["Cache-Control"] = "public, max-age=31536000, s-maxage=31536000, immutable"
+        return resp
+
+    @app.after_request
+    def gzip_fallback(resp):
+        """Compress text responses if nothing in front of the app already did (Vercel's CDN normally does;
+        this is a safety net so mobile users never download uncompressed HTML/CSS/JS). Skips anything already
+        encoded, small bodies, streamed responses and non-text types."""
+        try:
+            if (resp.status_code != 200 or resp.direct_passthrough and not request.path.startswith("/static/")
+                    or "Content-Encoding" in resp.headers
+                    or "gzip" not in request.headers.get("Accept-Encoding", "")
+                    or not (resp.mimetype or "").startswith(_COMPRESSIBLE)):
+                return resp
+            resp.direct_passthrough = False
+            data = resp.get_data()
+            if len(data) < 600:
+                return resp
+            resp.set_data(gzip.compress(data, 6, mtime=0))
+            resp.headers["Content-Encoding"] = "gzip"
+            resp.headers.add("Vary", "Accept-Encoding")
+            resp.headers["Content-Length"] = str(len(resp.get_data()))
+        except Exception:                      # never let compression break a response
+            pass
+        return resp
+
+    @app.after_request
+    def security_headers(resp):
+        resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+        resp.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+        resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         return resp
 
     app.register_blueprint(main_bp)
@@ -251,6 +292,7 @@ def create_app():
             "study_guide": GUIDES.get,
             "site_owner": os.environ.get("SITE_OWNER_NAME", "").strip(),
             "contact_email": CONTACT_EMAIL,
+            "assets": _assets,
             **_seo_context(),
         }
 

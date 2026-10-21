@@ -23,9 +23,9 @@
   <div class="tab-pane fade show active" id="tab-truth">
     <div class="card-ledger p-4">
       <form id="truthForm">
-        <label class="form-label">Logical Expression</label>
+        <label class="form-label" for="truthExpr">Logical Expression</label>
         <input type="text" class="form-control mono mb-2" id="truthExpr" placeholder="(P AND Q) -> R" required>
-        <button type="submit" class="btn btn-accent"><i class="bi bi-table"></i> Generate Truth Table</button>
+        <button type="submit" class="btn btn-accent"><i class="bi bi-table" aria-hidden="true"></i> Generate Truth Table</button>
         <button type="button" class="btn btn-outline-ledger" onclick="resetForm('truthForm','truthResult')">Reset</button>
       </form>
       <div class="result-panel" id="truthResult"></div>
@@ -36,9 +36,9 @@
   <div class="tab-pane fade" id="tab-classify">
     <div class="card-ledger p-4">
       <form id="classifyForm">
-        <label class="form-label">Logical Expression</label>
+        <label class="form-label" for="classifyExpr">Logical Expression</label>
         <input type="text" class="form-control mono mb-2" id="classifyExpr" placeholder="P OR NOT P" required>
-        <button type="submit" class="btn btn-accent"><i class="bi bi-patch-check"></i> Classify</button>
+        <button type="submit" class="btn btn-accent"><i class="bi bi-patch-check" aria-hidden="true"></i> Classify</button>
         <button type="button" class="btn btn-outline-ledger" onclick="resetForm('classifyForm','classifyResult')">Reset</button>
       </form>
       <div class="result-panel" id="classifyResult"></div>
@@ -51,15 +51,15 @@
       <form id="equivForm">
         <div class="row g-2">
           <div class="col-md-6">
-            <label class="form-label">Expression 1</label>
+            <label class="form-label" for="equivExpr1">Expression 1</label>
             <input type="text" class="form-control mono" id="equivExpr1" placeholder="P -> Q" required>
           </div>
           <div class="col-md-6">
-            <label class="form-label">Expression 2</label>
+            <label class="form-label" for="equivExpr2">Expression 2</label>
             <input type="text" class="form-control mono" id="equivExpr2" placeholder="NOT P OR Q" required>
           </div>
         </div>
-        <button type="submit" class="btn btn-accent mt-2"><i class="bi bi-arrow-left-right"></i> Check Equivalence</button>
+        <button type="submit" class="btn btn-accent mt-2"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Check Equivalence</button>
         <button type="button" class="btn btn-outline-ledger mt-2" onclick="resetForm('equivForm','equivResult')">Reset</button>
       </form>
       <div class="result-panel" id="equivResult"></div>
@@ -70,9 +70,9 @@
   <div class="tab-pane fade" id="tab-simplify">
     <div class="card-ledger p-4">
       <form id="simplifyForm">
-        <label class="form-label">Logical Expression</label>
+        <label class="form-label" for="simplifyExpr">Logical Expression</label>
         <input type="text" class="form-control mono mb-2" id="simplifyExpr" placeholder="NOT (NOT P)" required>
-        <button type="submit" class="btn btn-accent"><i class="bi bi-magic"></i> Simplify</button>
+        <button type="submit" class="btn btn-accent"><i class="bi bi-magic" aria-hidden="true"></i> Simplify</button>
         <button type="button" class="btn btn-outline-ledger" onclick="resetForm('simplifyForm','simplifyResult')">Reset</button>
       </form>
       <div class="result-panel" id="simplifyResult"></div>

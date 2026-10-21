@@ -11,19 +11,19 @@
   <form id="setsForm">
     <div class="row g-2">
       <div class="col-md-4">
-        <label class="form-label">Set A</label>
+        <label class="form-label" for="setA">Set A</label>
         <input type="text" class="form-control mono" id="setA" value="{1,2,3,4}" required>
       </div>
       <div class="col-md-4">
-        <label class="form-label">Set B</label>
+        <label class="form-label" for="setB">Set B</label>
         <input type="text" class="form-control mono" id="setB" value="{3,4,5,6}" required>
       </div>
       <div class="col-md-4">
-        <label class="form-label">Universal Set (optional)</label>
+        <label class="form-label" for="setU">Universal Set (optional)</label>
         <input type="text" class="form-control mono" id="setU" placeholder="{1,2,...,10}">
       </div>
     </div>
-    <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play"></i> Compute All Operations</button>
+    <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play" aria-hidden="true"></i> Compute All Operations</button>
     <button type="button" class="btn btn-outline-ledger mt-3" onclick="resetForm('setsForm','setsResult'); document.getElementById('vennContainer').innerHTML='';">Reset</button>
   </form>
 </div>

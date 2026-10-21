@@ -14,15 +14,15 @@
   <form id="graphForm">
     <div class="row g-2">
       <div class="col-md-4">
-        <label class="form-label">Vertices (optional)</label>
+        <label class="form-label" for="gtVertices">Vertices (optional)</label>
         <input type="text" class="form-control mono" id="gtVertices" placeholder="A,B,C,D">
       </div>
       <div class="col-md-6">
-        <label class="form-label">Edges</label>
+        <label class="form-label" for="gtEdges">Edges</label>
         <input type="text" class="form-control mono" id="gtEdges" value="A-B,B-C,C-D,D-A" required>
       </div>
       <div class="col-md-2">
-        <label class="form-label">Directed?</label>
+        <label class="form-label" for="gtDirected">Directed?</label>
         <select class="form-select" id="gtDirected">
           <option value="false" selected>No</option>
           <option value="true">Yes</option>
@@ -30,9 +30,9 @@
       </div>
     </div>
     <div class="d-flex gap-2 mt-3 flex-wrap">
-      <button type="submit" data-action="analyze" class="btn btn-accent"><i class="bi bi-diagram-3"></i> Analyze Properties</button>
-      <button type="submit" data-action="euler" class="btn btn-outline-ledger"><i class="bi bi-signpost"></i> Euler Path/Circuit</button>
-      <button type="submit" data-action="hamiltonian" class="btn btn-outline-ledger"><i class="bi bi-arrow-repeat"></i> Hamiltonian Cycle</button>
+      <button type="submit" data-action="analyze" class="btn btn-accent"><i class="bi bi-diagram-3" aria-hidden="true"></i> Analyze Properties</button>
+      <button type="submit" data-action="euler" class="btn btn-outline-ledger"><i class="bi bi-signpost" aria-hidden="true"></i> Euler Path/Circuit</button>
+      <button type="submit" data-action="hamiltonian" class="btn btn-outline-ledger"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Hamiltonian Cycle</button>
       <button type="button" class="btn btn-outline-ledger" onclick="resetForm('graphForm','graphResult'); document.getElementById('graphViz').innerHTML='';">Clear</button>
     </div>
   </form>

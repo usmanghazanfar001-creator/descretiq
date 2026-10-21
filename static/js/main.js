@@ -55,8 +55,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ===== Sidebar toggle (mobile) =====
   const sidebar = document.getElementById('sidebar');
-  document.getElementById('sidebarToggle')?.addEventListener('click', () => {
+  document.getElementById('sidebarToggle')?.addEventListener('click', (e) => {
     sidebar.classList.toggle('open');
+    const open = sidebar.classList.contains('open');
+    e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+    e.currentTarget.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
   });
 
   // ===== Username (stored client-side for quiz/history attribution) =====
@@ -69,9 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderUsername(){
     if (!usernameDisplay) return;
     if (username) {
-      usernameDisplay.innerHTML = `<i class="bi bi-person-circle"></i> ${username} <a href="#" id="changeUserLink" class="ms-1">(change)</a>`;
+      usernameDisplay.innerHTML = `<i class="bi bi-person-circle" aria-hidden="true"></i> ${username} <a href="#" id="changeUserLink" class="ms-1">(change)</a>`;
     } else {
-      usernameDisplay.innerHTML = `<a href="#" id="setUserLink"><i class="bi bi-person-circle"></i> Set your name</a>`;
+      usernameDisplay.innerHTML = `<a href="#" id="setUserLink"><i class="bi bi-person-circle" aria-hidden="true"></i> Set your name</a>`;
     }
   }
   renderUsername();
@@ -103,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         searchResults.innerHTML = data.map(m =>
           `<a href="/${m.slug}" class="d-block p-2 border-bottom text-decoration-none" style="font-size:0.85rem;">
-             <i class="bi ${m.icon}"></i> ${m.title}
+             <i class="bi ${m.icon}" aria-hidden="true"></i> ${m.title}
            </a>`
         ).join('');
       }
@@ -262,8 +265,8 @@ function flashToast(message, isError){
 function resultToolbarHTML(panelId, title){
   return `
     <div class="result-toolbar">
-      <button class="btn btn-sm btn-outline-ledger" onclick="copyResultText('${panelId}')"><i class="bi bi-clipboard"></i> Copy</button>
-      <button class="btn btn-sm btn-outline-ledger" onclick="printResult('${panelId}')"><i class="bi bi-printer"></i> Print</button>
-      <button class="btn btn-sm btn-outline-ledger" onclick="exportResultPDF('${panelId}', '${title}')"><i class="bi bi-file-earmark-pdf"></i> Export PDF</button>
+      <button class="btn btn-sm btn-outline-ledger" onclick="copyResultText('${panelId}')"><i class="bi bi-clipboard" aria-hidden="true"></i> Copy</button>
+      <button class="btn btn-sm btn-outline-ledger" onclick="printResult('${panelId}')"><i class="bi bi-printer" aria-hidden="true"></i> Print</button>
+      <button class="btn btn-sm btn-outline-ledger" onclick="exportResultPDF('${panelId}', '${title}')"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Export PDF</button>
     </div>`;
 }

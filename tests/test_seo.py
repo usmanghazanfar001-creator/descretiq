@@ -287,21 +287,21 @@ def test_real_500(client, monkeypatch):
 # ------------------------------------------------------------------ performance
 def test_static_assets_cached_and_versioned(client):
     _, h = page(client, "/boolean-algebra")
-    css = re.search(r'href="(/static/css/style\.min\.css\?v=[0-9a-f]{10})"', h)
-    js = re.search(r'src="(/static/js/main\.min\.js\?v=[0-9a-f]{10})"', h)
-    assert css and js
+    css = re.search(r'href="(/static/css/app\.min\.css\?v=[0-9a-f]{10})"', h)
+    js = re.search(r'<script defer src="(/static/js/app\.min\.js\?v=[0-9a-f]{10})"', h)
+    assert css and js, "first-party, versioned, deferred assets"
     assert "chart.js" not in h.lower(), "unused 200KB Chart.js must not load"
-    r = client.get(css.group(1))
-    assert r.status_code == 200 and "max-age=31536000" in r.headers["Cache-Control"]
+    cc = client.get(css.group(1)).headers["Cache-Control"]
+    assert "max-age=31536000" in cc and "s-maxage=31536000" in cc and "immutable" in cc
 
 
-def test_minified_assets_up_to_date():
-    import rcssmin, rjsmin
-    root = os.path.join(HERE, "..", "static")
-    for src, dst, fn in [("css/style.css", "css/style.min.css", rcssmin.cssmin),
-                         ("js/main.js", "js/main.min.js", rjsmin.jsmin)]:
-        assert open(os.path.join(root, dst), encoding="utf-8").read() == fn(open(os.path.join(root, src), encoding="utf-8").read()), \
-            f"{dst} is stale: run python scripts/build_assets.py"
+def test_built_assets_match_sources():
+    """app.min.css / app.min.js are build outputs: fail if style.css or main.js changed without rebuilding."""
+    import hashlib
+    m = json.load(open(os.path.join(HERE, "..", "static", "build-manifest.json")))
+    sha = lambda p: hashlib.sha256(open(os.path.join(HERE, "..", p), "rb").read()).hexdigest()[:16]
+    assert m["inputs"]["style.css"] == sha("static/css/style.css"), "run: python scripts/build_assets.py"
+    assert m["inputs"]["main.js"] == sha("static/js/main.js"), "run: python scripts/build_assets.py"
 
 
 def test_og_image_dimensions():

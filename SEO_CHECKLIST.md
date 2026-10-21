@@ -26,7 +26,7 @@ To change a title/description/FAQ, edit the data file; the page and its schema u
   predicate-logic translation guide, transitive-closure how-to, logic vs predicate-logic distinction.
 - "Related discrete math tools" with descriptive anchors on every tool page; footer lists every calculator.
 - Open Graph/Twitter large-image cards with a new 1200×630 `og-default.png`.
-- Performance: removed unused Chart.js (~200 KB, loaded on every page); minified CSS/JS; assets get `?v=<hash>` and
+- Performance: removed unused Chart.js (~200 KB, loaded on every page); self-hosted/purged CSS+JS (see PERFORMANCE_A11Y.md); assets get `?v=<hash>` and
   `Cache-Control: max-age=31536000, immutable`; added preconnects; mobile CSS (44px tap targets, no horizontal overflow, 16px inputs).
 - Tests: `pytest -q` (67 tests).
 
@@ -41,7 +41,7 @@ To change a title/description/FAQ, edit the data file; the page and its schema u
 5. After deploy, check with `curl -sI http://descretiq.online/` (expect one 301 to `https://descretiq.online/`),
    `curl -sI -H "Accept-Encoding: br" https://descretiq.online/` (expect `content-encoding`) and PageSpeed Insights for Core Web Vitals.
 6. Backlinks: the biggest lever for average position 31. Submit to course pages, GitHub awesome-lists, Reddit/Stack Exchange answers where genuinely helpful.
-7. After editing `static/css/style.css` or `static/js/main.js` run `python scripts/build_assets.py` (a test fails if you forget).
+7. After editing `static/css/style.css`, `static/js/main.js`, or adding Bootstrap classes/icons, rebuild the assets: `cd tools && npm ci && cd ..` (once), then `python scripts/build_assets.py`. A test fails if you forget. See `PERFORMANCE_A11Y.md`.
 
 ## Honest limits
 - I could not measure Core Web Vitals or view the site on a phone from here; the changes target them but verify with PageSpeed Insights.

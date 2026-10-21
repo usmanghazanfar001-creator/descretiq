@@ -13,31 +13,31 @@
   <form id="autoForm">
     <div class="row g-2">
       <div class="col-md-6">
-        <label class="form-label">Mode</label>
+        <label class="form-label" for="au_mode">Mode</label>
         <select class="form-select" id="au_mode"><option value="dfa" selected>DFA</option><option value="nfa">NFA</option></select>
       </div>
       <div class="col-md-6">
-        <label class="form-label">Input string</label>
+        <label class="form-label" for="au_input">Input string</label>
         <input type="text" class="form-control mono" id="au_input" value="0101" required>
       </div>
       <div class="col-md-4">
-        <label class="form-label">States</label>
+        <label class="form-label" for="au_states">States</label>
         <input type="text" class="form-control mono" id="au_states" value="q0,q1,q2" required>
       </div>
       <div class="col-md-4">
-        <label class="form-label">Alphabet</label>
+        <label class="form-label" for="au_alphabet">Alphabet</label>
         <input type="text" class="form-control mono" id="au_alphabet" value="0,1" required>
       </div>
       <div class="col-md-4">
-        <label class="form-label">Start state</label>
+        <label class="form-label" for="au_start">Start state</label>
         <input type="text" class="form-control mono" id="au_start" value="q0" required>
       </div>
       <div class="col-md-6">
-        <label class="form-label">Accepting states</label>
+        <label class="form-label" for="au_accepting">Accepting states</label>
         <input type="text" class="form-control mono" id="au_accepting" value="q2" required>
       </div>
       <div class="col-md-6">
-        <label class="form-label">Transitions</label>
+        <label class="form-label" for="au_transitions">Transitions</label>
         <input type="text" class="form-control mono" id="au_transitions"
                value="q0,0->q1; q0,1->q0; q1,0->q1; q1,1->q2; q2,0->q1; q2,1->q0" required>
       </div>

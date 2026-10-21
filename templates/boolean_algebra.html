@@ -11,7 +11,7 @@
 
 <div class="card-ledger p-4 mb-4">
   <form id="boolForm" class="d-flex gap-2">
-    <input type="text" class="form-control mono" id="boolExpr" value="A AND B OR (NOT A AND NOT B)" required>
+    <input type="text" class="form-control mono" id="boolExpr" value="A AND B OR (NOT A AND NOT B)" required aria-label="Boolean expression">
     <button type="submit" class="btn btn-accent">Evaluate</button>
     <button type="button" class="btn btn-outline-ledger" onclick="resetForm('boolForm','boolResult')">Clear</button>
   </form>

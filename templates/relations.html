@@ -19,15 +19,15 @@
       <form id="relForm">
         <div class="row g-2">
           <div class="col-md-4">
-            <label class="form-label">Set A</label>
+            <label class="form-label" for="relSet">Set A</label>
             <input type="text" class="form-control mono" id="relSet" value="1,2,3">
           </div>
           <div class="col-md-8">
-            <label class="form-label">Relation R (pairs)</label>
+            <label class="form-label" for="relPairs">Relation R (pairs)</label>
             <input type="text" class="form-control mono" id="relPairs" value="(1,1),(1,2),(2,1),(2,2),(3,3)">
           </div>
         </div>
-        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play"></i> Analyze</button>
+        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play" aria-hidden="true"></i> Analyze</button>
         <button type="button" class="btn btn-outline-ledger mt-3" onclick="resetForm('relForm','relResult'); document.getElementById('graphDiagram').innerHTML='';">Reset</button>
       </form>
     </div>
@@ -47,15 +47,15 @@
       <form id="closureForm">
         <div class="row g-2">
           <div class="col-md-4">
-            <label class="form-label">Set A</label>
+            <label class="form-label" for="closureSet">Set A</label>
             <input type="text" class="form-control mono" id="closureSet" value="1,2,3">
           </div>
           <div class="col-md-5">
-            <label class="form-label">Relation R (pairs)</label>
+            <label class="form-label" for="closurePairs">Relation R (pairs)</label>
             <input type="text" class="form-control mono" id="closurePairs" value="(1,2),(2,3)">
           </div>
           <div class="col-md-3">
-            <label class="form-label">Closure Type</label>
+            <label class="form-label" for="closureType">Closure Type</label>
             <select class="form-select" id="closureType">
               <option value="reflexive">Reflexive</option>
               <option value="symmetric">Symmetric</option>
@@ -64,7 +64,7 @@
             </select>
           </div>
         </div>
-        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play"></i> Compute Closure</button>
+        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play" aria-hidden="true"></i> Compute Closure</button>
       </form>
       <div class="result-panel" id="closureResult"></div>
     </div>
@@ -73,11 +73,11 @@
   <div class="tab-pane fade" id="tab-compose">
     <div class="card-ledger p-4">
       <form id="relComposeForm">
-        <label class="form-label">Relation R (pairs)</label>
+        <label class="form-label" for="relR">Relation R (pairs)</label>
         <input type="text" class="form-control mono mb-2" id="relR" value="(1,2),(2,3)">
-        <label class="form-label">Relation S (pairs)</label>
+        <label class="form-label" for="relS">Relation S (pairs)</label>
         <input type="text" class="form-control mono mb-2" id="relS" value="(2,4),(3,5)">
-        <button type="submit" class="btn btn-accent"><i class="bi bi-play"></i> Compute S &#8728; R</button>
+        <button type="submit" class="btn btn-accent"><i class="bi bi-play" aria-hidden="true"></i> Compute S &#8728; R</button>
       </form>
       <div class="result-panel" id="relComposeResult"></div>
     </div>

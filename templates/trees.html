@@ -12,8 +12,8 @@
       <h2 style="font-size:1rem;">Is This Graph a Tree?</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">A tree = connected + exactly |V|-1 edges.</p>
       <form id="isTreeForm" class="row g-2">
-        <div class="col-12"><label class="form-label">Vertices (optional)</label><input type="text" class="form-control mono" id="tv_vertices" placeholder="A,B,C,D"></div>
-        <div class="col-12"><label class="form-label">Edges</label><input type="text" class="form-control mono" id="tv_edges" value="A-B,B-C,B-D" required></div>
+        <div class="col-12"><label class="form-label" for="tv_vertices">Vertices (optional)</label><input type="text" class="form-control mono" id="tv_vertices" placeholder="A,B,C,D"></div>
+        <div class="col-12"><label class="form-label" for="tv_edges">Edges</label><input type="text" class="form-control mono" id="tv_edges" value="A-B,B-C,B-D" required></div>
         <div class="col-12"><button class="btn btn-accent w-100">Check</button></div>
       </form>
       <div class="result-panel" id="isTreeResult"></div>
@@ -24,7 +24,7 @@
       <h2 style="font-size:1rem;">Binary Tree Traversal</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">Level-order list, leave a value blank for "no child": <code class="mono">1,2,3,,5</code></p>
       <form id="travForm" class="d-flex gap-2">
-        <input type="text" class="form-control mono" id="tt_tree" value="1,2,3,4,5,6,7" required>
+        <input type="text" class="form-control mono" id="tt_tree" value="1,2,3,4,5,6,7" required aria-label="Tree or graph edges">
         <button class="btn btn-accent">Traverse</button>
       </form>
       <div class="result-panel" id="travResult"></div>

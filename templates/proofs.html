@@ -24,7 +24,7 @@
 <div class="card-ledger p-4">
   <h2 style="font-size:1.05rem;">Check Your Own Proof</h2>
   <form id="proofForm">
-    <label class="form-label">Technique</label>
+    <label class="form-label" for="proofTechnique">Technique</label>
     <select class="form-select mb-2" id="proofTechnique">
       <option value="direct">Direct Proof</option>
       <option value="contrapositive">Proof by Contrapositive</option>
@@ -35,9 +35,9 @@
       <option value="structural_induction">Structural Induction</option>
       <option value="counterexample">Disproof by Counterexample</option>
     </select>
-    <label class="form-label">Your Proof Steps (one per line)</label>
+    <label class="form-label" for="proofSteps">Your Proof Steps (one per line)</label>
     <textarea class="form-control mono mb-2" id="proofSteps" rows="5" placeholder="Assume n is even...&#10;Then n = 2k...&#10;Therefore..."></textarea>
-    <button type="submit" class="btn btn-accent"><i class="bi bi-patch-check"></i> Check</button>
+    <button type="submit" class="btn btn-accent"><i class="bi bi-patch-check" aria-hidden="true"></i> Check</button>
   </form>
   <div class="result-panel" id="proofResult"></div>
 </div>

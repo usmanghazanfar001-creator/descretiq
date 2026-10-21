@@ -11,7 +11,7 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Factorial</h2>
       <form id="factForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="factN" value="5" min="0">
+        <input type="number" class="form-control mono" id="factN" value="5" min="0" aria-label="Factorial">
         <button class="btn btn-accent">n!</button>
       </form>
       <div class="result-panel" id="factResult"></div>
@@ -21,8 +21,8 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Permutation P(n, r)</h2>
       <form id="permForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="permN" value="5" placeholder="n">
-        <input type="number" class="form-control mono" id="permR" value="2" placeholder="r">
+        <input type="number" class="form-control mono" id="permN" value="5" placeholder="n" aria-label="Permutation P(n, r) – n">
+        <input type="number" class="form-control mono" id="permR" value="2" placeholder="r" aria-label="Permutation P(n, r) – r">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="permResult"></div>
@@ -32,8 +32,8 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Combination C(n, r)</h2>
       <form id="combForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="combN" value="5" placeholder="n">
-        <input type="number" class="form-control mono" id="combR" value="2" placeholder="r">
+        <input type="number" class="form-control mono" id="combN" value="5" placeholder="n" aria-label="Combination C(n, r) – n">
+        <input type="number" class="form-control mono" id="combR" value="2" placeholder="r" aria-label="Combination C(n, r) – r">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="combResult"></div>
@@ -45,7 +45,7 @@
       <h2 style="font-size:1rem;">Addition Rule (mutually exclusive tasks)</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">Enter comma-separated task sizes, e.g. 3,5,2</p>
       <form id="addForm" class="d-flex gap-2">
-        <input type="text" class="form-control mono" id="addTasks" value="3,5,2">
+        <input type="text" class="form-control mono" id="addTasks" value="3,5,2" aria-label="Addition Rule (mutually exclusive tasks)">
         <button class="btn btn-accent">Compute</button>
       </form>
       <div class="result-panel" id="addResult"></div>
@@ -56,7 +56,7 @@
       <h2 style="font-size:1rem;">Product Rule (sequential tasks)</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">Enter comma-separated task sizes, e.g. 3,5,2</p>
       <form id="prodForm" class="d-flex gap-2">
-        <input type="text" class="form-control mono" id="prodTasks" value="3,5,2">
+        <input type="text" class="form-control mono" id="prodTasks" value="3,5,2" aria-label="Product Rule (sequential tasks)">
         <button class="btn btn-accent">Compute</button>
       </form>
       <div class="result-panel" id="prodResult"></div>
@@ -67,8 +67,8 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Pigeonhole Principle Solver</h2>
       <form id="pigeonForm" class="d-flex gap-2">
-        <input type="number" class="form-control mono" id="pigeons" value="13" placeholder="pigeons">
-        <input type="number" class="form-control mono" id="holes" value="12" placeholder="holes">
+        <input type="number" class="form-control mono" id="pigeons" value="13" placeholder="pigeons" aria-label="Pigeonhole Principle Solver – pigeons">
+        <input type="number" class="form-control mono" id="holes" value="12" placeholder="holes" aria-label="Pigeonhole Principle Solver – holes">
         <button class="btn btn-accent">Solve</button>
       </form>
       <div class="result-panel" id="pigeonResult"></div>

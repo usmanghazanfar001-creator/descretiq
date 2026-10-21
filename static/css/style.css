@@ -263,7 +263,7 @@ a:hover{ color: var(--accent-2); }
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .topbar input[type="search"]:focus{
-  outline:none;
+  outline: 3px solid var(--accent); outline-offset: 2px;
   border-color: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
@@ -401,18 +401,18 @@ a:hover{ color: var(--accent-2); }
 .hero-panel .orb{
   position:absolute;
   border-radius:50%;
-  filter: blur(60px);
   opacity: 0.55;
   z-index:0;
+  will-change: transform;
   animation: drift 16s ease-in-out infinite;
 }
 .hero-panel .orb-a{
   width:280px; height:280px; top:-90px; right:-60px;
-  background: var(--accent);
+  background: radial-gradient(closest-side, var(--accent) 35%, transparent 100%);
 }
 .hero-panel .orb-b{
   width:220px; height:220px; bottom:-80px; right:180px;
-  background: var(--mint);
+  background: radial-gradient(closest-side, var(--mint) 35%, transparent 100%);
   animation-duration: 20s;
   animation-delay: -6s;
 }
@@ -496,8 +496,7 @@ a:hover{ color: var(--accent-2); }
   text-decoration: none;
 }
 .nav-tabs .nav-link:focus-visible{
-  outline: none;
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: 3px solid var(--accent); outline-offset: -2px;
 }
 .nav-tabs .nav-link.active,
 .nav-tabs .nav-item.show .nav-link{
@@ -630,8 +629,9 @@ footer.site-footer{
 /* mobile */
 .sidebar-toggle{ display:none; }
 @media (max-width: 900px){
-  .sidebar{ position:fixed; left:0; z-index:40; transform: translateX(-100%); box-shadow: var(--shadow-lg); }
-  .sidebar.open{ transform: translateX(0); }
+  .sidebar{ position:fixed; left:0; z-index:40; transform: translateX(-100%); box-shadow: var(--shadow-lg);
+            visibility: hidden; transition: transform 0.25s ease, visibility 0s linear 0.25s; }
+  .sidebar.open{ transform: translateX(0); visibility: visible; transition: transform 0.25s ease, visibility 0s; }
   .sidebar-toggle{ display:flex; }
   .topbar .search-box{ max-width: 160px; }
   .hero-panel h1{ font-size: 1.9rem; }
@@ -652,7 +652,7 @@ footer.site-footer{
 .study-guide .sg-answer { margin-bottom: 0; }
 .study-guide .sg-tip { font-size: 0.85rem; color: var(--bs-secondary-color, #6c757d); }
 .study-guide code, .prose code { font-family: var(--font-mono, monospace); font-size: 0.88em; }
-.study-guide details.sg-practice { border: 1px solid var(--border, rgba(128,128,128,.3)); border-radius: 8px; padding: 0.55rem 0.9rem; margin: 0.5rem 0; }
+.study-guide details.sg-practice { border: 1px solid var(--line, rgba(128,128,128,.3)); border-radius: 8px; padding: 0.55rem 0.9rem; margin: 0.5rem 0; }
 .study-guide details.sg-practice summary { cursor: pointer; font-weight: 600; }
 .study-guide details.sg-practice summary:focus-visible { outline: 2px solid var(--accent, #5146E5); outline-offset: 3px; }
 .study-guide .sg-footer { margin-top: 1.5rem; font-size: 0.82rem; color: var(--bs-secondary-color, #6c757d); }
@@ -675,11 +675,39 @@ html, body { max-width: 100%; overflow-x: hidden; }
 img, svg, video, canvas { max-width: 100%; height: auto; }
 .table-responsive { -webkit-overflow-scrolling: touch; }
 @media (pointer: coarse) {
-  .btn, .side-link, .nav-link, .form-control, .form-select, details > summary { min-height: 44px; }
-  .btn-sm { min-height: 40px; padding-top: .45rem; padding-bottom: .45rem; }
+  .btn, .side-link, .nav-link, .form-control, .form-select, details > summary, .theme-toggle, .sidebar-toggle { min-height: 48px; }
+  .theme-toggle, .sidebar-toggle { min-width: 48px; }
+  .btn-sm { min-height: 48px; padding-top: .55rem; padding-bottom: .55rem; }
   .footer-tools a, .site-footer a, .related-list a { display: inline-block; padding: .3rem .1rem; }
 }
 @media (max-width: 576px) {
   .study-guide, .prose { font-size: 1rem; }
   .form-control, .form-select { font-size: 16px; } /* stops iOS zooming into inputs */
 }
+
+/* ---- Accessibility ---- */
+:root{ --code-color: #a61e57; }                 /* 6.6:1 on the page background (the old #d63384 was 4.2:1) */
+[data-theme="dark"]{ --code-color: #f0a0cc; }   /* 9.9:1 on the dark background */
+code, .mono code, kbd{ color: var(--code-color); }
+.skip-link{ position:absolute; left:.75rem; top:-4rem; z-index:3000; padding:.7rem 1rem; background: var(--accent); color:#fff;
+            border-radius:8px; font-weight:600; text-decoration:none; }
+.skip-link:focus{ top:.75rem; color:#fff; }
+:focus-visible{ outline: 3px solid var(--accent); outline-offset: 2px; }
+main:focus{ outline: none; }                    /* only focused by the skip link */
+/* Links inside running text are underlined, so they never rely on colour alone */
+main p a:not(.btn), main li a:not(.btn), main dd a, main td a, main summary a, .site-footer a{
+  text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+main .module-card, main .module-card:hover{ text-decoration: none; }
+
+/* Buttons that sit in a row keep their label on one line (it used to wrap letter by letter on phones);
+   the input beside them gives up the space instead. */
+.d-flex > .btn, .btn-group > .btn { white-space: nowrap; flex-shrink: 0; }
+.d-flex > .form-control, .d-flex > .form-select { min-width: 0; }
+
+/* Bootstrap tables read Bootstrap's own theme variables, but this site themes with [data-theme].
+   Map them onto the site tokens so tables are readable in dark mode too (they were black on near-black). */
+.table{ --bs-table-color: var(--ink); --bs-table-bg: transparent; --bs-table-border-color: var(--line);
+        --bs-table-striped-bg: var(--accent-soft); --bs-table-hover-bg: var(--accent-soft); color: var(--ink); }
+
+/* Links in the cookie banner are inline text too: underline them (not distinguishable by colour alone). */
+#dmcConsentBanner a{ text-decoration: underline; text-underline-offset: 0.15em; }

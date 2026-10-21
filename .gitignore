@@ -22,3 +22,4 @@ venv/
 .DS_Store
 .vscode/
 .idea/
+tools/node_modules

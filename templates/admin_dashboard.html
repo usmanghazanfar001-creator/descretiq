@@ -3,8 +3,8 @@
 {% block content %}
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 style="font-size:1.5rem;"><i class="bi bi-shield-lock"></i> Admin Dashboard</h1>
-  <a href="{{ url_for('admin.admin_logout') }}" class="btn btn-outline-ledger btn-sm"><i class="bi bi-box-arrow-right"></i> Logout</a>
+  <h1 style="font-size:1.5rem;"><i class="bi bi-shield-lock" aria-hidden="true"></i> Admin Dashboard</h1>
+  <a href="{{ url_for('admin.admin_logout') }}" class="btn btn-outline-ledger btn-sm"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</a>
 </div>
 
 <ul class="nav nav-tabs mb-3">
@@ -19,19 +19,19 @@
     <div class="card-ledger p-3 mb-3">
       <h3 style="font-size:0.95rem;">Add Quiz Question</h3>
       <form id="addQuestionForm" class="row g-2">
-        <div class="col-md-3"><input class="form-control" placeholder="Topic" id="q_topic" required></div>
+        <div class="col-md-3"><input class="form-control" placeholder="Topic" id="q_topic" required aria-label="Add Quiz Question – Topic"></div>
         <div class="col-md-2">
-          <select class="form-select" id="q_difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+          <select class="form-select" id="q_difficulty" aria-label="Add Quiz Question – Difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
         </div>
-        <div class="col-md-7"><input class="form-control" placeholder="Question" id="q_question" required></div>
-        <div class="col-md-3"><input class="form-control" placeholder="Option A" id="q_a" required></div>
-        <div class="col-md-3"><input class="form-control" placeholder="Option B" id="q_b" required></div>
-        <div class="col-md-3"><input class="form-control" placeholder="Option C" id="q_c" required></div>
-        <div class="col-md-3"><input class="form-control" placeholder="Option D" id="q_d" required></div>
+        <div class="col-md-7"><input class="form-control" placeholder="Question" id="q_question" required aria-label="Add Quiz Question – Question"></div>
+        <div class="col-md-3"><input class="form-control" placeholder="Option A" id="q_a" required aria-label="Add Quiz Question – Option A"></div>
+        <div class="col-md-3"><input class="form-control" placeholder="Option B" id="q_b" required aria-label="Add Quiz Question – Option B"></div>
+        <div class="col-md-3"><input class="form-control" placeholder="Option C" id="q_c" required aria-label="Add Quiz Question – Option C"></div>
+        <div class="col-md-3"><input class="form-control" placeholder="Option D" id="q_d" required aria-label="Add Quiz Question – Option D"></div>
         <div class="col-md-3">
-          <select class="form-select" id="q_correct"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+          <select class="form-select" id="q_correct" aria-label="Add Quiz Question – Correct option"><option>A</option><option>B</option><option>C</option><option>D</option></select>
         </div>
-        <div class="col-md-9"><input class="form-control" placeholder="Explanation" id="q_explanation"></div>
+        <div class="col-md-9"><input class="form-control" placeholder="Explanation" id="q_explanation" aria-label="Add Quiz Question – Explanation"></div>
         <div class="col-12"><button class="btn btn-accent btn-sm">Add Question</button></div>
       </form>
     </div>
@@ -43,7 +43,7 @@
           <tr id="qrow-{{ q.id }}">
             <td>{{ q.id }}</td><td>{{ q.topic }}</td><td>{{ q.difficulty }}</td>
             <td style="max-width:280px;">{{ q.question }}</td><td>{{ q.correct_option }}</td>
-            <td><button class="btn btn-sm btn-outline-ledger" onclick="deleteQuestion({{ q.id }})"><i class="bi bi-trash"></i></button></td>
+            <td><button class="btn btn-sm btn-outline-ledger" onclick="deleteQuestion({{ q.id }})"><i class="bi bi-trash" aria-hidden="true"></i></button></td>
           </tr>
         {% endfor %}
         </tbody>
@@ -55,13 +55,13 @@
     <div class="card-ledger p-3 mb-3">
       <h3 style="font-size:0.95rem;">Add Practice Problem</h3>
       <form id="addProblemForm" class="row g-2">
-        <div class="col-md-3"><input class="form-control" placeholder="Topic" id="p_topic" required></div>
+        <div class="col-md-3"><input class="form-control" placeholder="Topic" id="p_topic" required aria-label="Add Practice Problem – Topic"></div>
         <div class="col-md-2">
-          <select class="form-select" id="p_difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+          <select class="form-select" id="p_difficulty" aria-label="Add Practice Problem – Difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
         </div>
-        <div class="col-md-7"><input class="form-control" placeholder="Problem statement" id="p_problem" required></div>
-        <div class="col-md-6"><input class="form-control" placeholder="Hint" id="p_hint"></div>
-        <div class="col-md-6"><input class="form-control" placeholder="Solution" id="p_solution" required></div>
+        <div class="col-md-7"><input class="form-control" placeholder="Problem statement" id="p_problem" required aria-label="Add Practice Problem – Problem statement"></div>
+        <div class="col-md-6"><input class="form-control" placeholder="Hint" id="p_hint" aria-label="Add Practice Problem – Hint"></div>
+        <div class="col-md-6"><input class="form-control" placeholder="Solution" id="p_solution" required aria-label="Add Practice Problem – Solution"></div>
         <div class="col-12"><button class="btn btn-accent btn-sm">Add Problem</button></div>
       </form>
     </div>
@@ -73,7 +73,7 @@
           <tr id="prow-{{ p.id }}">
             <td>{{ p.id }}</td><td>{{ p.topic }}</td><td>{{ p.difficulty }}</td>
             <td style="max-width:320px;">{{ p.problem }}</td>
-            <td><button class="btn btn-sm btn-outline-ledger" onclick="deleteProblem({{ p.id }})"><i class="bi bi-trash"></i></button></td>
+            <td><button class="btn btn-sm btn-outline-ledger" onclick="deleteProblem({{ p.id }})"><i class="bi bi-trash" aria-hidden="true"></i></button></td>
           </tr>
         {% endfor %}
         </tbody>
@@ -89,7 +89,7 @@
         {% for u in users %}
           <tr id="urow-{{ u.id }}">
             <td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ 'Yes' if u.is_admin else 'No' }}</td><td>{{ u.created_at[:19] }}</td>
-            <td>{% if not u.is_admin %}<button class="btn btn-sm btn-outline-ledger" onclick="deleteUser({{ u.id }})"><i class="bi bi-trash"></i></button>{% endif %}</td>
+            <td>{% if not u.is_admin %}<button class="btn btn-sm btn-outline-ledger" onclick="deleteUser({{ u.id }})"><i class="bi bi-trash" aria-hidden="true"></i></button>{% endif %}</td>
           </tr>
         {% endfor %}
         </tbody>

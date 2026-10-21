@@ -11,9 +11,9 @@
 
 <div class="card-ledger p-4 mb-4">
   <form id="algForm">
-    <label class="form-label">Elements</label>
+    <label class="form-label" for="alg_elements">Elements</label>
     <input type="text" class="form-control mono mb-2" id="alg_elements" value="0,1,2,3" required>
-    <label class="form-label">Operation table (row i = element i combined with each column element)</label>
+    <label class="form-label" for="alg_table">Operation table (row i = element i combined with each column element)</label>
     <input type="text" class="form-control mono mb-2" id="alg_table" value="0,1,2,3;1,2,3,0;2,3,0,1;3,0,1,2" required>
     <div class="d-flex gap-2">
       <button type="submit" class="btn btn-accent">Analyze</button>

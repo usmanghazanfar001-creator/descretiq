@@ -11,8 +11,8 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Hamming Distance</h2>
       <form id="hdForm" class="d-flex gap-2 mt-1">
-        <input type="text" class="form-control mono" id="hd_a" value="101100" placeholder="binary string A">
-        <input type="text" class="form-control mono" id="hd_b" value="101010" placeholder="binary string B">
+        <input type="text" class="form-control mono" id="hd_a" value="101100" placeholder="binary string A" aria-label="Hamming Distance – binary string A">
+        <input type="text" class="form-control mono" id="hd_b" value="101010" placeholder="binary string B" aria-label="Hamming Distance – binary string B">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="hdResult"></div>
@@ -22,7 +22,7 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Even Parity Bit</h2>
       <form id="parForm" class="d-flex gap-2 mt-1">
-        <input type="text" class="form-control mono" id="par_bits" value="1011" placeholder="binary data">
+        <input type="text" class="form-control mono" id="par_bits" value="1011" placeholder="binary data" aria-label="Even Parity Bit">
         <button class="btn btn-accent">Add Parity</button>
       </form>
       <div class="result-panel" id="parResult"></div>
@@ -33,7 +33,7 @@
       <h2 style="font-size:1rem;">Hamming(7,4) Encode</h2>
       <p class="text-body-secondary" style="font-size:0.78rem;">Encodes 4 data bits into a 7-bit error-correcting codeword.</p>
       <form id="hencForm" class="d-flex gap-2 mt-1">
-        <input type="text" class="form-control mono" id="henc_data" value="1011" placeholder="4 data bits" maxlength="4">
+        <input type="text" class="form-control mono" id="henc_data" value="1011" placeholder="4 data bits" maxlength="4" aria-label="Hamming(7,4) Encode">
         <button class="btn btn-accent">Encode</button>
       </form>
       <div class="result-panel" id="hencResult"></div>
@@ -44,7 +44,7 @@
       <h2 style="font-size:1rem;">Hamming(7,4) Decode &amp; Correct</h2>
       <p class="text-body-secondary" style="font-size:0.78rem;">Detects and corrects a single-bit error in a 7-bit codeword.</p>
       <form id="hdecForm" class="d-flex gap-2 mt-1">
-        <input type="text" class="form-control mono" id="hdec_codeword" value="0110011" placeholder="7-bit codeword" maxlength="7">
+        <input type="text" class="form-control mono" id="hdec_codeword" value="0110011" placeholder="7-bit codeword" maxlength="7" aria-label="Hamming(7,4) Decode & Correct">
         <button class="btn btn-accent">Decode</button>
       </form>
       <div class="result-panel" id="hdecResult"></div>

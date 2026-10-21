@@ -8,8 +8,8 @@
     Enter a problem in logic, sets, graphs, number theory or automata and see it solved one step at a time.
     Every topic also has a written study guide with worked examples, so you learn the method and not just the answer.
   </p>
-  <a href="#modules" class="btn btn-accent mt-2"><i class="bi bi-grid-3x3-gap"></i> Browse the topics</a>
-  <a href="{{ url_for('pages.learning_path') }}" class="btn btn-outline-ledger mt-2"><i class="bi bi-signpost-2"></i> Where should I start?</a>
+  <a href="#modules" class="btn btn-accent mt-2"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Browse the topics</a>
+  <a href="{{ url_for('pages.learning_path') }}" class="btn btn-outline-ledger mt-2"><i class="bi bi-signpost-2" aria-hidden="true"></i> Where should I start?</a>
 </div>
 
 <div class="row g-3 mb-4">
@@ -24,8 +24,8 @@
   {% for m in modules %}
   <div class="col-md-6 col-lg-4">
     <a href="/{{ m.slug }}" class="module-card reveal">
-      <span class="stamp">Module {{ m.num }}{% if m.gated %} <i class="bi bi-lock lock" title="Free account required"></i>{% endif %}</span>
-      <div class="icon-badge"><i class="bi {{ m.icon }}"></i></div>
+      <span class="stamp">Module {{ m.num }}{% if m.gated %} <i class="bi bi-lock lock" role="img" aria-label="Free account required" title="Free account required"></i>{% endif %}</span>
+      <div class="icon-badge"><i class="bi {{ m.icon }}" aria-hidden="true"></i></div>
       <h3>{{ m.title }}</h3>
       <p>{{ m.desc }}</p>
     </a>

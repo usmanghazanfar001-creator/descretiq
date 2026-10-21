@@ -11,10 +11,10 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">First-Order: a<sub>n</sub> = r&middot;a<sub>n-1</sub> + d</h2>
       <form id="firstOrderForm" class="row g-2 mt-1">
-        <div class="col-4"><label class="form-label">a<sub>0</sub></label><input type="number" class="form-control mono" id="fo_a0" value="1"></div>
-        <div class="col-4"><label class="form-label">r</label><input type="number" class="form-control mono" id="fo_r" value="2"></div>
-        <div class="col-4"><label class="form-label">d</label><input type="number" class="form-control mono" id="fo_d" value="0"></div>
-        <div class="col-8"><label class="form-label"># terms</label><input type="number" class="form-control mono" id="fo_n" value="10" min="1" max="100"></div>
+        <div class="col-4"><label class="form-label" for="fo_a0">a<sub>0</sub></label><input type="number" class="form-control mono" id="fo_a0" value="1"></div>
+        <div class="col-4"><label class="form-label" for="fo_r">r</label><input type="number" class="form-control mono" id="fo_r" value="2"></div>
+        <div class="col-4"><label class="form-label" for="fo_d">d</label><input type="number" class="form-control mono" id="fo_d" value="0"></div>
+        <div class="col-8"><label class="form-label" for="fo_n"># terms</label><input type="number" class="form-control mono" id="fo_n" value="10" min="1" max="100"></div>
         <div class="col-4 d-flex align-items-end"><button class="btn btn-accent w-100">Solve</button></div>
       </form>
       <div class="result-panel" id="firstOrderResult"></div>
@@ -24,11 +24,11 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Second-Order: a<sub>n</sub> = c<sub>1</sub>a<sub>n-1</sub> + c<sub>2</sub>a<sub>n-2</sub></h2>
       <form id="secondOrderForm" class="row g-2 mt-1">
-        <div class="col-3"><label class="form-label">a<sub>0</sub></label><input type="number" class="form-control mono" id="so_a0" value="0"></div>
-        <div class="col-3"><label class="form-label">a<sub>1</sub></label><input type="number" class="form-control mono" id="so_a1" value="1"></div>
-        <div class="col-3"><label class="form-label">c<sub>1</sub></label><input type="number" class="form-control mono" id="so_c1" value="1"></div>
-        <div class="col-3"><label class="form-label">c<sub>2</sub></label><input type="number" class="form-control mono" id="so_c2" value="1"></div>
-        <div class="col-8"><label class="form-label"># terms</label><input type="number" class="form-control mono" id="so_n" value="10" min="1" max="100"></div>
+        <div class="col-3"><label class="form-label" for="so_a0">a<sub>0</sub></label><input type="number" class="form-control mono" id="so_a0" value="0"></div>
+        <div class="col-3"><label class="form-label" for="so_a1">a<sub>1</sub></label><input type="number" class="form-control mono" id="so_a1" value="1"></div>
+        <div class="col-3"><label class="form-label" for="so_c1">c<sub>1</sub></label><input type="number" class="form-control mono" id="so_c1" value="1"></div>
+        <div class="col-3"><label class="form-label" for="so_c2">c<sub>2</sub></label><input type="number" class="form-control mono" id="so_c2" value="1"></div>
+        <div class="col-8"><label class="form-label" for="so_n"># terms</label><input type="number" class="form-control mono" id="so_n" value="10" min="1" max="100"></div>
         <div class="col-4 d-flex align-items-end"><button class="btn btn-accent w-100">Solve</button></div>
       </form>
       <div class="result-panel" id="secondOrderResult"></div>

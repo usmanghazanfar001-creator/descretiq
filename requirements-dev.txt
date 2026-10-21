@@ -1,7 +1,9 @@
 # Only needed for development/CI, not for the Vercel deployment.
 -r requirements.txt
 pytest>=8
-rcssmin>=1.1
-rjsmin>=1.2
 Pillow>=10
 numpy>=1.26      # used by tests/verify_guides.py for matrix checks
+# asset build (scripts/build_assets.py); also needs `cd tools && npm ci`
+fonttools>=4.50
+brotli>=1.1
+rcssmin>=1.1

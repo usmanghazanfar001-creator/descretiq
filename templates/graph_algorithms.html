@@ -14,27 +14,27 @@
   <form id="algoForm">
     <div class="row g-2">
       <div class="col-md-4">
-        <label class="form-label">Vertices (optional)</label>
+        <label class="form-label" for="gaVertices">Vertices (optional)</label>
         <input type="text" class="form-control mono" id="gaVertices" placeholder="A,B,C,D">
       </div>
       <div class="col-md-5">
-        <label class="form-label">Edges</label>
+        <label class="form-label" for="gaEdges">Edges</label>
         <input type="text" class="form-control mono" id="gaEdges" value="A-B:4,A-C:1,C-B:2,B-D:1,C-D:5" required>
       </div>
       <div class="col-md-3">
-        <label class="form-label">Start vertex</label>
+        <label class="form-label" for="gaStart">Start vertex</label>
         <input type="text" class="form-control mono" id="gaStart" value="A" placeholder="A">
       </div>
     </div>
     <div class="d-flex gap-2 mt-3 flex-wrap align-items-end">
-      <button type="submit" data-action="bfs" class="btn btn-accent"><i class="bi bi-diagram-2"></i> BFS</button>
-      <button type="submit" data-action="dfs" class="btn btn-accent"><i class="bi bi-diagram-2"></i> DFS</button>
-      <button type="submit" data-action="dijkstra" class="btn btn-accent"><i class="bi bi-signpost-2"></i> Dijkstra</button>
-      <button type="submit" data-action="bellman-ford" class="btn btn-accent"><i class="bi bi-signpost-2"></i> Bellman-Ford</button>
-      <button type="submit" data-action="floyd-warshall" class="btn btn-accent"><i class="bi bi-grid-3x3-gap"></i> Floyd-Warshall</button>
-      <button type="submit" data-action="topo-sort" class="btn btn-accent"><i class="bi bi-sort-down"></i> Topological Sort</button>
-      <button type="submit" data-action="mst-kruskal" class="btn btn-outline-ledger"><i class="bi bi-share"></i> MST (Kruskal)</button>
-      <button type="submit" data-action="mst-prim" class="btn btn-outline-ledger"><i class="bi bi-share"></i> MST (Prim)</button>
+      <button type="submit" data-action="bfs" class="btn btn-accent"><i class="bi bi-diagram-2" aria-hidden="true"></i> BFS</button>
+      <button type="submit" data-action="dfs" class="btn btn-accent"><i class="bi bi-diagram-2" aria-hidden="true"></i> DFS</button>
+      <button type="submit" data-action="dijkstra" class="btn btn-accent"><i class="bi bi-signpost-2" aria-hidden="true"></i> Dijkstra</button>
+      <button type="submit" data-action="bellman-ford" class="btn btn-accent"><i class="bi bi-signpost-2" aria-hidden="true"></i> Bellman-Ford</button>
+      <button type="submit" data-action="floyd-warshall" class="btn btn-accent"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Floyd-Warshall</button>
+      <button type="submit" data-action="topo-sort" class="btn btn-accent"><i class="bi bi-sort-down" aria-hidden="true"></i> Topological Sort</button>
+      <button type="submit" data-action="mst-kruskal" class="btn btn-outline-ledger"><i class="bi bi-share" aria-hidden="true"></i> MST (Kruskal)</button>
+      <button type="submit" data-action="mst-prim" class="btn btn-outline-ledger"><i class="bi bi-share" aria-hidden="true"></i> MST (Prim)</button>
       <button type="button" class="btn btn-outline-ledger" onclick="resetForm('algoForm','algoResult'); document.getElementById('algoViz').innerHTML='';">Clear</button>
     </div>
   </form>

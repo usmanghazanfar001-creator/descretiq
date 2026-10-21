@@ -11,7 +11,7 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Prime Checker</h2>
       <form id="primeForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="primeN" value="97">
+        <input type="number" class="form-control mono" id="primeN" value="97" aria-label="Prime Checker">
         <button class="btn btn-accent">Check</button>
       </form>
       <div class="result-panel" id="primeResult"></div>
@@ -21,7 +21,7 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Prime Factorization</h2>
       <form id="factorForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="factorN" value="360">
+        <input type="number" class="form-control mono" id="factorN" value="360" aria-label="Prime Factorization">
         <button class="btn btn-accent">Factorize</button>
       </form>
       <div class="result-panel" id="factorResult"></div>
@@ -31,8 +31,8 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">GCD (Euclidean Algorithm)</h2>
       <form id="gcdForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="gcdA" value="252" placeholder="a">
-        <input type="number" class="form-control mono" id="gcdB" value="105" placeholder="b">
+        <input type="number" class="form-control mono" id="gcdA" value="252" placeholder="a" aria-label="GCD (Euclidean Algorithm) – a">
+        <input type="number" class="form-control mono" id="gcdB" value="105" placeholder="b" aria-label="GCD (Euclidean Algorithm) – b">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="gcdResult"></div>
@@ -43,8 +43,8 @@
       <h2 style="font-size:1rem;">GCD as a Linear Combination</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">Finds x, y such that ax + by = gcd(a,b) (B&eacute;zout's identity), via the Extended Euclidean Algorithm. Works for zero, negative, and equal inputs.</p>
       <form id="bezoutForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="bezoutA" value="252" placeholder="a">
-        <input type="number" class="form-control mono" id="bezoutB" value="105" placeholder="b">
+        <input type="number" class="form-control mono" id="bezoutA" value="252" placeholder="a" aria-label="GCD as a Linear Combination – a">
+        <input type="number" class="form-control mono" id="bezoutB" value="105" placeholder="b" aria-label="GCD as a Linear Combination – b">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="bezoutResult"></div>
@@ -54,8 +54,8 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">LCM</h2>
       <form id="lcmForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="lcmA" value="12" placeholder="a">
-        <input type="number" class="form-control mono" id="lcmB" value="18" placeholder="b">
+        <input type="number" class="form-control mono" id="lcmA" value="12" placeholder="a" aria-label="LCM – a">
+        <input type="number" class="form-control mono" id="lcmB" value="18" placeholder="b" aria-label="LCM – b">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="lcmResult"></div>
@@ -65,8 +65,8 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Extended Euclidean Algorithm</h2>
       <form id="extForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="extA" value="240" placeholder="a">
-        <input type="number" class="form-control mono" id="extB" value="46" placeholder="b">
+        <input type="number" class="form-control mono" id="extA" value="240" placeholder="a" aria-label="Extended Euclidean Algorithm – a">
+        <input type="number" class="form-control mono" id="extB" value="46" placeholder="b" aria-label="Extended Euclidean Algorithm – b">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="extResult"></div>
@@ -76,8 +76,8 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Modular Inverse</h2>
       <form id="invForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="invA" value="3" placeholder="a">
-        <input type="number" class="form-control mono" id="invM" value="7" placeholder="m">
+        <input type="number" class="form-control mono" id="invA" value="3" placeholder="a" aria-label="Modular Inverse – a">
+        <input type="number" class="form-control mono" id="invM" value="7" placeholder="m" aria-label="Modular Inverse – m">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="invResult"></div>
@@ -87,9 +87,9 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Congruence Check</h2>
       <form id="congForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="congA" value="17" placeholder="a">
-        <input type="number" class="form-control mono" id="congB" value="5" placeholder="b">
-        <input type="number" class="form-control mono" id="congM" value="6" placeholder="m">
+        <input type="number" class="form-control mono" id="congA" value="17" placeholder="a" aria-label="Congruence Check – a">
+        <input type="number" class="form-control mono" id="congB" value="5" placeholder="b" aria-label="Congruence Check – b">
+        <input type="number" class="form-control mono" id="congM" value="6" placeholder="m" aria-label="Congruence Check – m">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="congResult"></div>
@@ -105,7 +105,7 @@
       <form id="crtForm" class="mt-2">
         <div id="crtRows" class="d-flex flex-column gap-2"></div>
         <div class="d-flex gap-2 mt-2">
-          <button type="button" class="btn btn-outline-ledger" id="crtAddRow"><i class="bi bi-plus-lg"></i> Add congruence</button>
+          <button type="button" class="btn btn-outline-ledger" id="crtAddRow"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add congruence</button>
           <button type="submit" class="btn btn-accent">Solve</button>
         </div>
       </form>
@@ -116,7 +116,7 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Euler's Totient &phi;(n)</h2>
       <form id="totientForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="totientN" value="36">
+        <input type="number" class="form-control mono" id="totientN" value="36" aria-label="Euler's Totient φ(n)">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="totientResult"></div>
@@ -127,8 +127,8 @@
       <h2 style="font-size:1rem;">Fermat's Little Theorem</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">Verifies a<sup>p-1</sup> &equiv; 1 (mod p) for prime p.</p>
       <form id="fermatForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="fermatA" value="7" placeholder="a">
-        <input type="number" class="form-control mono" id="fermatP" value="13" placeholder="p (prime)">
+        <input type="number" class="form-control mono" id="fermatA" value="7" placeholder="a" aria-label="Fermat's Little Theorem – a">
+        <input type="number" class="form-control mono" id="fermatP" value="13" placeholder="p (prime)" aria-label="Fermat's Little Theorem – p (prime)">
         <button class="btn btn-accent">Verify</button>
       </form>
       <div class="result-panel" id="fermatResult"></div>
@@ -139,8 +139,8 @@
       <h2 style="font-size:1rem;">Euler's Theorem</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">Verifies a<sup>&phi;(n)</sup> &equiv; 1 (mod n) for gcd(a,n)=1.</p>
       <form id="eulerThmForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="eulerA" value="7" placeholder="a">
-        <input type="number" class="form-control mono" id="eulerN" value="12" placeholder="n">
+        <input type="number" class="form-control mono" id="eulerA" value="7" placeholder="a" aria-label="Euler's Theorem – a">
+        <input type="number" class="form-control mono" id="eulerN" value="12" placeholder="n" aria-label="Euler's Theorem – n">
         <button class="btn btn-accent">Verify</button>
       </form>
       <div class="result-panel" id="eulerThmResult"></div>
@@ -249,11 +249,11 @@ function addCrtRow(a, m){
   row.className = 'd-flex gap-2 align-items-center crt-row';
   row.innerHTML = `
     <span class="mono" style="font-size:0.85rem;">x &equiv;</span>
-    <input type="number" class="form-control mono crt-a" placeholder="a" value="${a ?? ''}" style="max-width:100px;">
+    <input type="number" class="form-control mono crt-a" placeholder="a" value="${a ?? ''}" style="max-width:100px;" aria-label="Remainder a">
     <span class="mono" style="font-size:0.85rem;">(mod</span>
-    <input type="number" class="form-control mono crt-m" placeholder="m" value="${m ?? ''}" style="max-width:100px;">
+    <input type="number" class="form-control mono crt-m" placeholder="m" value="${m ?? ''}" style="max-width:100px;" aria-label="Modulus m">
     <span class="mono" style="font-size:0.85rem;">)</span>
-    <button type="button" class="btn btn-outline-ledger btn-sm crt-remove" title="Remove"><i class="bi bi-x-lg"></i></button>
+    <button type="button" class="btn btn-outline-ledger btn-sm crt-remove" title="Remove" aria-label="Remove this congruence"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
   `;
   row.querySelector('.crt-remove').addEventListener('click', () => {
     if (rows.children.length > 1) row.remove();
