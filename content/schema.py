@@ -4,7 +4,7 @@ Flask's |tojson filter (which escapes <, > and & safely), so there is no
 hand-written JSON and no HTML-entity leakage into structured data.
 """
 from .faqs import FAQS
-from .seo import TOOLS, PAGES, SITE_NAME
+from .seo import SITE_NAME
 
 
 def _org(base):
@@ -30,13 +30,14 @@ def _website(base, description):
     }
 
 
-def _breadcrumb(base, url, crumb):
+def _breadcrumb(base, url, crumb, parent=None):
+    items = [("Home", f"{base}/")]
+    if parent:
+        items.append((parent[0], f"{base}{parent[1]}"))
+    items.append((crumb, url))
     return {
         "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{base}/"},
-            {"@type": "ListItem", "position": 2, "name": crumb, "item": url},
-        ],
+        "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)],
     }
 
 
@@ -71,9 +72,17 @@ def build_jsonld(key, data, is_tool, base, url):
                     for q, a in faqs
                 ],
             })
+    elif data.get("kind") == "article":
+        graph.append({
+            "@type": "Article", "@id": f"{url}#article", "headline": data["h1"], "description": data["desc"],
+            "url": url, "mainEntityOfPage": url, "inLanguage": "en",
+            "datePublished": data["published"], "dateModified": data["updated"],
+            "image": f"{base}/static/img/og-default.png",
+            "author": {"@id": f"{base}/#organization"}, "publisher": {"@id": f"{base}/#organization"},
+        })
     else:
         graph.append({"@type": "WebPage", "@id": f"{url}#webpage", "url": url,
                       "name": data["title"], "description": data["desc"],
                       "isPartOf": {"@id": f"{base}/#website"}, "inLanguage": "en"})
-    graph.append(_breadcrumb(base, url, data["crumb"]))
+    graph.append(_breadcrumb(base, url, data["crumb"], data.get("parent")))
     return graph

@@ -21,7 +21,9 @@ def client():
 
 def paths():
     return ["/"] + ["/" + m["slug"] for m in MODULES if not m.get("gated")] + \
-           ["/about", "/contact", "/glossary", "/learning-path", "/editorial-policy", "/privacy-policy", "/terms-of-service", "/login", "/register"]
+           ["/predicate-logic-translator", "/guides", "/how-to-make-a-truth-table", "/how-to-simplify-boolean-expressions",
+            "/how-to-find-a-recurrence-relation", "/mathematical-induction-examples",
+            "/about", "/contact", "/glossary", "/learning-path", "/editorial-policy", "/privacy-policy", "/terms-of-service", "/login", "/register"]
 
 
 def get(client, p):

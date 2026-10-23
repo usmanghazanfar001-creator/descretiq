@@ -3,7 +3,8 @@ import os
 import database as db
 from routes.auth import login_required, current_user
 from content.glossary import GLOSSARY
-from content.seo import LASTMOD
+from content.seo import LASTMOD, EXTRA_TOOLS
+from content.articles import ARTICLES
 
 main_bp = Blueprint("main", __name__)
 
@@ -70,7 +71,7 @@ def home():
         "practice_problems": p_count,
         "glossary_terms": len(GLOSSARY),
     }
-    return render_template("home.html", modules=MODULES, stats=stats)
+    return render_template("home.html", modules=MODULES, stats=stats, guides=list(ARTICLES.items()))
 
 
 @main_bp.route("/history")
@@ -173,12 +174,17 @@ def sitemap():
         {"loc": base + "/", "changefreq": "weekly", "priority": "1.0"},
         {"loc": base + "/learning-path", "changefreq": "monthly", "priority": "0.7"},
         {"loc": base + "/glossary", "changefreq": "monthly", "priority": "0.7"},
+        {"loc": base + "/guides", "changefreq": "weekly", "priority": "0.8"},
         {"loc": base + "/about", "changefreq": "yearly", "priority": "0.4"},
         {"loc": base + "/contact", "changefreq": "yearly", "priority": "0.4"},
         {"loc": base + "/editorial-policy", "changefreq": "yearly", "priority": "0.4"},
         {"loc": base + "/privacy-policy", "changefreq": "yearly", "priority": "0.3"},
         {"loc": base + "/terms-of-service", "changefreq": "yearly", "priority": "0.3"},
     ]
+    for key in EXTRA_TOOLS:
+        urls.append({"loc": f"{base}/{key}", "changefreq": "monthly", "priority": "0.9"})
+    for key in ARTICLES:
+        urls.append({"loc": f"{base}/{key}", "changefreq": "monthly", "priority": "0.8"})
     # /login and /register are deliberately NOT listed: they are thin utility
     # screens with no publisher content. Quiz and practice are login-gated, so
     # a crawler cannot read them either.

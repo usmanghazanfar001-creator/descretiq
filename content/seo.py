@@ -5,7 +5,7 @@ H1, breadcrumb label, related-tool links and long-form guide sections.
 Titles are 50-60 characters and start with the page's main keyword;
 descriptions are 140-160 characters. tests/test_seo.py enforces both.
 """
-LASTMOD = "2026-10-17"          # bump when a page's content changes materially
+LASTMOD = "2026-10-21"          # bump when a page's content changes materially
 
 SITE_NAME = "Discretiq"
 
@@ -19,6 +19,7 @@ TOOLS = {
    crumb="Logic Calculator",
    related=[("predicate-logic", "Predicate logic calculator", "adds the quantifiers ∀ and ∃ to the connectives you practise here"),
             ("boolean-algebra", "Boolean algebra calculator", "writes the same expressions as sums of products and minimises them"),
+            ("how-to-make-a-truth-table", "How to make a truth table", "a step-by-step guide with worked examples"),
             ("proofs", "Proof techniques guide", "uses these equivalences inside direct, contrapositive and contradiction proofs"),
             ("logic-circuits", "Logic circuit calculator", "turns logical connectives into adders and gates")],
    sections=[dict(id="logic-vs-predicate", heading="Logic calculator or predicate logic calculator?", blocks=[
@@ -30,7 +31,8 @@ TOOLS = {
    h1="Predicate Logic Calculator: Quantifiers & Translation",
    desc="Free predicate logic calculator: evaluate ∀ and ∃ statements over a domain, test nested quantifiers, negate formulas and study English-to-logic translations.",
    crumb="Predicate Logic Calculator",
-   related=[("propositional-logic", "Logic calculator with truth tables", "covers the connectives without quantifiers"),
+   related=[("predicate-logic-translator", "English to predicate logic translator", "turns a sentence into a quantified formula"),
+            ("propositional-logic", "Logic calculator with truth tables", "covers the connectives without quantifiers"),
             ("relations", "Relations calculator", "a predicate with two variables defines a relation"),
             ("set-theory", "Set theory calculator", "quantifier domains are sets"),
             ("proofs", "Proof techniques guide", "quantified statements are what proofs establish")],
@@ -48,7 +50,7 @@ TOOLS = {
         ["Every student has a mentor", "∀s ∃m Mentors(m, s)"],
         ["Exactly one prime is even", "∃!x (Prime(x) ∧ Even(x))"]]),
      ("p", "Open the **Translation Examples** tab for more, then check a formula of your own in the **Quantifier Evaluator**. For example, with domain `1..10` and predicate `x % 2 == 0`, ∃ is true and ∀ is false."),
-     ("p", "This page is the **predicate logic calculator**. For truth tables of statements without quantifiers, use the [logic calculator](/propositional-logic)."),
+     ("p", "To translate your own sentence automatically, try the [predicate logic translator](/predicate-logic-translator). This page is the **predicate logic calculator**; for truth tables of statements without quantifiers, use the [logic calculator](/propositional-logic)."),
    ])]),
  "set-theory": dict(
    title="Set Theory Calculator – Union, Intersection & Venn Ops",
@@ -109,7 +111,8 @@ TOOLS = {
    h1="Proof Techniques: Induction, Contradiction & Contrapositive",
    desc="Free guide to proof techniques with worked examples: direct proof, contrapositive, contradiction and mathematical induction. Learn the method step by step.",
    crumb="Proof Techniques",
-   related=[("propositional-logic", "Logic calculator", "checks the equivalences used in contrapositive proofs"),
+   related=[("mathematical-induction-examples", "Mathematical induction examples", "worked proofs for sums, inequalities and divisibility"),
+            ("propositional-logic", "Logic calculator", "checks the equivalences used in contrapositive proofs"),
             ("number-theory", "Number theory calculator", "a rich source of induction and contradiction proofs"),
             ("recurrence-relations", "Recurrence relation solver", "closed forms are verified by induction"),
             ("algorithms-complexity", "Big-O calculator", "algorithm correctness is proved by induction")]),
@@ -152,7 +155,8 @@ TOOLS = {
    h1="Boolean Algebra Calculator: Simplify Expressions & Truth Tables",
    desc="Free boolean algebra calculator and expression simplifier: get truth tables, minterms, canonical SOP/POS and minimal form. Step-by-step, instant results.",
    crumb="Boolean Algebra Calculator",
-   related=[("logic-circuits", "Logic circuit calculator (adders and multiplexers)", "implements simplified expressions as gates"),
+   related=[("how-to-simplify-boolean-expressions", "How to simplify Boolean expressions", "laws, K-maps and worked examples"),
+            ("logic-circuits", "Logic circuit calculator (adders and multiplexers)", "implements simplified expressions as gates"),
             ("propositional-logic", "Logic calculator for propositional logic", "checks tautologies and equivalence of statements"),
             ("automata", "DFA and NFA simulator", "state machines are built from Boolean logic"),
             ("coding-theory", "Hamming code calculator", "parity bits are XOR operations")],
@@ -184,7 +188,8 @@ TOOLS = {
    h1="Recurrence Relation Calculator: Solve & Find the Closed Form",
    desc="Free recurrence relation calculator: solve first and second order recurrences with characteristic equations, plus a guide on how to find a recurrence relation.",
    crumb="Recurrence Relation Calculator",
-   related=[("counting", "Permutations and combinations calculator", "many counting problems produce recurrences"),
+   related=[("how-to-find-a-recurrence-relation", "How to find a recurrence relation (5 methods)", "the full guide with five worked methods"),
+            ("counting", "Permutations and combinations calculator", "many counting problems produce recurrences"),
             ("algorithms-complexity", "Big-O calculator", "recursive algorithms are analysed with recurrences"),
             ("proofs", "Proof techniques guide", "closed forms are verified by induction")],
    sections=[dict(id="how-to-find-recurrence", heading="How to find a recurrence relation", blocks=[
@@ -202,6 +207,7 @@ TOOLS = {
      ("h3", "Example 3: regions made by n lines"),
      ("p", "When n lines are drawn in general position, the n-th line crosses the previous n − 1 lines and so cuts n of the existing regions in two. That gives `r(n) = r(n−1) + n` with `r(0) = 1`, so the regions number 1, 2, 4, 7, 11, and the closed form is 1 + n(n + 1)/2."),
      ("h3", "Solving what you found"),
+     ("p", "For five different ways to find a recurrence, with more worked examples, read the [full guide to finding a recurrence relation](/how-to-find-a-recurrence-relation)."),
      ("p", "If your recurrence has the form a_n = r·a_(n−1) + d, or a_n = c₁·a_(n−1) + c₂·a_(n−2), enter the coefficients and starting values in the calculator above to get the closed form with the algebra shown."),
    ])]),
  "probability": dict(
@@ -250,8 +256,26 @@ TOOLS = {
             ("boolean-algebra", "Boolean algebra calculator", "parity is an XOR expression")]),
 }
 
+# ---- Tool pages that are not numbered modules in the sidebar ----------------------------------------------
+EXTRA_TOOLS = {
+ "predicate-logic-translator": dict(
+   title="Predicate Logic Translator – English to Logic Converter",
+   h1="Predicate Logic Translator: English to Logic Converter",
+   desc="Free predicate logic translator: type an English sentence and get its ∀ and ∃ formula, the predicates, a plain-English reading and the steps. Try it now.",
+   crumb="Predicate Logic Translator",
+   related=[("predicate-logic", "Predicate logic calculator", "evaluates quantified statements over a finite domain"),
+            ("propositional-logic", "Logic calculator with truth tables", "for statements without quantifiers"),
+            ("how-to-make-a-truth-table", "How to make a truth table", "the step-by-step method behind propositional logic"),
+            ("set-theory", "Set theory calculator", "quantifier domains are sets")]),
+}
+
 # ---- Other indexable pages ---------------------------------------------------
 PAGES = {
+ "guides": dict(
+   title="Discrete Math Guides – Truth Tables, Induction & More",
+   h1="Discrete mathematics guides",
+   desc="Step-by-step discrete mathematics guides with worked examples: truth tables, Boolean simplification, recurrence relations and induction, plus a free translator.",
+   crumb="Guides"),
  "home": dict(
    title="Discrete Mathematics Calculators – Free, Step-by-Step",
    h1="Free Discrete Mathematics Calculators with Step-by-Step Solutions",
@@ -294,11 +318,21 @@ PAGES = {
    crumb="Terms of Service"),
 }
 
+from .articles import ARTICLES   # noqa: E402  (long-form guides)
+for _k, _v in ARTICLES.items():
+    _v.setdefault("parent", ("Guides", "/guides"))
+
+
 def page_for(path):
-    """Return (key, data, is_tool) for a request path, or (None, None, False)."""
+    """Return (key, data, is_tool) for a request path, or (None, None, False).
+    is_tool is True for pages that carry a calculator (WebApplication schema + FAQ)."""
     key = path.strip("/") or "home"
     if key in TOOLS:
         return key, TOOLS[key], True
+    if key in EXTRA_TOOLS:
+        return key, EXTRA_TOOLS[key], True
+    if key in ARTICLES:
+        return key, ARTICLES[key], False
     if key in PAGES:
         return key, PAGES[key], False
     return None, None, False

@@ -15,7 +15,7 @@ import hashlib
 import json
 from functools import lru_cache
 from urllib.parse import urlsplit
-from flask import Flask, request, jsonify, redirect, url_for, flash, render_template
+from flask import Flask, Response, request, jsonify, redirect, url_for, flash, render_template
 from markupsafe import Markup, escape
 from flask_wtf import CSRFProtect
 from flask_wtf.csrf import CSRFError
@@ -56,6 +56,7 @@ from routes.admin import admin_bp
 from routes.export import export_bp
 from routes.auth import auth_bp
 from routes.pages import pages_bp
+from routes.translator import translator_bp
 from content import GUIDES
 from content.seo import page_for
 from content.faqs import FAQS
@@ -64,10 +65,17 @@ from content.schema import build_jsonld
 
 # Shown on the Contact, Privacy and Terms pages. The old fallback was a
 # placeholder address on example.com, which looks like an unfinished site to a
-# reviewer and means real users cannot reach you. Set CONTACT_EMAIL in the
+# reviewer and means real users cannot reach you. The built-in default below is the real address;
+# set CONTACT_EMAIL in the
 # environment; a warning is logged at startup if it is missing.
 _CONTACT_RAW = os.environ.get("CONTACT_EMAIL", "").strip()
-CONTACT_EMAIL = _CONTACT_RAW or "SET-CONTACT_EMAIL@your-domain"
+DEFAULT_CONTACT_EMAIL = "usmanghazanfar001@gmail.com"
+CONTACT_EMAIL = _CONTACT_RAW or DEFAULT_CONTACT_EMAIL
+
+
+# IndexNow ownership key. It is public by design (search engines fetch https://<host>/<key>.txt to confirm you
+# own the site), so it is fine to keep in the repo. Override with the INDEXNOW_KEY environment variable.
+INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "").strip() or "3aea8a899d7e2de0069a7056cb0af806"
 
 
 def create_app():
@@ -230,6 +238,8 @@ def create_app():
         resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         return resp
 
+    app.add_url_rule("/" + INDEXNOW_KEY + ".txt", "indexnow_key",
+                     lambda: Response(INDEXNOW_KEY, mimetype="text/plain"))
     app.register_blueprint(main_bp)
     app.register_blueprint(logic_bp)
     app.register_blueprint(sets_bp)
@@ -255,6 +265,7 @@ def create_app():
     app.register_blueprint(export_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(pages_bp)
+    app.register_blueprint(translator_bp)
 
     @app.template_filter("inline_md")
     def inline_md(text):
@@ -266,6 +277,12 @@ def create_app():
         # internal links only: [text](/path)
         out = re.sub(r"\[([^\]]+)\]\((/[a-z0-9/_-]*)\)", r'<a href="\2">\1</a>', out)
         return Markup(out)
+
+    @app.template_filter("longdate")
+    def longdate(iso):
+        from datetime import date
+        d = date.fromisoformat(str(iso))
+        return f"{d.day} {d.strftime('%B %Y')}"
 
     @app.errorhandler(404)
     def not_found(e):
@@ -312,9 +329,8 @@ def create_app():
             "jsonld": {"@context": "https://schema.org", "@graph": graph},
         }
 
-    if not _CONTACT_RAW or _CONTACT_RAW.endswith("example.com"):
-        app.logger.warning("CONTACT_EMAIL is not set to a real address; the Contact page, "
-                           "Privacy Policy and Terms will show a placeholder.")
+    if _CONTACT_RAW.endswith("example.com"):
+        app.logger.warning("CONTACT_EMAIL is a placeholder address; the Contact page, Privacy Policy and Terms will show it.")
     return app
 
 

@@ -235,7 +235,14 @@ async function exportResultPDF(elementId, title){
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({title: title || 'Result', lines})
   });
-  if (!res.ok) { flashToast('PDF export unavailable on this server.', true); return; }
+  if (!res.ok) {
+    // Say what actually went wrong: PDF export needs a (free) account, which is a 401 from the server.
+    let msg = 'PDF export failed. Please try again.';
+    if (res.status === 401) msg = 'Please log in (it is free) to export PDFs.';
+    else if (res.status === 400) msg = 'Your session expired. Please refresh the page and try again.';
+    flashToast(msg, true);
+    return;
+  }
   const blob = await res.blob();
   const url = window.URL.createObjectURL(blob);
   const a = document.createElement('a');

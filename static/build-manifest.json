@@ -1,13 +1,14 @@
 {
  "inputs": {
   "style.css": "ea519e69c91f57d0",
-  "main.js": "3decc47a6e88d95e",
+  "main.js": "bc54807593a105c5",
   "tools/package.json": "a9699c7aa792ab5e",
   "icons": [
    "bi-arrow-counterclockwise",
    "bi-arrow-left",
    "bi-arrow-left-right",
    "bi-arrow-repeat",
+   "bi-arrow-right-circle",
    "bi-book",
    "bi-box-arrow-right",
    "bi-braces",
@@ -35,6 +36,7 @@
    "bi-house",
    "bi-infinity",
    "bi-intersect",
+   "bi-journal-text",
    "bi-lightbulb",
    "bi-list",
    "bi-lock",
@@ -64,6 +66,7 @@
    "bi-sun",
    "bi-table",
    "bi-toggle2-on",
+   "bi-translate",
    "bi-trash",
    "bi-trophy",
    "bi-unlock",
@@ -76,6 +79,6 @@
   "space-grotesk-latin": "space-grotesk-latin.ebd08444.woff2",
   "jetbrains-mono-latin": "jetbrains-mono-latin.26081238.woff2",
   "jetbrains-mono-greek": "jetbrains-mono-greek.bb142018.woff2",
-  "bootstrap-icons": "bootstrap-icons.72381993.woff2"
+  "bootstrap-icons": "bootstrap-icons.bf469c85.woff2"
  }
 }

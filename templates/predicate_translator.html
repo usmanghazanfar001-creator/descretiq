@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+  <h1 style="font-size:1.7rem;">{{ seo.h1 }}</h1>
+  <p class="text-body-secondary" style="max-width:70ch;">
+    Type an English sentence and get its predicate logic formula, the predicates it uses, a plain-English reading and the
+    steps behind it. It understands a fixed set of common sentence patterns (listed below), and tells you plainly when a
+    sentence falls outside them instead of guessing.
+  </p>
+</div>
+
+<div class="card-ledger p-4 mb-3">
+  <form id="trForm" novalidate>
+    <label class="form-label" for="trInput">English sentence</label>
+    <div class="d-flex gap-2 flex-wrap">
+      <input type="text" class="form-control mono" id="trInput" maxlength="200" value="Every student has a mentor"
+             placeholder="e.g. All dogs are mammals" style="flex:1 1 280px;" autocomplete="off">
+      <button type="submit" class="btn btn-accent"><i class="bi bi-arrow-right-circle" aria-hidden="true"></i> Translate</button>
+    </div>
+    <div class="mt-2 d-flex gap-2 flex-wrap" role="group" aria-label="Example sentences">
+      {% for c in chips %}<button type="button" class="btn btn-outline-ledger btn-sm tr-chip" data-sentence="{{ c }}">{{ c }}</button>{% endfor %}
+    </div>
+  </form>
+  <div class="result-panel" id="trResult" aria-live="polite"></div>
+</div>
+
+<section class="card-ledger p-4 mt-4 prose" id="patterns">
+  <h2>Sentence patterns the translator understands</h2>
+  <p>A, B and V stand for the words in your sentence. Plural and singular forms both work (“dogs” and “dog”), and a property
+  can be joined to another with a single “and” or “or”.</p>
+  <div class="table-responsive">
+    <table class="table-ledger">
+      <thead><tr><th scope="col">Pattern</th><th scope="col">Example</th><th scope="col">Formula shape</th></tr></thead>
+      <tbody>{% for name, ex, form in patterns %}<tr><td>{{ name }}</td><td>{{ ex }}</td><td>{{ form }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card-ledger p-4 mt-4 prose" id="worked-examples">
+  <h2>Worked translations</h2>
+  <p>Each result below comes from the translator itself, so what you read here is exactly what the tool produces.</p>
+  {% for sentence, r in examples %}
+  <div class="sg-example">
+    <h3 style="font-size:1rem;">“{{ sentence }}”</h3>
+    <p class="mono" style="font-size:1.05rem; margin-bottom:.3rem;">{{ r.formula }}</p>
+    <p style="margin-bottom:.3rem;"><strong>Reading:</strong> {{ r.reading }}</p>
+    <p style="margin-bottom:0;"><strong>Predicates:</strong> {% for p in r.predicates %}<code>{{ p.symbol }}</code> means “{{ p.meaning }}”{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="card-ledger p-4 mt-4 prose" id="how-it-works">
+  <h2>How an English sentence becomes predicate logic</h2>
+  <p>Predicate logic describes a <strong>domain</strong> (the things you are talking about) with <strong>predicates</strong> such as
+  <code>Dog(x)</code> and <strong>quantifiers</strong> that say how many members satisfy them. The translator reads the quantifier
+  word first, then the two groups of words, then the property.</p>
+  <h3 style="font-size:1.02rem;">Why ∀ goes with → and ∃ goes with ∧</h3>
+  <p>“All dogs are mammals” says <em>if</em> something is a dog, <em>then</em> it is a mammal: <code>∀x (Dog(x) → Mammal(x))</code>.
+  Writing ∧ instead would claim that <em>everything</em> is a dog and a mammal. “Some cats are black” says there is at least one thing
+  that is <em>both</em> a cat and black: <code>∃x (Cat(x) ∧ Black(x))</code>. Writing → instead would make the statement true as soon as
+  anything at all is not a cat.</p>
+  <h3 style="font-size:1.02rem;">The negated patterns</h3>
+  <p>“No A are B” becomes ∀ with a negated property, and it is equivalent to saying there is no A that is B. “Not all A are B” puts a
+  negation in front of the whole universal statement, which is equivalent to “some A is not B”. The translator shows these equivalent
+  forms with each answer, and they are checked against every small model in this site’s test suite.</p>
+  <h3 style="font-size:1.02rem;">Two quantifiers: order matters</h3>
+  <p>In “Every student has a mentor” each student may have a different mentor: <code>∀x ∃y</code>. Swapping the order to
+  <code>∃y ∀x</code> would say one single mentor serves every student, which is a different claim.</p>
+  <h3 style="font-size:1.02rem;">What it cannot do</h3>
+  <p>The translator is rule based, not a general language model. It does not handle relative clauses (“students who passed”), more than
+  two quantifiers, pronouns, or sentences about specific named individuals. When it cannot translate a sentence faithfully it says so.
+  Predicate names are conventions: <code>Mentor(y)</code> or <code>IsMentor(y)</code> are equally valid choices.</p>
+  <p>To evaluate a formula over a finite domain, use the <a href="/predicate-logic">predicate logic calculator</a>. For statements without
+  quantifiers, use the <a href="/propositional-logic">logic calculator</a> and its truth tables.</p>
+</section>
+
+{% include '_faq.html' %}
+{% include '_related.html' %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function runTranslate() {
+  const panel = document.getElementById('trResult');
+  const sentence = document.getElementById('trInput').value;
+  panel.innerHTML = '<span class="text-body-secondary">Translating...</span>';
+  const {status, data} = await postJSON('/api/predicate/translate', {sentence: sentence, username: getUsername()});
+  if (status !== 200) {
+    let h = `<div class="text-danger">${esc(data.error || 'Could not translate that sentence.')}</div>`;
+    if (data.supported) {
+      h += '<p class="mt-2 mb-1"><strong>Try one of these forms:</strong></p><ul>' +
+        data.supported.map((p) => `<li>${esc(p.pattern)}: <em>${esc(p.example)}</em></li>`).join('') + '</ul>';
+    }
+    panel.innerHTML = h; return;
+  }
+  const r = data.result;
+  panel.innerHTML = `<div id="trContent">
+    <div class="result-title">Predicate logic</div>
+    <p class="mono" style="font-size:1.25rem;">${esc(r.formula)}</p>
+    <p class="text-body-secondary mono" style="font-size:.85rem;">ASCII: ${esc(r.ascii)}</p>
+    <p><strong>Reading:</strong> ${esc(r.reading)}</p>
+    <p class="mb-1"><strong>Predicates</strong></p>
+    <ul>${r.predicates.map((p) => `<li><span class="mono">${esc(p.symbol)}</span>: ${esc(p.meaning)}</li>`).join('')}</ul>
+    <p class="mb-1"><strong>Why</strong></p>
+    <ol>${r.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+    ${r.equivalents.length ? '<p class="mb-1"><strong>Equivalent forms</strong></p><ul>' + r.equivalents.map((e) => `<li>${esc(e.label)}: <span class="mono">${esc(e.formula)}</span></li>`).join('') + '</ul>' : ''}
+  </div>`;
+  panel.insertAdjacentHTML('beforeend', resultToolbarHTML('trContent', 'Predicate Logic Translation'));
+}
+document.getElementById('trForm').addEventListener('submit', (e) => { e.preventDefault(); runTranslate(); });
+document.querySelectorAll('.tr-chip').forEach((b) => b.addEventListener('click', () => {
+  document.getElementById('trInput').value = b.dataset.sentence; runTranslate();
+}));
+// app.min.js is deferred, so its helpers (postJSON, getUsername) exist from DOMContentLoaded onward, not while this inline script runs.
+document.addEventListener('DOMContentLoaded', runTranslate);
+</script>
+{% endblock %}

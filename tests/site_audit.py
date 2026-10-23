@@ -57,7 +57,9 @@ sm = c.get("/sitemap.xml").get_data(as_text=True)
 check("/login" not in sm and "/register" not in sm and "/quiz" not in sm and "/practice" not in sm, "sitemap lists utility/gated URLs")
 for p in ["/about", "/contact", "/glossary", "/learning-path", "/editorial-policy"]:
     check(p in sm, f"sitemap missing {p}")
-check(sm.count("<url>") == 8 + sum(1 for m in MODULES if not m.get("gated")), "sitemap URL count")
+from content.seo import EXTRA_TOOLS
+from content.articles import ARTICLES
+check(sm.count("<url>") == 9 + sum(1 for m in MODULES if not m.get("gated")) + len(EXTRA_TOOLS) + len(ARTICLES), "sitemap URL count")
 check("Mediapartners-Google" in c.get("/robots.txt").get_data(as_text=True), "robots: AdSense crawler rule")
 check(c.get("/ads.txt").get_data(as_text=True).strip() == "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0", "ads.txt format")
 

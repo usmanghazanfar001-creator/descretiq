@@ -49,3 +49,7 @@ To change a title/description/FAQ, edit the data file; the page and its schema u
 - The predicate page offers a translation *guide and examples*, not an automatic English→logic translator, and its copy says so.
 - Compression is handled by Vercel's CDN; I did not add Flask-Compress. Verify with the curl command above.
 - Rankings cannot be guaranteed; page-3 positions usually also need links and time.
+
+## Update: growth work
+See `GROWTH_PLAN.md` (diagnosing the traffic drop, off-site plan, outreach drafts). New pages: `/predicate-logic-translator`, `/guides` and four guides.
+Run `python scripts/indexnow.py` after each deploy to notify Bing.

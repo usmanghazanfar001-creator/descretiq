@@ -262,3 +262,20 @@ FAQS["recurrence-relations"] += [
      "A recurrence defines each term from earlier terms and needs initial conditions. A closed form gives a_n directly as a "
      "formula in n, so you can compute any term without calculating all the earlier ones."),
 ]
+
+FAQS["predicate-logic-translator"] = [
+    ("How do you translate an English sentence into predicate logic?",
+     "Fix the domain, name a predicate for each group or property, choose ∀ for words like “all” and “every” or ∃ for “some” and "
+     "“there is”, then join the predicates with → under ∀ and with ∧ under ∃. The translator applies these rules to the sentence you type."),
+    ("Why does “all” use → but “some” use ∧?",
+     "“All dogs are mammals” means if something is a dog then it is a mammal, so ∀x (Dog(x) → Mammal(x)). Using ∧ would claim "
+     "everything is a dog. “Some cats are black” needs one thing that is both, so ∃x (Cat(x) ∧ Black(x)). Using → would be true "
+     "whenever anything is not a cat."),
+    ("Which sentences can the translator handle?",
+     "Statements of the forms “All A are B”, “Some A are B”, “No A are B”, “Not all A are B”, “Exactly one A is B”, “There is an A that "
+     "is B”, two-quantifier sentences such as “Every student has a mentor”, and simple verb statements such as “Every dog barks”. "
+     "Anything else is reported as unsupported instead of being guessed."),
+    ("Is the translation unique?",
+     "No. Predicate names are conventions, and many formulas are logically equivalent. For example, “No A are B” can be written "
+     "∀x (A(x) → ¬B(x)) or ¬∃x (A(x) ∧ B(x)). The translator shows the common equivalent form alongside its answer."),
+]

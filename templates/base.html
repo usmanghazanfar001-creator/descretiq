@@ -19,11 +19,20 @@
   (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = dmcGranted ? 0 : 1;
 </script>
 {% if config.get('GA_MEASUREMENT_ID') %}
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ config['GA_MEASUREMENT_ID'] }}"></script>
+<!-- Google tag (gtag.js). Events queue in dataLayer straight away; the ~177 KB library itself is fetched after the
+     page has finished loading and the browser is idle, so it no longer competes with first paint. -->
 <script>
   gtag('js', new Date());
   gtag('config', '{{ config["GA_MEASUREMENT_ID"] }}');
+  (function () {
+    function load() {
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id={{ config["GA_MEASUREMENT_ID"] }}';
+      document.head.appendChild(s);
+    }
+    function schedule() { if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 }); else setTimeout(load, 2500); }
+    if (document.readyState === 'complete') schedule(); else window.addEventListener('load', schedule);
+  })();
 </script>
 {% endif %}
 <meta charset="UTF-8">
@@ -81,6 +90,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/app.min.css') }}">
 <script defer src="{{ url_for('static', filename='js/app.min.js') }}"></script>
 {% if config.get('ADSENSE_PUBLISHER_ID') and not dmc_utility %}
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config['ADSENSE_PUBLISHER_ID'] }}" crossorigin="anonymous"></script>
 {% endif %}
 {% block extra_head %}{% endblock %}
@@ -119,6 +129,9 @@
     </a>
     <a class="side-link {% if request.path == '/glossary' %}active{% endif %}" href="{{ url_for('pages.glossary') }}">
       <i class="bi bi-book" aria-hidden="true"></i> Glossary
+    </a>
+    <a class="side-link {% if request.path == '/guides' %}active{% endif %}" href="{{ url_for('pages.guides') }}">
+      <i class="bi bi-journal-text" aria-hidden="true"></i> Guides
     </a>
   </nav>
 
@@ -168,6 +181,8 @@
         &middot; <a href="{{ url_for('pages.editorial_policy') }}">Editorial Policy</a>
         &middot; <a href="{{ url_for('pages.learning_path') }}">Learning Path</a>
         &middot; <a href="{{ url_for('pages.glossary') }}">Glossary</a>
+        &middot; <a href="{{ url_for('pages.guides') }}">Guides</a>
+        &middot; <a href="/predicate-logic-translator">Predicate Logic Translator</a>
       </div>
       <nav class="footer-tools mt-2" aria-label="All calculators">
         {% for m in nav_modules if not m.gated %}<a href="/{{ m.slug }}">{{ m.title }}</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}

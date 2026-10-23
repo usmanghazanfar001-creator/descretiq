@@ -10,6 +10,8 @@ a working contact route, and an explanation of how the content is produced.
 import re
 from flask import Blueprint, render_template
 from content.glossary import GLOSSARY
+from content.articles import ARTICLES
+from content.seo import EXTRA_TOOLS
 
 pages_bp = Blueprint("pages", __name__)
 
@@ -64,3 +66,19 @@ def learning_path():
     by_slug = {m["slug"]: m for m in MODULES}
     stages = [{**s, "modules": [by_slug[x] for x in s["slugs"]]} for s in LEARNING_PATH]
     return render_template("learning_path.html", stages=stages)
+
+
+@pages_bp.route("/guides")
+def guides():
+    return render_template("guides.html", articles=list(ARTICLES.items()), tools=list(EXTRA_TOOLS.items()))
+
+
+def _article_view(slug):
+    def view():
+        return render_template("article.html", article=ARTICLES[slug])
+    view.__name__ = "article_" + slug.replace("-", "_")
+    return view
+
+
+for _slug in ARTICLES:
+    pages_bp.add_url_rule("/" + _slug, endpoint="article_" + _slug.replace("-", "_"), view_func=_article_view(_slug))

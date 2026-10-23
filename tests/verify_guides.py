@@ -154,6 +154,64 @@ tt = bo_eng.truth_table("(A AND B) OR (NOT A AND NOT B)")
 check(tt["minterms"] == [0, 3] and bo_eng.quine_mccluskey(tt["minterms"], 2, tt["variables"])[0] == "A'.B' + A.B", "boolean example matches the site's engine")
 check(all(((a_ == b_) == (a_*2 + b_ in (0, 3))) for a_ in Z for b_ in Z), "XNOR minterms")
 
+# --- Long-form guides (content/articles.py): every table cell and number is recomputed
+from content.articles import ARTICLES
+TF = lambda b: "T" if b else "F"
+def table(slug, sec_id):
+    sec = next(x for x in ARTICLES[slug]["sections"] if x["id"] == sec_id)
+    return next(b for b in sec["blocks"] if b[0] == "table")
+# truth tables
+rows = [(p_, q_) for p_ in (True, False) for q_ in (True, False)]
+check(table("how-to-make-a-truth-table", "connectives")[2] == [[TF(p_), TF(q_), TF(p_ and q_), TF(p_ or q_), TF((not p_) or q_), TF(p_ == q_), TF(p_ != q_)] for p_, q_ in rows], "article: connective table")
+check(table("how-to-make-a-truth-table", "example-1")[2] == [[TF(p_), TF(q_), TF(p_ or q_), TF(p_ and q_), TF(not (p_ and q_)), TF((p_ or q_) and not (p_ and q_))] for p_, q_ in rows], "article: example 1 table")
+rows3 = [(a_, b_, c_) for a_ in (True, False) for b_ in (True, False) for c_ in (True, False)]
+check(table("how-to-make-a-truth-table", "example-2")[2] == [[TF(a_), TF(b_), TF(c_), TF(b_ or c_), TF((not a_) or (b_ or c_))] for a_, b_, c_ in rows3], "article: example 2 table")
+check([r_[-1] for r_ in table("how-to-make-a-truth-table", "example-1")[2]] == [TF(p_ != q_) for p_, q_ in rows], "article: example 1 is XOR")
+check([i for i, (a_, b_, c_) in enumerate(rows3) if not ((not a_) or (b_ or c_))] == [3], "article: only the row T,F,F is false")
+check(all(((not p_) or q_) == ((not (p_ and (not q_)))) and ((not p_) or q_) == ((not p_) or q_) for p_, q_ in rows), "article: P->Q == not P or Q")
+# Boolean simplification
+B2 = [(a_, b_) for a_ in (0, 1) for b_ in (0, 1)]
+check(all(((a_ & b_) | (a_ & (1-b_)) | ((1-a_) & b_)) == (a_ | b_) for a_, b_ in B2), "article: AB+AB'+A'B = A+B")
+B3 = list(itertools.product((0, 1), repeat=3))
+check(all(((a_ & b_) | ((1-a_) & c_) | (b_ & c_)) == ((a_ & b_) | ((1-a_) & c_)) for a_, b_, c_ in B3), "article: consensus theorem")
+check(all((a_ | (b_ & c_)) == ((a_ | b_) & (a_ | c_)) for a_, b_, c_ in B3), "article: OR distributive law")
+mins = {0, 1, 3, 7}
+check(all(((a_ * 4 + b_ * 2 + c_) in mins) == bool(((1-a_) & (1-b_)) | (b_ & c_)) for a_, b_, c_ in B3), "article: K-map answer A'B' + BC")
+kmap = table("how-to-simplify-boolean-expressions", "kmap")
+gray = [(0, 0), (0, 1), (1, 1), (1, 0)]
+check(kmap[2] == [[str(a_)] + [str(int((a_ * 4 + b_ * 2 + c_) in mins)) for b_, c_ in gray] for a_ in (0, 1)], "article: K-map cells")
+check(kmap[1] == ["A \\ BC", "00", "01", "11", "10"], "article: K-map header (Gray code)")
+# recurrences
+def count_no00(n): return sum("00" not in "".join(t) for t in itertools.product("012", repeat=n))
+check([count_no00(n) for n in range(1, 6)] == [3, 8, 22, 60, 164], "article: ternary strings without 00")
+tern = [1, 3]
+for n in range(2, 6): tern.append(2*tern[-1] + 2*tern[-2])
+check(tern == [1, 3, 8, 22, 60, 164], "article: a(n) = 2a(n-1) + 2a(n-2)")
+def subsets_no_consec(n): return sum(all(not (m_ >> i & 1 and m_ >> (i+1) & 1) for i in range(n-1)) for m_ in range(2**n))
+check([subsets_no_consec(n) for n in range(0, 7)] == [1, 2, 3, 5, 8, 13, 21], "article: subsets with no consecutive integers")
+st = [1, 1, 2]
+for n in range(3, 8): st.append(st[-1] + st[-2] + st[-3])
+def stairs(n, memo={}):
+    if n < 0: return 0
+    if n == 0: return 1
+    return sum(stairs(n - k) for k in (1, 2, 3))
+check(st[:7] == [1, 1, 2, 4, 7, 13, 24] and all(stairs(n) == st[n] for n in range(8)), "article: stair recurrence")
+bal = 1000.0; bals = []
+for n in range(2): bal = bal * 1.01 + 100; bals.append(round(bal, 2))
+check(bals == [1110.00, 1221.10], "article: interest recurrence")
+T = {1: 0}
+for n in (2, 4, 8): T[n] = 2*T[n//2] + n
+check(T == {1: 0, 2: 2, 4: 8, 8: 24} and all(T[n] == n * int(log2(n)) for n in (2, 4, 8)), "article: merge sort recurrence")
+# induction claims
+check(all(sum(2*i - 1 for i in range(1, n+1)) == n*n for n in range(1, 200)), "article: sum of odd numbers")
+check(all(2**n >= n*n for n in range(4, 300)) and 2**3 < 3**2 and 2**4 == 4**2, "article: 2^n >= n^2 from 4 (fails at 3)")
+check(all(k*k - 2*k - 1 >= 7 for k in range(4, 300)) and all(2*k*k - (k+1)**2 == k*k - 2*k - 1 for k in range(1, 50)), "article: inequality step")
+check(all((n**3 - n) % 6 == 0 for n in range(1, 500)), "article: 6 | n^3 - n")
+check(all((k+1)**3 - (k+1) == (k**3 - k) + 3*k*(k+1) for k in range(1, 100)), "article: divisibility step identity")
+fibs = [None, 1, 1]
+for n in range(3, 101): fibs.append(fibs[-1] + fibs[-2])
+check(all(fibs[n] < 2**n for n in range(1, 101)), "article: F(n) < 2^n")
+
 # --- schema
 from routes.main import MODULES
 calculators = {m["slug"] for m in MODULES if not m.get("gated")}

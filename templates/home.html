@@ -33,6 +33,28 @@
   {% endfor %}
 </div>
 
+<h2 class="mb-3" style="font-size:1.3rem;">Popular tools and guides</h2>
+<div class="row g-3 mb-5">
+  <div class="col-md-6 col-lg-4">
+    <a href="/predicate-logic-translator" class="module-card reveal">
+      <span class="stamp">Tool</span>
+      <div class="icon-badge"><i class="bi bi-translate" aria-hidden="true"></i></div>
+      <h3>Predicate Logic Translator</h3>
+      <p>Turn an English sentence into a &forall; / &exist; formula, with the predicates and the steps.</p>
+    </a>
+  </div>
+  {% for key, a in guides %}
+  <div class="col-md-6 col-lg-4">
+    <a href="/{{ key }}" class="module-card reveal">
+      <span class="stamp">Guide</span>
+      <div class="icon-badge"><i class="bi bi-journal-text" aria-hidden="true"></i></div>
+      <h3>{{ a.crumb }}</h3>
+      <p>{{ a.desc }}</p>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
 <div class="card-ledger p-4 mb-4 prose">
   <h2>What makes these discrete mathematics calculators different</h2>
   <p>Discrete mathematics is usually taught through methods: build a truth table, run the Euclidean algorithm, trace

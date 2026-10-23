@@ -10,7 +10,8 @@ import html, json, re, subprocess, sys, os
 import xml.etree.ElementTree as ET
 import pytest
 import app as A
-from content.seo import TOOLS, PAGES
+from content.seo import TOOLS, PAGES, EXTRA_TOOLS
+from content.articles import ARTICLES
 from content.faqs import FAQS
 
 BASE = "https://descretiq.online"
@@ -58,7 +59,7 @@ def types(h):
 
 # ---------------------------------------------------------------- every route
 def test_sitemap_covers_all_pages(paths):
-    expected = {"/"} | {"/" + k for k in list(TOOLS) + list(PAGES) if k != "home"}
+    expected = {"/"} | {"/" + k for k in list(TOOLS) + list(EXTRA_TOOLS) + list(ARTICLES) + list(PAGES) if k != "home"}
     assert set(paths) == expected
     assert len(paths) == len(set(paths))
 

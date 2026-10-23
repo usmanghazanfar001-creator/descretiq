@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 style="font-size:1.7rem;">{{ seo.h1 }}</h1>
+<div class="prose">
+  <p>Short, step-by-step guides for the questions students ask most often. Every worked example is checked by an automated test, and each
+  guide links to the free calculator that lets you confirm your own answers. Looking for a study order instead? See the
+  <a href="{{ url_for('pages.learning_path') }}">learning path</a>, or look a term up in the <a href="{{ url_for('pages.glossary') }}">glossary</a>.</p>
+
+  <h2>Tools</h2>
+  {% for key, t in tools %}
+  <div class="card-ledger p-3 mb-3">
+    <h3 style="font-size:1.05rem; margin-bottom:.3rem;"><a href="/{{ key }}">{{ t.h1 }}</a></h3>
+    <p style="margin-bottom:0;">{{ t.desc }}</p>
+  </div>
+  {% endfor %}
+
+  <h2>Step-by-step guides</h2>
+  {% for key, a in articles %}
+  <div class="card-ledger p-3 mb-3">
+    <h3 style="font-size:1.05rem; margin-bottom:.3rem;"><a href="/{{ key }}">{{ a.h1 }}</a></h3>
+    <p style="margin-bottom:0;">{{ a.desc }}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

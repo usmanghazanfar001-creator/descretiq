@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h1 style="font-size:1.7rem;">{{ seo.h1 }}</h1>
+  <p class="text-body-secondary" style="font-size:0.85rem;">Last updated <time datetime="{{ seo.updated }}">{{ seo.updated | longdate }}</time> &middot; Part of the <a href="{{ url_for('pages.guides') }}">Discretiq guides</a></p>
+  <div class="prose">
+    {% for para in seo.intro %}<p>{{ para | inline_md }}</p>{% endfor %}
+  </div>
+  {% include '_seo_sections.html' %}
+  {% if seo.cta %}
+  <div class="card-ledger p-4 mt-4">
+    <h2 style="font-size:1.15rem;">Try it yourself</h2>
+    <p style="margin-bottom:.6rem;">Work the examples above by hand first, then confirm your answers.</p>
+    <a class="btn btn-accent" href="/{{ seo.cta[0] }}">{{ seo.cta[1] }}</a>
+  </div>
+  {% endif %}
+  {% include '_related.html' %}
+</article>
+{% endblock %}
