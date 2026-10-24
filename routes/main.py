@@ -50,9 +50,9 @@ MODULES = [
     {"slug": "coding-theory", "title": "Coding Theory", "icon": "bi-shield-check",
      "desc": "Hamming distance, parity, Hamming(7,4) codes.", "num": "20"},
     {"slug": "quiz", "title": "Quiz", "icon": "bi-question-circle", "gated": True,
-     "desc": "Timed quizzes with scoring and leaderboard (free account).", "num": "21"},
+     "desc": "Timed quizzes with scoring and leaderboard.", "num": "21"},
     {"slug": "practice", "title": "Practice", "icon": "bi-pencil-square", "gated": True,
-     "desc": "Random problems with hints and solutions (free account).", "num": "22"},
+     "desc": "Random problems with hints and solutions.", "num": "22"},
 ]
 
 @main_bp.route("/")

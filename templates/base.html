@@ -90,8 +90,30 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/app.min.css') }}">
 <script defer src="{{ url_for('static', filename='js/app.min.js') }}"></script>
 {% if config.get('ADSENSE_PUBLISHER_ID') and not dmc_utility %}
+{% if config.get('ADSENSE_DEFER') %}
+{# Opt-in (ADSENSE_DEFER): the tag is injected later instead of sitting in the HTML. #}
+<script>
+(function () {
+  var done = false;
+  function load() {
+    if (done) return; done = true;
+    var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config['ADSENSE_PUBLISHER_ID'] }}';
+    document.head.appendChild(s);
+  }
+  {% if config.get('ADSENSE_DEFER') == 'interaction' %}
+  ['scroll', 'click', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, load, { once: true, passive: true }); });
+  setTimeout(load, 8000);
+  {% else %}
+  function later() { if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 }); else setTimeout(load, 2500); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+  {% endif %}
+})();
+</script>
+{% else %}
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config['ADSENSE_PUBLISHER_ID'] }}" crossorigin="anonymous"></script>
+{% endif %}
 {% endif %}
 {% block extra_head %}{% endblock %}
 </head>
@@ -116,7 +138,7 @@
     <div class="nav-section-label">Modules</div>
     {% for m in nav_modules %}
     <a class="side-link {% if request.path == '/' + m.slug %}active{% endif %}" href="/{{ m.slug }}">
-      <span class="num">{{ m.num }}</span> {{ m.title }}{% if m.gated %} <i class="bi bi-lock lock" role="img" aria-label="Free account required" title="Free account required"></i>{% endif %}
+      <span class="num">{{ m.num }}</span> {{ m.title }}{% if m.gated and not current_user %} <i class="bi bi-lock lock" role="img" aria-label="Free account required" title="Free account required"></i>{% endif %}
     </a>
     {% endfor %}
 

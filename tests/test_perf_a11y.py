@@ -181,3 +181,12 @@ def test_touch_targets_and_focus_styles():
     css = open(os.path.join(ROOT, "static/css/style.css"), encoding="utf-8").read()
     assert "min-height: 48px" in css and ":focus-visible" in css and "prefers-reduced-motion" in css
     assert not re.search(r"(?<!main)(?<!main):focus[^{]*\{\s*outline:\s*none", css), "no rule may remove the focus outline without a replacement"
+
+
+def test_sidebar_text_colours_keep_their_contrast():
+    """Regressions found by PageSpeed on desktop: the section label had opacity (3.6:1) and the dark-theme active
+    badge was white on light purple (3.0:1). Both only show on wide screens, where the sidebar is visible."""
+    css = open(os.path.join(ROOT, "static/css/style.css"), encoding="utf-8").read()
+    label = re.sub(r"/\*.*?\*/", "", re.search(r"\.nav-section-label\{([^}]*)\}", css).group(1), flags=re.S)
+    assert "opacity" not in label, "opacity lowers text contrast"
+    assert re.search(r'\[data-theme="dark"\] \.side-link\.active \.num\{ color: var\(--bg\)', css)

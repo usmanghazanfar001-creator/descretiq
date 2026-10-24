@@ -55,3 +55,36 @@ def test_analytics_loads_after_page_load_not_in_the_head():
     out = run_py("import app; print(app.app.test_client().get('/').get_data(as_text=True))",
                  ADSENSE_PUBLISHER_ID="pub-1234567890123456", CONTACT_EMAIL="a@b.co", DATABASE_URL=None)
     assert re.search(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-1234567890123456"', out)
+
+
+def test_lock_icon_only_shows_to_visitors_who_are_not_logged_in(monkeypatch):
+    """Regression: the padlock on Quiz/Practice was shown to logged-in users too."""
+    from types import SimpleNamespace
+    import routes.auth as auth
+    c = A.app.test_client()
+    anon = c.get("/", base_url=BASE, headers={"X-Forwarded-Proto": "https"}).get_data(as_text=True)
+    assert anon.count('aria-label="Free account required"') >= 4          # sidebar + home cards, Quiz and Practice
+    assert "Free account required." in anon
+
+    monkeypatch.setattr(auth, "current_user", lambda: SimpleNamespace(username="tester", id=1, is_admin=False))
+    logged_in = c.get("/", base_url=BASE, headers={"X-Forwarded-Proto": "https"}).get_data(as_text=True)
+    assert "bi-lock" not in logged_in and "Free account required" not in logged_in
+    assert ">Quiz" in logged_in and "Practice" in logged_in      # still listed, just unlocked
+    assert "tester" in logged_in
+
+
+def _home(**env):
+    return run_py("import app; print(app.app.test_client().get('/').get_data(as_text=True))",
+                  CONTACT_EMAIL="a@b.co", DATABASE_URL=None, ADSENSE_PUBLISHER_ID="pub-1234567890123456", **env)
+
+
+def test_adsense_deferral_is_off_by_default_and_opt_in():
+    default = _home(ADSENSE_DEFER=None)
+    assert re.search(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-1234567890123456"', default)
+    for mode in ("load", "interaction"):
+        out = _home(ADSENSE_DEFER=mode)
+        head = out.split("</head>")[0]
+        assert not re.search(r'<script[^>]*\bsrc="https://pagead2', head), "no parser-inserted ad tag when deferred"
+        assert "client=ca-pub-1234567890123456" in head and "createElement('script')" in head
+        assert ("addEventListener(ev, load" in head) == (mode == "interaction")
+    assert re.search(r'<script async src="https://pagead2', _home(ADSENSE_DEFER="bogus")), "unknown values must fall back to the normal tag"

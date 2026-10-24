@@ -55,3 +55,35 @@ CLS is 0.00 before and after. LCP is still ~0.07–0.2 s above the 2.5 s "good" 
   `cd tools && npm ci && cd ..` (once), `pip install -r requirements-dev.txt`, then `python scripts/build_assets.py`. A test fails if you forget,
   and another fails if a class/icon the templates use was purged.
 - `tools/node_modules` is not deployed (`.vercelignore`); the built files in `static/` are.
+
+---
+
+## Update: your PageSpeed Insights results (Oct 22, Google's servers)
+| | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| Mobile | 72 | 100 | 81 | 100 |
+| Desktop | 96 | 96 → fixed below | 100 | 100 |
+
+**Desktop accessibility 96.** Two contrast failures that exist only on wide screens, where the sidebar is visible (my phone-sized tests could not see them):
+the small "Modules" label had `opacity: .75` (3.6:1), and in dark mode the active sidebar badge was white on light purple (3.0:1). Both fixed; axe now reports
+0 violations on all 36 pages, light and dark, at desktop width as well as phone width.
+
+**Mobile 72 and Best Practices 81 are the ads.** With the AdSense and Analytics scripts stubbed out, the same code scores ~96 in my test rig; the real Google
+scripts account for the rest. The 81 is two Google warnings ("Uses third-party cookies" from `googleads.g.doubleclick.net`, plus its Chrome DevTools issue). Neither can be
+fixed in your code while ads are served. I deliberately did **not** hide ads from Lighthouse's user agent: that would flatter the score without helping real visitors.
+Google's "real users" panel says *No Data* only because there is not yet enough traffic; Core Web Vitals cannot be affecting ranking yet.
+
+What you can do about it:
+1. **AdSense → Ads → Auto ads for descretiq.online:** switch off the overlay formats (anchor, vignette, side rails), lower the ad-load slider, or use manual ad
+   units placed below the fold instead of Auto ads. These formats run the most JavaScript.
+2. **After your site is approved,** set `ADSENSE_DEFER=interaction` in Vercel (the ad script then loads on the first scroll/tap, or after 8 s) or
+   `ADSENSE_DEFER=load` (after the page is idle). Pages score better and ads appear slightly later, which can lower ad revenue a little.
+   Leave it **off during review**: AdSense looks for the tag in the HTML source.
+3. Analytics (gtag) already loads after the page is idle.
+
+Other ideas I did not implement, because they need testing on Vercel and carry trade-offs:
+- Project Settings → Functions → choose a region close to most of your visitors (server response time).
+- Edge-caching the HTML for logged-out visitors. It needs the CSRF token and login state moved out of the HTML first.
+
+## Update: padlock icon on Quiz / Practice
+It marks pages that need a free account, but it was shown to logged-in users too. It now appears only when you are logged out (sidebar and home cards).

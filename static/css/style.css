@@ -198,9 +198,8 @@ a:hover{ color: var(--accent-2); }
 .nav-section-label{
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--ink-soft);
+  color: var(--ink-soft);   /* no opacity: it dropped the contrast to 3.6:1 */
   padding: 1.1rem 0.6rem 0.4rem 0.6rem;
-  opacity: 0.75;
 }
 
 .side-link{
@@ -237,6 +236,7 @@ a:hover{ color: var(--accent-2); }
   background: linear-gradient(var(--accent), var(--mint));
 }
 .side-link.active .num{ background: var(--accent); color:#fff; }
+[data-theme="dark"] .side-link.active .num{ color: var(--bg); }   /* white on the lighter dark-theme accent was 3.0:1; this is 6.4:1 */
 
 .main-col{ flex:1; min-width:0; display:flex; flex-direction:column; }
 

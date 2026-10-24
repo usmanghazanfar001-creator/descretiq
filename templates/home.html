@@ -24,10 +24,10 @@
   {% for m in modules %}
   <div class="col-md-6 col-lg-4">
     <a href="/{{ m.slug }}" class="module-card reveal">
-      <span class="stamp">Module {{ m.num }}{% if m.gated %} <i class="bi bi-lock lock" role="img" aria-label="Free account required" title="Free account required"></i>{% endif %}</span>
+      <span class="stamp">Module {{ m.num }}{% if m.gated and not current_user %} <i class="bi bi-lock lock" role="img" aria-label="Free account required" title="Free account required"></i>{% endif %}</span>
       <div class="icon-badge"><i class="bi {{ m.icon }}" aria-hidden="true"></i></div>
       <h3>{{ m.title }}</h3>
-      <p>{{ m.desc }}</p>
+      <p>{{ m.desc }}{% if m.gated and not current_user %} Free account required.{% endif %}</p>
     </a>
   </div>
   {% endfor %}

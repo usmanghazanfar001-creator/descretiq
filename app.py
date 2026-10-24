@@ -90,6 +90,11 @@ def create_app():
     # setting can never produce an invalid script URL or an invalid ads.txt.
     _raw_pub = os.environ.get("ADSENSE_PUBLISHER_ID", "").strip()
     _pub = _raw_pub[3:] if _raw_pub.startswith("ca-") else _raw_pub
+    # Optional, OFF by default: "load" fetches adsbygoogle.js after the page has loaded and the browser is idle;
+    # "interaction" waits for the first scroll/tap/key press (or 8 s). Faster pages, slightly later ads. Do not
+    # enable during AdSense site review, which looks for the tag in the HTML source.
+    _defer = os.environ.get("ADSENSE_DEFER", "").strip().lower()
+    app.config["ADSENSE_DEFER"] = _defer if _defer in ("load", "interaction") else ""
     app.config["ADSENSE_ADS_TXT_ID"] = _pub                       # pub-...
     app.config["ADSENSE_PUBLISHER_ID"] = ("ca-" + _pub) if _pub else ""  # ca-pub-...
     app.config["GA_MEASUREMENT_ID"] = os.environ.get("GA_MEASUREMENT_ID", "")
