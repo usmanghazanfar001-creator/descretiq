@@ -1,18 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Counting &middot; Discrete Math Calculator{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 06</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Counting</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
 </div>
 
 <div class="row g-3">
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Factorial</h3>
+      <h2 style="font-size:1rem;">Factorial</h2>
       <form id="factForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="factN" value="5" min="0">
+        <input type="number" class="form-control mono" id="factN" value="5" min="0" aria-label="Factorial">
         <button class="btn btn-accent">n!</button>
       </form>
       <div class="result-panel" id="factResult"></div>
@@ -20,10 +19,10 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Permutation P(n, r)</h3>
+      <h2 style="font-size:1rem;">Permutation P(n, r)</h2>
       <form id="permForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="permN" value="5" placeholder="n">
-        <input type="number" class="form-control mono" id="permR" value="2" placeholder="r">
+        <input type="number" class="form-control mono" id="permN" value="5" placeholder="n" aria-label="Permutation P(n, r) – n">
+        <input type="number" class="form-control mono" id="permR" value="2" placeholder="r" aria-label="Permutation P(n, r) – r">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="permResult"></div>
@@ -31,10 +30,10 @@
   </div>
   <div class="col-md-6 col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Combination C(n, r)</h3>
+      <h2 style="font-size:1rem;">Combination C(n, r)</h2>
       <form id="combForm" class="d-flex gap-2 mt-2">
-        <input type="number" class="form-control mono" id="combN" value="5" placeholder="n">
-        <input type="number" class="form-control mono" id="combR" value="2" placeholder="r">
+        <input type="number" class="form-control mono" id="combN" value="5" placeholder="n" aria-label="Combination C(n, r) – n">
+        <input type="number" class="form-control mono" id="combR" value="2" placeholder="r" aria-label="Combination C(n, r) – r">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="combResult"></div>
@@ -43,10 +42,10 @@
 
   <div class="col-md-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Addition Rule (mutually exclusive tasks)</h3>
+      <h2 style="font-size:1rem;">Addition Rule (mutually exclusive tasks)</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">Enter comma-separated task sizes, e.g. 3,5,2</p>
       <form id="addForm" class="d-flex gap-2">
-        <input type="text" class="form-control mono" id="addTasks" value="3,5,2">
+        <input type="text" class="form-control mono" id="addTasks" value="3,5,2" aria-label="Addition Rule (mutually exclusive tasks)">
         <button class="btn btn-accent">Compute</button>
       </form>
       <div class="result-panel" id="addResult"></div>
@@ -54,10 +53,10 @@
   </div>
   <div class="col-md-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Product Rule (sequential tasks)</h3>
+      <h2 style="font-size:1rem;">Product Rule (sequential tasks)</h2>
       <p class="text-body-secondary" style="font-size:0.8rem;">Enter comma-separated task sizes, e.g. 3,5,2</p>
       <form id="prodForm" class="d-flex gap-2">
-        <input type="text" class="form-control mono" id="prodTasks" value="3,5,2">
+        <input type="text" class="form-control mono" id="prodTasks" value="3,5,2" aria-label="Product Rule (sequential tasks)">
         <button class="btn btn-accent">Compute</button>
       </form>
       <div class="result-panel" id="prodResult"></div>
@@ -66,16 +65,40 @@
 
   <div class="col-md-6">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;">Pigeonhole Principle Solver</h3>
+      <h2 style="font-size:1rem;">Pigeonhole Principle Solver</h2>
       <form id="pigeonForm" class="d-flex gap-2">
-        <input type="number" class="form-control mono" id="pigeons" value="13" placeholder="pigeons">
-        <input type="number" class="form-control mono" id="holes" value="12" placeholder="holes">
+        <input type="number" class="form-control mono" id="pigeons" value="13" placeholder="pigeons" aria-label="Pigeonhole Principle Solver – pigeons">
+        <input type="number" class="form-control mono" id="holes" value="12" placeholder="holes" aria-label="Pigeonhole Principle Solver – holes">
         <button class="btn btn-accent">Solve</button>
       </form>
       <div class="result-panel" id="pigeonResult"></div>
     </div>
   </div>
 </div>
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Permutations &amp; Combinations?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Combinatorics answers "how many ways can this happen?" using permutations (order matters), combinations (order doesn't), and rules like the pigeonhole principle, without listing every possibility by hand.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Choose factorial, permutation, or combination, enter n (and r where relevant), and get the result with the formula substitution shown step by step &mdash; not just the final number.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Factorial (n!)</strong>: the number of ways to arrange n distinct items in order, n &times; (n-1) &times; ... &times; 1.</li>
+        <li><strong>Permutation P(n,r)</strong>: the number of ordered arrangements of r items chosen from n, = n! / (n-r)!.</li>
+        <li><strong>Combination C(n,r)</strong>: the number of unordered selections of r items from n, = n! / (r!(n-r)!).</li>
+        <li><strong>Addition rule</strong>: if tasks are mutually exclusive, add the number of ways to do each.</li>
+        <li><strong>Product rule</strong>: if tasks are independent and sequential, multiply the number of ways to do each.</li>
+        <li><strong>Pigeonhole principle</strong>: if more than n items are placed into n boxes, at least one box holds more than one item.</li>
+  </ul>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">How many ways can you choose a 3-person committee from 5 people, where order doesn't matter? That's C(5,3) = 5!/(3!&times;2!) = (5&times;4)/(2&times;1) = 10. If instead you needed to assign 3 distinct roles (president, secretary, treasurer) to 3 of the 5 people, order matters, so it becomes P(5,3) = 5&times;4&times;3 = 60.</p>
+</div>
+{% include '_seo_sections.html' %}
+{% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}
@@ -92,15 +115,15 @@ async function handleSimple(formId, url, buildBody, resultId, formatFn){
 
 handleSimple('factForm', '/api/counting/factorial',
   () => ({n: document.getElementById('factN').value}),
-  'factResult', (d) => `<span class="mono">Result = ${d.result}</span>`);
+  'factResult', (d) => `<span class="mono">Result = ${d.result.result}</span>${stepsHTML(d.result.steps)}`);
 
 handleSimple('permForm', '/api/counting/permutation',
   () => ({n: document.getElementById('permN').value, r: document.getElementById('permR').value}),
-  'permResult', (d) => `<span class="mono">${d.formula}</span>`);
+  'permResult', (d) => `<span class="mono">${d.result.formula}</span>${stepsHTML(d.result.steps)}`);
 
 handleSimple('combForm', '/api/counting/combination',
   () => ({n: document.getElementById('combN').value, r: document.getElementById('combR').value}),
-  'combResult', (d) => `<span class="mono">${d.formula}</span>`);
+  'combResult', (d) => `<span class="mono">${d.result.formula}</span>${stepsHTML(d.result.steps)}`);
 
 handleSimple('addForm', '/api/counting/addition-rule',
   () => ({tasks: document.getElementById('addTasks').value.split(',').map(s=>s.trim())}),

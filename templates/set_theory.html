@@ -1,10 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Set Theory &middot; Discrete Math Calculator{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 03</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Set Theory</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">Enter two sets, e.g. <code class="mono">{1,2,3}</code> and <code class="mono">{2,3,4}</code>. Universal set is optional.</p>
 </div>
 
@@ -12,19 +11,19 @@
   <form id="setsForm">
     <div class="row g-2">
       <div class="col-md-4">
-        <label class="form-label">Set A</label>
+        <label class="form-label" for="setA">Set A</label>
         <input type="text" class="form-control mono" id="setA" value="{1,2,3,4}" required>
       </div>
       <div class="col-md-4">
-        <label class="form-label">Set B</label>
+        <label class="form-label" for="setB">Set B</label>
         <input type="text" class="form-control mono" id="setB" value="{3,4,5,6}" required>
       </div>
       <div class="col-md-4">
-        <label class="form-label">Universal Set (optional)</label>
+        <label class="form-label" for="setU">Universal Set (optional)</label>
         <input type="text" class="form-control mono" id="setU" placeholder="{1,2,...,10}">
       </div>
     </div>
-    <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play"></i> Compute All Operations</button>
+    <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play" aria-hidden="true"></i> Compute All Operations</button>
     <button type="button" class="btn btn-outline-ledger mt-3" onclick="resetForm('setsForm','setsResult'); document.getElementById('vennContainer').innerHTML='';">Reset</button>
   </form>
 </div>
@@ -41,6 +40,30 @@
   </div>
 </div>
 
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Set Theory?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Set theory studies collections of distinct objects (sets) and the operations &mdash; union, intersection, difference, complement &mdash; that combine or compare them. It underlies nearly all of discrete mathematics.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Enter Set A and Set B using curly-brace notation like {1,2,3}, plus an optional universal set for complements. Click compute to instantly see union, intersection, difference, complement, subset check, and Cartesian product, each with element-by-element reasoning.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Union (A &cup; B)</strong>: every element that belongs to A, to B, or to both.</li>
+        <li><strong>Intersection (A &cap; B)</strong>: only the elements that belong to both A and B.</li>
+        <li><strong>Difference (A - B)</strong>: elements in A that are not in B.</li>
+        <li><strong>Complement (A&#772;)</strong>: elements of the universal set U that are not in A.</li>
+        <li><strong>Subset (A &sube; B)</strong>: every element of A is also an element of B.</li>
+        <li><strong>Cartesian Product (A &times; B)</strong>: the set of all ordered pairs (a, b) with a in A and b in B.</li>
+  </ul>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Let A = {1,2,3,4} and B = {3,4,5,6}. Then A &cup; B = {1,2,3,4,5,6} (combine everything, no duplicates), A &cap; B = {3,4} (only what's shared), and A - B = {1,2} (what's in A but disappears once we remove B's elements). Notice |A &times; B| = |A| &times; |B| = 16, one pair for every combination of an A-element with a B-element.</p>
+</div>
+{% include '_seo_sections.html' %}
+{% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}
@@ -102,6 +125,7 @@ document.getElementById('setsForm').addEventListener('submit', async (e) => {
     <details class="mt-2"><summary style="cursor:pointer;">Show Power Set of A</summary>
       <p style="word-break:break-all;">${r.power_set_A.join(', ')}</p>
     </details>
+    ${stepsHTML(r.steps, 'Step-by-step (easy method)')}
   </div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('setsContent', 'Set Operations'));

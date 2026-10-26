@@ -1,10 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Predicate Logic &middot; Discrete Math Calculator{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 02</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Predicate Logic</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">
     Write predicates as Python-style boolean expressions in a variable, e.g. <code class="mono">x % 2 == 0</code>,
     over a finite domain like <code class="mono">1,2,3,4,5</code> or <code class="mono">1..20</code>.
@@ -24,7 +23,7 @@
       <form id="quantForm">
         <div class="row g-2">
           <div class="col-md-3">
-            <label class="form-label">Quantifier</label>
+            <label class="form-label" for="quantType">Quantifier</label>
             <select class="form-select" id="quantType">
               <option value="forall">&forall; Universal</option>
               <option value="exists">&exist; Existential</option>
@@ -32,19 +31,19 @@
             </select>
           </div>
           <div class="col-md-2">
-            <label class="form-label">Variable</label>
+            <label class="form-label" for="quantVar">Variable</label>
             <input type="text" class="form-control mono" id="quantVar" value="x">
           </div>
           <div class="col-md-3">
-            <label class="form-label">Domain</label>
+            <label class="form-label" for="quantDomain">Domain</label>
             <input type="text" class="form-control mono" id="quantDomain" placeholder="1..10" value="1..10">
           </div>
           <div class="col-md-4">
-            <label class="form-label">Predicate P(x)</label>
+            <label class="form-label" for="quantPredicate">Predicate P(x)</label>
             <input type="text" class="form-control mono" id="quantPredicate" placeholder="x % 2 == 0" value="x % 2 == 0">
           </div>
         </div>
-        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play"></i> Evaluate</button>
+        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play" aria-hidden="true"></i> Evaluate</button>
         <button type="button" class="btn btn-outline-ledger mt-3" onclick="resetForm('quantForm','quantResult')">Reset</button>
       </form>
       <div class="result-panel" id="quantResult"></div>
@@ -56,37 +55,37 @@
       <form id="nestedForm">
         <div class="row g-2">
           <div class="col-md-2">
-            <label class="form-label">Outer Q</label>
+            <label class="form-label" for="outerQ">Outer Q</label>
             <select class="form-select" id="outerQ">
               <option value="forall">&forall;</option><option value="exists">&exist;</option><option value="exists!">&exist;!</option>
             </select>
           </div>
           <div class="col-md-2">
-            <label class="form-label">Outer Var</label>
+            <label class="form-label" for="outerVar">Outer Var</label>
             <input type="text" class="form-control mono" id="outerVar" value="x">
           </div>
           <div class="col-md-2">
-            <label class="form-label">Outer Domain</label>
+            <label class="form-label" for="outerDomain">Outer Domain</label>
             <input type="text" class="form-control mono" id="outerDomain" value="1..5">
           </div>
           <div class="col-md-2">
-            <label class="form-label">Inner Q</label>
+            <label class="form-label" for="innerQ">Inner Q</label>
             <select class="form-select" id="innerQ">
               <option value="exists">&exist;</option><option value="forall">&forall;</option><option value="exists!">&exist;!</option>
             </select>
           </div>
           <div class="col-md-2">
-            <label class="form-label">Inner Var</label>
+            <label class="form-label" for="innerVar">Inner Var</label>
             <input type="text" class="form-control mono" id="innerVar" value="y">
           </div>
           <div class="col-md-2">
-            <label class="form-label">Inner Domain</label>
+            <label class="form-label" for="innerDomain">Inner Domain</label>
             <input type="text" class="form-control mono" id="innerDomain" value="1..5">
           </div>
         </div>
-        <label class="form-label mt-2">Predicate P(x, y)</label>
+        <label class="form-label mt-2" for="nestedPredicate">Predicate P(x, y)</label>
         <input type="text" class="form-control mono" id="nestedPredicate" value="x + y == 6">
-        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-diagram-2"></i> Evaluate Nested Statement</button>
+        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-diagram-2" aria-hidden="true"></i> Evaluate Nested Statement</button>
         <button type="button" class="btn btn-outline-ledger mt-3" onclick="resetForm('nestedForm','nestedResult')">Reset</button>
       </form>
       <div class="result-panel" id="nestedResult"></div>
@@ -98,7 +97,7 @@
       <form id="negateForm">
         <div class="row g-2">
           <div class="col-md-3">
-            <label class="form-label">Quantifier</label>
+            <label class="form-label" for="negQuantType">Quantifier</label>
             <select class="form-select" id="negQuantType">
               <option value="forall">&forall; Universal</option>
               <option value="exists">&exist; Existential</option>
@@ -106,15 +105,15 @@
             </select>
           </div>
           <div class="col-md-2">
-            <label class="form-label">Variable</label>
+            <label class="form-label" for="negVar">Variable</label>
             <input type="text" class="form-control mono" id="negVar" value="x">
           </div>
           <div class="col-md-7">
-            <label class="form-label">Predicate P(x)</label>
+            <label class="form-label" for="negPredicate">Predicate P(x)</label>
             <input type="text" class="form-control mono" id="negPredicate" placeholder="e.g. x is prime" value="x % 2 == 0">
           </div>
         </div>
-        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-dash-circle"></i> Negate</button>
+        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-dash-circle" aria-hidden="true"></i> Negate</button>
       </form>
       <div class="result-panel" id="negateResult"></div>
     </div>
@@ -126,6 +125,29 @@
     </div>
   </div>
 </div>
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Predicate Logic?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">Predicate logic extends propositional logic with quantifiers (&forall; for "for all", &exist; for "there exists") so statements can reason about entire classes of objects, not just fixed true/false facts.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Enter a quantified statement using &forall; (for all) or &exist; (there exists) together with a predicate, then evaluate it or check equivalence. The tool walks through what the quantifier means for the given domain.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Predicate</strong>: a statement P(x) whose truth depends on the value substituted for x, e.g. P(x): "x is even."</li>
+        <li><strong>Universal quantifier (&forall;x, P(x))</strong>: true when P(x) holds for every x in the domain.</li>
+        <li><strong>Existential quantifier (&exist;x, P(x))</strong>: true when P(x) holds for at least one x in the domain.</li>
+        <li><strong>Negating quantifiers</strong>: &not;(&forall;x, P(x)) is equivalent to &exist;x, &not;P(x), and vice versa.</li>
+        <li><strong>Nested quantifiers</strong>: order matters &mdash; &forall;x&exist;y P(x,y) is generally not the same as &exist;y&forall;x P(x,y).</li>
+  </ul>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Let P(x): "x &gt; 0" over the domain of all integers. The statement &forall;x, P(x) is false (x = -1 is a counterexample), while &exist;x, P(x) is true (e.g. x = 1 works). Negating the first statement gives &exist;x, &not;P(x) &mdash; "there exists an integer that is not positive" &mdash; which correctly matches our counterexample.</p>
+</div>
+{% include '_seo_sections.html' %}
+{% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}

@@ -13,14 +13,19 @@ def admin_login():
     if request.method == "POST":
         username = request.form.get("username", "")
         password = request.form.get("password", "")
-        conn = db.get_connection()
-        row = conn.execute("SELECT * FROM users WHERE username=?", (username,)).fetchone()
-        conn.close()
-        if row and row["password_hash"] == db.hash_password(password) and row["is_admin"]:
+        result = db.authenticate(username, password)
+
+        if result["locked"]:
+            minutes = max(1, -(-result["retry_after"] // 60))  # ceil to whole minutes
+            flash(f"Too many failed attempts. Try again in about {minutes} minute(s).")
+            return render_template("admin_login.html")
+
+        user = result["user"]
+        if user and user["is_admin"]:
             session["is_admin"] = True
             session["admin_username"] = username
             return redirect(url_for("admin.admin_dashboard"))
-        flash("Invalid credentials. (Default demo login: admin / admin123)")
+        flash("Invalid credentials.")
     return render_template("admin_login.html")
 
 

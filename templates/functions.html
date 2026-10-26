@@ -1,10 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Functions &middot; Discrete Math Calculator{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 04</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Functions</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">Define a domain, codomain, and mapping like <code class="mono">1->a, 2->b, 3->c</code>.</p>
 </div>
 
@@ -19,13 +18,13 @@
       <div class="col-lg-6">
         <div class="card-ledger p-4">
           <form id="funcForm">
-            <label class="form-label">Domain</label>
+            <label class="form-label" for="funcDomain">Domain</label>
             <input type="text" class="form-control mono mb-2" id="funcDomain" value="1,2,3">
-            <label class="form-label">Codomain</label>
+            <label class="form-label" for="funcCodomain">Codomain</label>
             <input type="text" class="form-control mono mb-2" id="funcCodomain" value="a,b,c,d">
-            <label class="form-label">Mapping</label>
+            <label class="form-label" for="funcMapping">Mapping</label>
             <input type="text" class="form-control mono mb-2" id="funcMapping" value="1->a, 2->b, 3->c">
-            <button type="submit" class="btn btn-accent"><i class="bi bi-play"></i> Analyze</button>
+            <button type="submit" class="btn btn-accent"><i class="bi bi-play" aria-hidden="true"></i> Analyze</button>
             <button type="button" class="btn btn-outline-ledger" onclick="resetForm('funcForm','funcResult'); document.getElementById('mapDiagram').innerHTML='';">Reset</button>
           </form>
         </div>
@@ -43,16 +42,39 @@
   <div class="tab-pane fade" id="tab-compose">
     <div class="card-ledger p-4">
       <form id="composeForm">
-        <label class="form-label">f mapping (e.g. y->z form)</label>
+        <label class="form-label" for="fMapping">f mapping (e.g. y->z form)</label>
         <input type="text" class="form-control mono mb-2" id="fMapping" value="a->1, b->2, c->3">
-        <label class="form-label">g mapping (e.g. x->y form)</label>
+        <label class="form-label" for="gMapping">g mapping (e.g. x->y form)</label>
         <input type="text" class="form-control mono mb-2" id="gMapping" value="1->a, 2->b, 3->c">
-        <button type="submit" class="btn btn-accent"><i class="bi bi-play"></i> Compute (f &#8728; g)</button>
+        <button type="submit" class="btn btn-accent"><i class="bi bi-play" aria-hidden="true"></i> Compute (f &#8728; g)</button>
       </form>
       <div class="result-panel" id="composeResult"></div>
     </div>
   </div>
 </div>
+<div class="card-ledger p-4 mt-4" id="learnSection">
+  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Function?</h2>
+  <p style="font-size:0.92rem; line-height:1.6;">A function assigns exactly one output to every input in its domain. Discrete math focuses on classifying functions as injective, surjective, or bijective, which determines whether they're reversible.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Enter the domain, codomain, and the mapping itself (e.g. 1-&gt;a, 2-&gt;b, 3-&gt;c), then click analyze. The tool checks injective, surjective, and bijective properties, showing the specific pair that breaks a property if it fails, and computes the inverse when one exists.</p>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
+  <ul style="font-size:0.9rem; line-height:1.7;">
+        <li><strong>Injective (one-to-one)</strong>: no two distinct inputs map to the same output.</li>
+        <li><strong>Surjective (onto)</strong>: every element of the codomain is hit by at least one input.</li>
+        <li><strong>Bijective</strong>: both injective and surjective &mdash; a function that pairs up domain and codomain perfectly and therefore has an inverse.</li>
+        <li><strong>Composition (f &compfn; g)(x)</strong>: apply g first, then feed the result into f.</li>
+        <li><strong>Inverse (f&#8315;&sup1;)</strong>: exists only for bijective functions; swaps every input/output pair.</li>
+  </ul>
+
+  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
+  <p style="font-size:0.92rem; line-height:1.6;">Let f = {1&rarr;a, 2&rarr;b, 3&rarr;c} from {1,2,3} to {a,b,c}. Since every input maps to a different output (injective) and every codomain element is used (surjective), f is bijective, so its inverse exists: f&#8315;&sup1; = {a&rarr;1, b&rarr;2, c&rarr;3}, found simply by reversing every arrow.</p>
+</div>
+{% include '_seo_sections.html' %}
+{% include '_study_guide.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}
@@ -110,6 +132,7 @@ document.getElementById('funcForm').addEventListener('submit', async (e) => {
         r.inverse_mapping.map(m => `${m.from} \u2192 ${m.to}`).join(', ') + `</p>`;
     }
   }
+  html += stepsHTML(r.steps, 'Step-by-step (easy method)');
   html += `</div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('funcContent', 'Function Analysis'));
@@ -130,6 +153,7 @@ document.getElementById('composeForm').addEventListener('submit', async (e) => {
   });
   html += `</table>`;
   if (r.errors.length) html += `<ul class="text-danger" style="font-size:0.85rem;">${r.errors.map(e=>`<li>${e}</li>`).join('')}</ul>`;
+  html += stepsHTML(r.steps, 'Step-by-step (easy method)');
   html += `</div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('composeContent', 'Function Composition'));

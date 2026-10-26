@@ -1,10 +1,12 @@
 import io
 from flask import Blueprint, request, send_file, jsonify
+from routes.auth import premium_required
 
 export_bp = Blueprint("export", __name__)
 
 
 @export_bp.route("/api/export/pdf", methods=["POST"])
+@premium_required
 def export_pdf():
     """Exports a simple text/HTML result summary as a PDF using reportlab."""
     try:

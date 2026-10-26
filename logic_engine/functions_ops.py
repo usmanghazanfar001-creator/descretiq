@@ -67,15 +67,52 @@ def analyze_function(domain_text, codomain_text, mapping_text):
     is_valid = len(errors) == 0
 
     injective = surjective = bijective = False
-    if is_valid:
+    steps = [f"Domain = {{{', '.join(str(d) for d in domain)}}}, "
+             f"Codomain = {{{', '.join(str(c) for c in codomain)}}}, "
+             f"mapping: {', '.join(f'{k}\u2192{v}' for k, v in pairs)}."]
+
+    if not is_valid:
+        steps.append("Not a valid function \u2014 " + " ".join(errors))
+    else:
+        steps.append("Validity check \u2014 easy method: every domain element has exactly one "
+                      "output, and every output lies in the codomain \u2192 valid function.")
         outputs = [mapping[d] for d in domain]
+
         injective = len(set(outputs)) == len(outputs)
+        if injective:
+            steps.append("Injective (one-to-one)? Easy method: list all outputs "
+                         f"[{', '.join(str(o) for o in outputs)}] and check for repeats \u2014 "
+                         "no two domain elements share an output \u2192 TRUE.")
+        else:
+            seen = {}
+            clash = None
+            for d, o in zip(domain, outputs):
+                if o in seen:
+                    clash = (seen[o], d, o)
+                    break
+                seen[o] = d
+            steps.append(f"Injective (one-to-one)? Easy method: list all outputs "
+                         f"[{', '.join(str(o) for o in outputs)}] and check for repeats \u2014 "
+                         f"both {clash[0]} and {clash[1]} map to {clash[2]} \u2192 FALSE.")
+
         surjective = set(codomain).issubset(set(outputs))
+        if surjective:
+            steps.append("Surjective (onto)? Easy method: check every codomain element appears "
+                         "at least once among the outputs \u2014 all of them do \u2192 TRUE.")
+        else:
+            uncovered = [c for c in codomain if c not in set(outputs)]
+            steps.append(f"Surjective (onto)? Easy method: check every codomain element appears "
+                         f"among the outputs \u2014 {uncovered} never appear as an output \u2192 FALSE.")
+
         bijective = injective and surjective
+        steps.append(f"Bijective = Injective AND Surjective \u2192 "
+                     f"{'TRUE, so an inverse function exists.' if bijective else 'FALSE, no inverse function exists.'}")
 
     inverse = None
     if bijective:
         inverse = {v: k for k, v in mapping.items()}
+        steps.append("Inverse \u2014 easy method: simply swap each pair, so a\u2192b becomes b\u2192a: "
+                     + ", ".join(f"{v}\u2192{k}" for k, v in mapping.items()) + ".")
 
     return {
         "domain": domain,
@@ -83,6 +120,7 @@ def analyze_function(domain_text, codomain_text, mapping_text):
         "mapping": [{"from": k, "to": v} for k, v in pairs],
         "is_valid_function": is_valid,
         "errors": errors,
+        "steps": steps,
         "is_injective": injective,
         "is_surjective": surjective,
         "is_bijective": bijective,
@@ -96,14 +134,20 @@ def compose_functions(f_text, g_text):
     g_pairs = dict(parse_mapping(g_text))
     composition = []
     errors = []
+    steps = ["Easy method for (f \u2218 g)(x) = f(g(x)): for each x, first look up g(x), "
+             "then feed that result into f."]
     for x, gx in g_pairs.items():
         if gx in f_pairs:
-            composition.append({"from": x, "to": f_pairs[gx], "via": gx})
+            fgx = f_pairs[gx]
+            composition.append({"from": x, "to": fgx, "via": gx})
+            steps.append(f"x={x}: g({x})={gx}, then f({gx})={fgx} \u2192 (f\u2218g)({x})={fgx}.")
         else:
             errors.append(f"g({x}) = {gx}, but f is not defined at {gx}")
+            steps.append(f"x={x}: g({x})={gx}, but f is not defined at {gx} \u2192 undefined.")
     return {
         "f": [{"from": k, "to": v} for k, v in f_pairs.items()],
         "g": [{"from": k, "to": v} for k, v in g_pairs.items()],
         "composition_f_of_g": composition,
-        "errors": errors
+        "errors": errors,
+        "steps": steps,
     }
