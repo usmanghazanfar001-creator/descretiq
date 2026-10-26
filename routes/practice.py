@@ -1,7 +1,6 @@
 import random
 from flask import Blueprint, render_template, request, jsonify
 import database as db
-from routes.auth import premium_required
 
 practice_bp = Blueprint("practice", __name__)
 
@@ -9,13 +8,11 @@ TOPICS = ["Logic", "Sets", "Relations", "Functions", "Counting", "Number Theory"
 
 
 @practice_bp.route("/practice")
-@premium_required
 def practice_page():
     return render_template("practice.html", topics=TOPICS)
 
 
 @practice_bp.route("/api/practice/random", methods=["POST"])
-@premium_required
 def api_practice_random():
     data = request.get_json()
     topic = data.get("topic", "All")

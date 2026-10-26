@@ -1,8 +1,6 @@
 import random
-from datetime import datetime
 from flask import Blueprint, render_template, request, jsonify, session
 import database as db
-from routes.auth import premium_required, resolve_history_username
 
 quiz_bp = Blueprint("quiz", __name__)
 
@@ -10,13 +8,11 @@ TOPICS = ["Logic", "Sets", "Relations", "Functions", "Counting", "Number Theory"
 
 
 @quiz_bp.route("/quiz")
-@premium_required
 def quiz_page():
     return render_template("quiz.html", topics=TOPICS)
 
 
 @quiz_bp.route("/api/quiz/start", methods=["POST"])
-@premium_required
 def api_quiz_start():
     data = request.get_json()
     topic = data.get("topic", "All")
@@ -45,10 +41,9 @@ def api_quiz_start():
 
 
 @quiz_bp.route("/api/quiz/submit", methods=["POST"])
-@premium_required
 def api_quiz_submit():
     data = request.get_json()
-    username = resolve_history_username(data) or "guest"
+    username = data.get("username", "guest") or "guest"
     answers = data.get("answers", {})  # {question_id: "A"}
     time_taken = int(data.get("time_taken_seconds", 0))
     topic = data.get("topic", "Mixed")
@@ -70,10 +65,9 @@ def api_quiz_submit():
             "explanation": row["explanation"] if row else ""
         })
     total = len(answers)
-    saved_at = datetime.utcnow().isoformat()
     conn.execute(
-        "INSERT INTO scores (username, topic, score, total, time_taken_seconds, taken_at) VALUES (?,?,?,?,?,?)",
-        (username, topic, score, total, time_taken, saved_at)
+        "INSERT INTO scores (username, topic, score, total, time_taken_seconds, taken_at) VALUES (?,?,?,?,?,datetime('now'))",
+        (username, topic, score, total, time_taken)
     )
     conn.commit()
     conn.close()
@@ -81,18 +75,12 @@ def api_quiz_submit():
 
 
 @quiz_bp.route("/api/quiz/leaderboard")
-@premium_required
 def api_leaderboard():
     conn = db.get_connection()
     rows = conn.execute(
-        "SELECT username, topic, score, total, time_taken_seconds, taken_at "
-        "FROM scores"
+        "SELECT username, topic, score, total, time_taken_seconds, taken_at, "
+        "ROUND(100.0*score/total, 1) AS percentage "
+        "FROM scores ORDER BY percentage DESC, time_taken_seconds ASC LIMIT 20"
     ).fetchall()
     conn.close()
-    results = []
-    for r in rows:
-        row = dict(r)
-        row["percentage"] = round(100.0 * row["score"] / row["total"], 1) if row["total"] else 0.0
-        results.append(row)
-    results.sort(key=lambda r: (-r["percentage"], r["time_taken_seconds"]))
-    return jsonify(results[:20])
+    return jsonify([dict(r) for r in rows])

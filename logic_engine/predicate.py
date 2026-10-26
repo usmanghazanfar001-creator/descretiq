@@ -47,15 +47,7 @@ def _safe_eval(node, variables):
         result = True
         for cmp_op, comparator in zip(node.ops, node.comparators):
             right = _safe_eval(comparator, variables)
-            try:
-                comparison = ALLOWED_CMPOPS[type(cmp_op)](left, right)
-            except TypeError:
-                raise PredicateError(
-                    f"Cannot compare {left!r} and {right!r} — check that your domain "
-                    "contains only numbers if the predicate uses numeric comparisons "
-                    "like > or <."
-                )
-            result = result and comparison
+            result = result and ALLOWED_CMPOPS[type(cmp_op)](left, right)
             left = right
         return result
     if isinstance(node, ast.Name):
@@ -94,12 +86,8 @@ def evaluate_predicate(predicate_expr, variables):
 
 
 def parse_domain(domain_str):
-    """Parses domain like '1,2,3,4,5' or '1..10' into a list of ints/values.
-    Tolerates a domain pasted with surrounding set braces, e.g. '{1,2,3}',
-    since users are used to that notation from the Set Theory module."""
+    """Parses domain like '1,2,3,4,5' or '1..10' into a list of ints/values."""
     domain_str = domain_str.strip()
-    if domain_str.startswith("{") and domain_str.endswith("}"):
-        domain_str = domain_str[1:-1].strip()
     if ".." in domain_str:
         lo, hi = domain_str.split("..")
         return list(range(int(lo.strip()), int(hi.strip()) + 1))

@@ -1,6 +1,5 @@
 from flask import Blueprint, render_template, request, jsonify
 from logic_engine import proofs as proofs_engine
-from routes.auth import enforce_daily_limit
 
 proofs_bp = Blueprint("proofs", __name__)
 
@@ -11,7 +10,6 @@ def proofs_page():
 
 
 @proofs_bp.route("/api/proofs/check", methods=["POST"])
-@enforce_daily_limit
 def api_check_proof():
     data = request.get_json()
     technique = data.get("technique", "")

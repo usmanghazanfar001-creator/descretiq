@@ -10,14 +10,14 @@
 <div class="card-ledger p-4 mb-3">
   <div class="row g-2">
     <div class="col-md-5">
-      <label class="form-label" for="practiceTopic">Topic</label>
+      <label class="form-label">Topic</label>
       <select class="form-select" id="practiceTopic">
         <option value="All">All Topics</option>
         {% for t in topics %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
       </select>
     </div>
     <div class="col-md-4">
-      <label class="form-label" for="practiceDifficulty">Difficulty</label>
+      <label class="form-label">Difficulty</label>
       <select class="form-select" id="practiceDifficulty">
         <option value="All">All</option>
         <option value="easy">Easy</option>
@@ -26,7 +26,7 @@
       </select>
     </div>
     <div class="col-md-3 d-flex align-items-end">
-      <button class="btn btn-accent w-100" id="newProblemBtn"><i class="bi bi-shuffle" aria-hidden="true"></i> New Problem</button>
+      <button class="btn btn-accent w-100" id="newProblemBtn"><i class="bi bi-shuffle"></i> New Problem</button>
     </div>
   </div>
 </div>
@@ -34,8 +34,8 @@
 <div class="card-ledger p-4" id="problemCard" style="display:none;">
   <span class="stamp" id="problemMeta" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);"></span>
   <p class="mt-2" style="font-size:0.95rem;" id="problemText"></p>
-  <button class="btn btn-outline-ledger btn-sm" id="showHintBtn"><i class="bi bi-lightbulb" aria-hidden="true"></i> Show Hint</button>
-  <button class="btn btn-outline-ledger btn-sm" id="showSolutionBtn"><i class="bi bi-check2-square" aria-hidden="true"></i> Show Solution</button>
+  <button class="btn btn-outline-ledger btn-sm" id="showHintBtn"><i class="bi bi-lightbulb"></i> Show Hint</button>
+  <button class="btn btn-outline-ledger btn-sm" id="showSolutionBtn"><i class="bi bi-check2-square"></i> Show Solution</button>
   <div class="result-panel" id="hintPanel" style="display:none;"></div>
   <div class="result-panel" id="solutionPanel" style="display:none;"></div>
 </div>

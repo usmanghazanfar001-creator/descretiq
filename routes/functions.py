@@ -1,7 +1,6 @@
 from flask import Blueprint, render_template, request, jsonify
 import database as db
 from logic_engine import functions_ops as fops
-from routes.auth import enforce_daily_limit, resolve_history_username
 
 functions_bp = Blueprint("functions", __name__)
 
@@ -12,14 +11,13 @@ def functions_page():
 
 
 @functions_bp.route("/api/functions/analyze", methods=["POST"])
-@enforce_daily_limit
 def api_functions_analyze():
     data = request.get_json()
     try:
         result = fops.analyze_function(
             data.get("domain", ""), data.get("codomain", ""), data.get("mapping", "")
         )
-        db.log_history(resolve_history_username(data), "Functions", "Analyze",
+        db.log_history(data.get("username", "guest"), "Functions", "Analyze",
                         data.get("mapping", ""), "valid" if result["is_valid_function"] else "invalid")
         return jsonify({"ok": True, "result": result})
     except fops.FunctionError as e:
@@ -27,7 +25,6 @@ def api_functions_analyze():
 
 
 @functions_bp.route("/api/functions/compose", methods=["POST"])
-@enforce_daily_limit
 def api_functions_compose():
     data = request.get_json()
     try:

@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% block title %}Relations &middot; Discrete Math Calculator{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 05</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Relations</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">Set: <code class="mono">1,2,3</code> &middot; Pairs: <code class="mono">(1,1),(1,2),(2,1),(2,2),(3,3)</code></p>
 </div>
 
@@ -19,15 +20,15 @@
       <form id="relForm">
         <div class="row g-2">
           <div class="col-md-4">
-            <label class="form-label" for="relSet">Set A</label>
+            <label class="form-label">Set A</label>
             <input type="text" class="form-control mono" id="relSet" value="1,2,3">
           </div>
           <div class="col-md-8">
-            <label class="form-label" for="relPairs">Relation R (pairs)</label>
+            <label class="form-label">Relation R (pairs)</label>
             <input type="text" class="form-control mono" id="relPairs" value="(1,1),(1,2),(2,1),(2,2),(3,3)">
           </div>
         </div>
-        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play" aria-hidden="true"></i> Analyze</button>
+        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play"></i> Analyze</button>
         <button type="button" class="btn btn-outline-ledger mt-3" onclick="resetForm('relForm','relResult'); document.getElementById('graphDiagram').innerHTML='';">Reset</button>
       </form>
     </div>
@@ -47,15 +48,15 @@
       <form id="closureForm">
         <div class="row g-2">
           <div class="col-md-4">
-            <label class="form-label" for="closureSet">Set A</label>
+            <label class="form-label">Set A</label>
             <input type="text" class="form-control mono" id="closureSet" value="1,2,3">
           </div>
           <div class="col-md-5">
-            <label class="form-label" for="closurePairs">Relation R (pairs)</label>
+            <label class="form-label">Relation R (pairs)</label>
             <input type="text" class="form-control mono" id="closurePairs" value="(1,2),(2,3)">
           </div>
           <div class="col-md-3">
-            <label class="form-label" for="closureType">Closure Type</label>
+            <label class="form-label">Closure Type</label>
             <select class="form-select" id="closureType">
               <option value="reflexive">Reflexive</option>
               <option value="symmetric">Symmetric</option>
@@ -64,7 +65,7 @@
             </select>
           </div>
         </div>
-        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play" aria-hidden="true"></i> Compute Closure</button>
+        <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play"></i> Compute Closure</button>
       </form>
       <div class="result-panel" id="closureResult"></div>
     </div>
@@ -73,39 +74,16 @@
   <div class="tab-pane fade" id="tab-compose">
     <div class="card-ledger p-4">
       <form id="relComposeForm">
-        <label class="form-label" for="relR">Relation R (pairs)</label>
+        <label class="form-label">Relation R (pairs)</label>
         <input type="text" class="form-control mono mb-2" id="relR" value="(1,2),(2,3)">
-        <label class="form-label" for="relS">Relation S (pairs)</label>
+        <label class="form-label">Relation S (pairs)</label>
         <input type="text" class="form-control mono mb-2" id="relS" value="(2,4),(3,5)">
-        <button type="submit" class="btn btn-accent"><i class="bi bi-play" aria-hidden="true"></i> Compute S &#8728; R</button>
+        <button type="submit" class="btn btn-accent"><i class="bi bi-play"></i> Compute S &#8728; R</button>
       </form>
       <div class="result-panel" id="relComposeResult"></div>
     </div>
   </div>
 </div>
-<div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Relations?</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">A relation describes how elements of a set connect to each other as ordered pairs. Whether a relation is reflexive, symmetric, and/or transitive determines if it behaves like an equality or an ordering.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
-  <p style="font-size:0.92rem; line-height:1.6;">Enter set A and the relation as ordered pairs like (1,2),(2,3), then click analyze. The calculator checks reflexive, symmetric, and transitive properties pair by pair, and can also compute closures or compose two relations.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li><strong>Reflexive</strong>: every element relates to itself, i.e. (a,a) is in R for all a.</li>
-        <li><strong>Symmetric</strong>: if (a,b) is in R, then (b,a) must be too.</li>
-        <li><strong>Transitive</strong>: if (a,b) and (b,c) are in R, then (a,c) must be too.</li>
-        <li><strong>Equivalence relation</strong>: reflexive, symmetric, and transitive all at once &mdash; it partitions the set into equivalence classes.</li>
-        <li><strong>Closure</strong>: the smallest relation containing R that also satisfies a given property (e.g. transitive closure).</li>
-  </ul>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
-  <p style="font-size:0.92rem; line-height:1.6;">Let A = {1,2,3} and R = {(1,1),(2,2),(3,3),(1,2),(2,1)}. R is reflexive (every (a,a) pair is present) and symmetric (1,2) and (2,1) both appear), and checking all chains confirms it's transitive too &mdash; so R is an equivalence relation that splits A into the classes {1,2} and {3}.</p>
-</div>
-{% include '_seo_sections.html' %}
-{% include '_study_guide.html' %}
-{% include '_faq.html' %}
-{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}
@@ -164,7 +142,6 @@ document.getElementById('relForm').addEventListener('submit', async (e) => {
     html += `<div class="result-title mt-2">Equivalence Classes</div><p class="mono">` +
       r.equivalence_classes.map(c => `{${c.join(', ')}}`).join(', ') + `</p>`;
   }
-  html += stepsHTML(r.steps, 'Step-by-step (easy method)');
   html += `</div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('relContent', 'Relation Analysis'));
@@ -183,7 +160,6 @@ document.getElementById('closureForm').addEventListener('submit', async (e) => {
   let html = `<div id="closureContent">
     <div class="result-title">Original</div><p class="mono">${r.original.map(p=>`(${p[0]},${p[1]})`).join(', ')}</p>
     <div class="result-title">${r.closure_type} closure</div><p class="mono">${r.closure.map(p=>`(${p[0]},${p[1]})`).join(', ')}</p>
-    ${stepsHTML(r.steps, 'Step-by-step (easy method)')}
   </div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('closureContent', 'Relation Closure'));
@@ -198,7 +174,7 @@ document.getElementById('relComposeForm').addEventListener('submit', async (e) =
   });
   if (status !== 200) { panel.innerHTML = `<div class="text-danger">${data.error}</div>`; return; }
   const r = data.result;
-  let html = `<div id="relComposeContent"><div class="result-title">S &#8728; R</div><p class="mono">${r.S_composed_R.map(p=>`(${p[0]},${p[1]})`).join(', ')}</p>${stepsHTML(r.steps, 'Step-by-step (easy method)')}</div>`;
+  let html = `<div id="relComposeContent"><div class="result-title">S &#8728; R</div><p class="mono">${r.S_composed_R.map(p=>`(${p[0]},${p[1]})`).join(', ')}</p></div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('relComposeContent', 'Relation Composition'));
 });

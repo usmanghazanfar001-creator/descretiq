@@ -60,27 +60,8 @@ def all_operations(a_text, b_text, universal_text=None):
     is_proper_subset = is_subset and setA != setB
     is_superset = setA.issuperset(setB)
 
-    steps = [
-        f"List the elements: A = {fmt(A)}, B = {fmt(B)}, universal set U = {fmt(U)}.",
-        f"Union (A \u222a B) \u2014 easy method: write down every element that appears in A OR in B, "
-        f"listing each one only once \u2192 {fmt(union)}.",
-        f"Intersection (A \u2229 B) \u2014 easy method: go through A's elements and keep only the ones "
-        f"that also appear in B \u2192 {fmt(intersection)}.",
-        f"Difference (A - B): keep elements of A that are NOT in B \u2192 {fmt(diff_ab)}. "
-        f"Difference (B - A): keep elements of B that are NOT in A \u2192 {fmt(diff_ba)}.",
-        f"Symmetric difference (A \u2295 B) = (A - B) \u222a (B - A) \u2014 elements in exactly one of the "
-        f"two sets \u2192 {fmt(diff_ab)} \u222a {fmt(diff_ba)} = {fmt(sym_diff)}.",
-        f"Complement of A (wrt U): every element of U that is not in A \u2192 {fmt(complement_a)}. "
-        f"Complement of B: every element of U not in B \u2192 {fmt(complement_b)}.",
-        f"Cartesian product A \u00d7 B: pair every element of A with every element of B, in order "
-        f"\u2192 {len(A)} \u00d7 {len(B)} = {len(A) * len(B)} ordered pairs.",
-        f"Subset check: A \u2286 B is {'TRUE' if is_subset else 'FALSE'} because "
-        f"{'every element of A is also in B' if is_subset else 'at least one element of A is missing from B'}.",
-    ]
-
     return {
         "A": A, "B": B, "U": U,
-        "steps": steps,
         "A_str": fmt(A), "B_str": fmt(B), "U_str": fmt(U),
         "union": union, "union_str": fmt(union),
         "intersection": intersection, "intersection_str": fmt(intersection),

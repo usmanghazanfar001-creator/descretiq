@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% block title %}Propositional Logic &middot; Discrete Math Calculator{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 01</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Propositional Logic</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">
     Enter expressions using AND, OR, NOT, XOR, IMPLIES (-&gt;), IFF (&lt;-&gt;), or symbols &amp; | ~ ^ -&gt; &lt;-&gt;.
     Example: <code class="mono">(P AND Q) -&gt; R</code>
@@ -23,9 +24,9 @@
   <div class="tab-pane fade show active" id="tab-truth">
     <div class="card-ledger p-4">
       <form id="truthForm">
-        <label class="form-label" for="truthExpr">Logical Expression</label>
+        <label class="form-label">Logical Expression</label>
         <input type="text" class="form-control mono mb-2" id="truthExpr" placeholder="(P AND Q) -> R" required>
-        <button type="submit" class="btn btn-accent"><i class="bi bi-table" aria-hidden="true"></i> Generate Truth Table</button>
+        <button type="submit" class="btn btn-accent"><i class="bi bi-table"></i> Generate Truth Table</button>
         <button type="button" class="btn btn-outline-ledger" onclick="resetForm('truthForm','truthResult')">Reset</button>
       </form>
       <div class="result-panel" id="truthResult"></div>
@@ -36,9 +37,9 @@
   <div class="tab-pane fade" id="tab-classify">
     <div class="card-ledger p-4">
       <form id="classifyForm">
-        <label class="form-label" for="classifyExpr">Logical Expression</label>
+        <label class="form-label">Logical Expression</label>
         <input type="text" class="form-control mono mb-2" id="classifyExpr" placeholder="P OR NOT P" required>
-        <button type="submit" class="btn btn-accent"><i class="bi bi-patch-check" aria-hidden="true"></i> Classify</button>
+        <button type="submit" class="btn btn-accent"><i class="bi bi-patch-check"></i> Classify</button>
         <button type="button" class="btn btn-outline-ledger" onclick="resetForm('classifyForm','classifyResult')">Reset</button>
       </form>
       <div class="result-panel" id="classifyResult"></div>
@@ -51,15 +52,15 @@
       <form id="equivForm">
         <div class="row g-2">
           <div class="col-md-6">
-            <label class="form-label" for="equivExpr1">Expression 1</label>
+            <label class="form-label">Expression 1</label>
             <input type="text" class="form-control mono" id="equivExpr1" placeholder="P -> Q" required>
           </div>
           <div class="col-md-6">
-            <label class="form-label" for="equivExpr2">Expression 2</label>
+            <label class="form-label">Expression 2</label>
             <input type="text" class="form-control mono" id="equivExpr2" placeholder="NOT P OR Q" required>
           </div>
         </div>
-        <button type="submit" class="btn btn-accent mt-2"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Check Equivalence</button>
+        <button type="submit" class="btn btn-accent mt-2"><i class="bi bi-arrow-left-right"></i> Check Equivalence</button>
         <button type="button" class="btn btn-outline-ledger mt-2" onclick="resetForm('equivForm','equivResult')">Reset</button>
       </form>
       <div class="result-panel" id="equivResult"></div>
@@ -70,9 +71,9 @@
   <div class="tab-pane fade" id="tab-simplify">
     <div class="card-ledger p-4">
       <form id="simplifyForm">
-        <label class="form-label" for="simplifyExpr">Logical Expression</label>
+        <label class="form-label">Logical Expression</label>
         <input type="text" class="form-control mono mb-2" id="simplifyExpr" placeholder="NOT (NOT P)" required>
-        <button type="submit" class="btn btn-accent"><i class="bi bi-magic" aria-hidden="true"></i> Simplify</button>
+        <button type="submit" class="btn btn-accent"><i class="bi bi-magic"></i> Simplify</button>
         <button type="button" class="btn btn-outline-ledger" onclick="resetForm('simplifyForm','simplifyResult')">Reset</button>
       </form>
       <div class="result-panel" id="simplifyResult"></div>
@@ -80,31 +81,6 @@
   </div>
 
 </div>
-<div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Propositional Logic?</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">Propositional logic is the branch of mathematical logic dealing with statements that are either true or false, combined using AND, OR, NOT, implication, and biconditional. It's the foundation for truth tables, digital circuits, and program logic.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
-  <p style="font-size:0.92rem; line-height:1.6;">Type a logical formula using AND, OR, NOT, XOR, IMPLIES (or symbols like &and; &or; &not; &rarr;) into the expression box, then choose Truth Table, Classify, Equivalence, or Simplify. The truth table view shows every sub-expression evaluated column by column, not just the final answer, so you can see exactly how each row was built up.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li><strong>Negation (&not;P)</strong>: true when P is false, and vice versa.</li>
-        <li><strong>Conjunction (P &and; Q)</strong>: true only when both P and Q are true.</li>
-        <li><strong>Disjunction (P &or; Q)</strong>: true when at least one of P, Q is true.</li>
-        <li><strong>Implication (P &rarr; Q)</strong>: false only when P is true and Q is false; otherwise true.</li>
-        <li><strong>Biconditional (P &harr; Q)</strong>: true when P and Q have the same truth value.</li>
-        <li><strong>Tautology</strong>: a formula that is true in every row of its truth table (e.g. P &or; &not;P).</li>
-        <li><strong>Contradiction</strong>: a formula that is false in every row (e.g. P &and; &not;P).</li>
-  </ul>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
-  <p style="font-size:0.92rem; line-height:1.6;">Consider the formula (P &rarr; Q) &harr; (&not;P &or; Q). Building the truth table across all 4 combinations of P and Q shows both sides always match &mdash; this identity is exactly why implication can always be rewritten as a disjunction, a rule used constantly when simplifying logical circuits and program conditions.</p>
-</div>
-{% include '_seo_sections.html' %}
-{% include '_study_guide.html' %}
-{% include '_faq.html' %}
-{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}
@@ -120,24 +96,13 @@ document.getElementById('truthForm').addEventListener('submit', async (e) => {
   let html = `<div class="result-title">Normalized: <span class="mono">${t.normalized}</span></div>`;
   html += '<div class="table-responsive"><table class="table-ledger" id="truthTableContent"><thead><tr>';
   t.variables.forEach(v => html += `<th>${v}</th>`);
-  // Sub-expression columns show the easy, build-it-up-piece-by-piece method:
-  // every intermediate step is evaluated and shown before the final column.
-  t.sub_expr_labels.forEach((lbl, i) => {
-    const isLast = i === t.sub_expr_labels.length - 1;
-    html += `<th${isLast ? ' style="border-left:2px solid var(--accent);"' : ''}>${lbl}</th>`;
-  });
-  html += `</tr></thead><tbody>`;
+  html += `<th>${t.normalized}</th></tr></thead><tbody>`;
   t.rows.forEach(r => {
     html += '<tr>';
     t.variables.forEach(v => html += `<td>${r.assignment[v] ? 'T' : 'F'}</td>`);
-    r.sub_results.forEach((sr, i) => {
-      const isLast = i === r.sub_results.length - 1;
-      html += `<td${isLast ? ' style="border-left:2px solid var(--accent);"' : ''}>${sr.value ? 'T' : 'F'}</td>`;
-    });
-    html += `</tr>`;
+    html += `<td>${boolBadge(r.result)}</td></tr>`;
   });
   html += '</tbody></table></div>';
-  html += stepsHTML(t.steps, 'Step-by-step (easy method)');
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('truthTableContent', 'Truth Table'));
 });
@@ -152,8 +117,7 @@ document.getElementById('classifyForm').addEventListener('submit', async (e) => 
   const cls = data.result.classification;
   const badgeClass = cls === 'Contradiction' ? 'badge-false' : (cls === 'Tautology' ? 'badge-true' : 'badge-soft');
   let html = `<div id="classifyContent"><div class="result-title">Classification</div>
-    <span class="badge ${badgeClass}" style="font-size:1rem;">${cls}</span>
-    ${stepsHTML(data.result.steps, 'Step-by-step (easy method)')}</div>`;
+    <span class="badge ${badgeClass}" style="font-size:1rem;">${cls}</span></div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('classifyContent', 'Classification'));
 });
@@ -171,7 +135,6 @@ document.getElementById('equivForm').addEventListener('submit', async (e) => {
     ? `<span class="badge badge-true" style="font-size:1rem;">Logically Equivalent</span>`
     : `<span class="badge badge-false" style="font-size:1rem;">Not Equivalent</span>
        <p class="mt-2 mono">Counterexample: ${JSON.stringify(data.counterexample)}</p>`;
-  html += stepsHTML(data.steps, 'Step-by-step (easy method)');
   html += `</div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('equivContent', 'Equivalence Check'));
@@ -189,7 +152,6 @@ document.getElementById('simplifyForm').addEventListener('submit', async (e) => 
     <div class="result-title">Original</div><p class="mono">${r.original}</p>
     <div class="result-title">Rule-based Simplification</div><p class="mono">${r.rule_simplified}</p>
     <div class="result-title">Sum of Products (from truth table)</div><p class="mono">${r.sum_of_products}</p>
-    ${stepsHTML(r.steps, 'Step-by-step (easy method)')}
   </div>`;
   panel.innerHTML = html;
   panel.insertAdjacentHTML('beforeend', resultToolbarHTML('simplifyContent', 'Simplification'));

@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% block title %}Proofs &middot; Discrete Math Calculator{% endblock %}
 {% block content %}
 
 <div class="mb-3">
   <span class="stamp" style="border:1px solid var(--accent-soft); padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.7rem; color:var(--accent);">MODULE 08</span>
-  <h1 style="font-size:1.6rem; margin-top:0.4rem;">{{ seo.h1 }}</h1>
+  <h1 style="font-size:1.6rem; margin-top:0.4rem;">Proofs</h1>
   <p class="text-body-secondary" style="font-size:0.9rem;">Reference examples for each technique, plus a structural checker for your own proof outline.</p>
 </div>
 
@@ -22,48 +23,21 @@
 </div>
 
 <div class="card-ledger p-4">
-  <h2 style="font-size:1.05rem;">Check Your Own Proof</h2>
+  <h3 style="font-size:1.05rem;">Check Your Own Proof</h3>
   <form id="proofForm">
-    <label class="form-label" for="proofTechnique">Technique</label>
+    <label class="form-label">Technique</label>
     <select class="form-select mb-2" id="proofTechnique">
       <option value="direct">Direct Proof</option>
       <option value="contrapositive">Proof by Contrapositive</option>
       <option value="contradiction">Proof by Contradiction</option>
       <option value="induction">Mathematical Induction</option>
-      <option value="cases">Proof by Cases</option>
-      <option value="strong_induction">Strong Induction</option>
-      <option value="structural_induction">Structural Induction</option>
-      <option value="counterexample">Disproof by Counterexample</option>
     </select>
-    <label class="form-label" for="proofSteps">Your Proof Steps (one per line)</label>
+    <label class="form-label">Your Proof Steps (one per line)</label>
     <textarea class="form-control mono mb-2" id="proofSteps" rows="5" placeholder="Assume n is even...&#10;Then n = 2k...&#10;Therefore..."></textarea>
-    <button type="submit" class="btn btn-accent"><i class="bi bi-patch-check" aria-hidden="true"></i> Check</button>
+    <button type="submit" class="btn btn-accent"><i class="bi bi-patch-check"></i> Check</button>
   </form>
   <div class="result-panel" id="proofResult"></div>
 </div>
-<div class="card-ledger p-4 mt-4" id="learnSection">
-  <h2 style="font-size:1.2rem; margin-bottom:0.6rem;">What is Proof Techniques?</h2>
-  <p style="font-size:0.92rem; line-height:1.6;">A mathematical proof is a logically airtight argument that a statement is always true. The standard techniques &mdash; direct proof, contrapositive, contradiction, and induction &mdash; each have specific situations where they work best.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">How Does This Calculator Work?</h3>
-  <p style="font-size:0.92rem; line-height:1.6;">This module is a reference and practice tool: browse the four core proof techniques with fully worked examples, or paste your own proof attempt to check its structure against the pattern for each technique.</p>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Common Formulas &amp; Rules</h3>
-  <ul style="font-size:0.9rem; line-height:1.7;">
-        <li><strong>Direct proof</strong>: assume the hypothesis, apply definitions and known results, arrive at the conclusion.</li>
-        <li><strong>Proof by contrapositive</strong>: to prove P &rarr; Q, instead prove &not;Q &rarr; &not;P (logically equivalent, sometimes far easier).</li>
-        <li><strong>Proof by contradiction</strong>: assume the statement is false, derive a logical impossibility, conclude the original statement must be true.</li>
-        <li><strong>Mathematical induction</strong>: prove a base case, then prove that if the statement holds for n, it holds for n+1 &mdash; this establishes it for all n.</li>
-        <li><strong>Counterexample</strong>: a single case where a claimed universal statement fails, sufficient to disprove &forall;x, P(x).</li>
-  </ul>
-
-  <h3 style="font-size:1rem; margin-top:1.2rem;">Worked Example</h3>
-  <p style="font-size:0.92rem; line-height:1.6;">To prove "if n&sup2; is even, then n is even" by contrapositive: assume n is odd, so n = 2k+1 for some integer k. Then n&sup2; = 4k&sup2; + 4k + 1 = 2(2k&sup2;+2k) + 1, which is odd. We've shown &not;(n even) &rarr; &not;(n&sup2; even), which is logically equivalent to the original statement &mdash; and often much easier to work with directly.</p>
-</div>
-{% include '_seo_sections.html' %}
-{% include '_study_guide.html' %}
-{% include '_faq.html' %}
-{% include '_related.html' %}
 {% endblock %}
 
 {% block extra_scripts %}

@@ -46,51 +46,6 @@ EXAMPLES = {
             "Inductive step: 1+2+...+k+(k+1) = k(k+1)/2 + (k+1) = (k+1)(k+2)/2.",
             "This matches the formula for n=k+1, so by induction the formula holds for all n \u2265 1. \u25a0"
         ]
-    },
-    "cases": {
-        "name": "Proof by Cases",
-        "statement": "For any integer n, n(n+1) is even.",
-        "steps": [
-            "Case 1: n is even. Then n = 2k for some integer k, so n(n+1) = 2k(n+1) = 2\u00b7[k(n+1)], which is even.",
-            "Case 2: n is odd. Then n+1 is even, so n+1 = 2k for some integer k, so n(n+1) = n\u00b72k = 2\u00b7(nk), which is even.",
-            "Every integer is either even or odd, and both cases give an even result.",
-            "Therefore n(n+1) is even for every integer n. \u25a0"
-        ]
-    },
-    "strong_induction": {
-        "name": "Strong Induction",
-        "statement": "Every integer n \u2265 2 can be written as a product of one or more primes.",
-        "steps": [
-            "Base case: n=2. 2 is itself prime, so it trivially is 'a product of one prime'.",
-            "Strong inductive hypothesis: assume every integer k with 2 \u2264 k < n can be written as a product of primes.",
-            "Inductive step: consider n. If n is prime, we're done. Otherwise n = a\u00b7b with 2 \u2264 a,b < n. "
-            "By the strong hypothesis, both a and b can be written as products of primes, so n = a\u00b7b can too.",
-            "By strong induction, every integer n \u2265 2 is a product of primes. \u25a0"
-        ]
-    },
-    "structural_induction": {
-        "name": "Structural Induction",
-        "statement": "For every full binary tree T (every node has 0 or 2 children), "
-                     "the number of leaves L(T) = the number of internal nodes I(T) + 1.",
-        "steps": [
-            "Base case: T is a single leaf node. Then L(T)=1, I(T)=0, and indeed 1 = 0+1.",
-            "Inductive hypothesis: assume the claim L=I+1 holds for the (structurally smaller) "
-            "left subtree T1 and right subtree T2.",
-            "Inductive step: if T has a root with subtrees T1 and T2, then L(T) = L(T1)+L(T2), and "
-            "I(T) = 1 + I(T1) + I(T2). By the hypothesis, L(T1)=I(T1)+1 and L(T2)=I(T2)+1, so "
-            "L(T) = I(T1)+I(T2)+2 = (I(T)-1)+2 = I(T)+1.",
-            "By structural induction, the claim holds for every full binary tree. \u25a0"
-        ]
-    },
-    "counterexample": {
-        "name": "Disproof by Counterexample",
-        "statement": "Claim to disprove: For all integers n, n\u00b2 + n + 1 is prime.",
-        "steps": [
-            "To disprove a 'for all' statement, it suffices to find a single value of n where it fails.",
-            "Try n = 4: n\u00b2+n+1 = 16+4+1 = 21.",
-            "21 = 3 \u00d7 7, which is not prime.",
-            "Since the statement fails for n=4, it is false in general \u2014 this single counterexample disproves it. \u25a0"
-        ]
     }
 }
 
@@ -99,10 +54,6 @@ REQUIRED_KEYWORDS = {
     "contrapositive": ["contrapositive", "assume"],
     "contradiction": ["assume", "contradiction"],
     "induction": ["base case", "inductive", "hypothesis"],
-    "cases": ["case"],
-    "strong_induction": ["base case", "strong induction", "hypothesis"],
-    "structural_induction": ["base case", "structural induction", "hypothesis"],
-    "counterexample": ["counterexample"],
 }
 
 HINTS = {
@@ -110,10 +61,6 @@ HINTS = {
     "contrapositive": "Restate as 'if not Q then not P', then prove that directly.",
     "contradiction": "Assume the negation of the conclusion, and derive a logical contradiction.",
     "induction": "You need a Base Case, an Inductive Hypothesis, and an Inductive Step.",
-    "cases": "Split into cases that cover every possibility (e.g. even/odd), and show the claim holds in each.",
-    "strong_induction": "Like induction, but the hypothesis gets to assume the claim for ALL smaller values, not just k.",
-    "structural_induction": "Base case on the simplest structure (e.g. a leaf); inductive step on how larger structures are built from smaller ones.",
-    "counterexample": "To disprove a 'for all' claim, find one specific case where it fails.",
 }
 
 

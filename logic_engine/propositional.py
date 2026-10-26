@@ -240,24 +240,11 @@ def truth_table(expr):
             "sub_results": row_subs,
             "result": final
         })
-    steps = [
-        f"Easy method \u2014 build up the truth value piece by piece instead of guessing the "
-        f"whole formula at once: evaluate the smallest sub-expressions first, then combine "
-        f"them using the operator that connects them, working outward to the full formula "
-        f"'{node_to_string(node)}'.",
-        f"There {'is 1 variable' if n == 1 else f'are {n} variables'} "
-        f"({', '.join(variables) if variables else 'none'}), so there "
-        f"{'is 1 row' if 2**n == 1 else f'are {2**n} rows'} to check (2^{n} = {2**n}).",
-    ]
-    if subs:
-        order = " \u2192 ".join(node_to_string(s) for s in subs)
-        steps.append(f"Evaluation order for each row (innermost first): {order}.")
     return {
         "variables": variables,
         "normalized": node_to_string(node),
         "sub_expr_labels": [node_to_string(s) for s in subs],
-        "rows": rows,
-        "steps": steps,
+        "rows": rows
     }
 
 
@@ -266,19 +253,11 @@ def classify(expr):
     results = [r["result"] for r in tt["rows"]]
     if all(results):
         cls = "Tautology"
-        rule = "every row came out TRUE"
     elif not any(results):
         cls = "Contradiction"
-        rule = "every row came out FALSE"
     else:
         cls = "Contingency"
-        rule = "some rows are TRUE and some are FALSE"
-    steps = [
-        "Easy method: build the full truth table, then look at the Result column only.",
-        f"All {len(results)} rows: {', '.join('T' if r else 'F' for r in results)}.",
-        f"Since {rule} \u2192 classified as {cls}.",
-    ]
-    return {"classification": cls, "table": tt, "steps": steps}
+    return {"classification": cls, "table": tt}
 
 
 def are_equivalent(expr1, expr2):
@@ -287,24 +266,11 @@ def are_equivalent(expr1, expr2):
     vars1 = get_variables(node1)
     vars2 = get_variables(node2)
     all_vars = sorted(set(vars1) | set(vars2))
-    steps = [
-        f"Easy method: two formulas are logically equivalent iff they have the SAME truth "
-        f"value on every possible assignment of their variables ({', '.join(all_vars) if all_vars else 'none'}).",
-        f"Build a truth table for both '{node_to_string(node1)}' and '{node_to_string(node2)}' "
-        f"side by side and compare row by row.",
-    ]
     for combo in itertools.product([True, False], repeat=len(all_vars)):
         env = dict(zip(all_vars, combo))
-        v1, v2 = evaluate(node1, env), evaluate(node2, env)
-        assign_str = ", ".join(f"{v}={'T' if env[v] else 'F'}" for v in all_vars) or "(no variables)"
-        if v1 != v2:
-            steps.append(f"Row {assign_str}: formula 1 = {'T' if v1 else 'F'}, "
-                         f"formula 2 = {'T' if v2 else 'F'} \u2014 they disagree here, "
-                         f"so the formulas are NOT equivalent.")
-            return False, env, steps
-        steps.append(f"Row {assign_str}: both formulas = {'T' if v1 else 'F'} \u2014 agree.")
-    steps.append("Every row agrees \u2192 the formulas ARE logically equivalent.")
-    return True, None, steps
+        if evaluate(node1, env) != evaluate(node2, env):
+            return False, env
+    return True, None
 
 
 LAWS = [
@@ -329,7 +295,6 @@ def simplify_expression(expr):
     truth table if further reduction is desired.
     """
     node = parse_expression(expr)
-    applied = []
 
     def rewrite(n):
         if n.kind == "VAR":
@@ -337,27 +302,17 @@ def simplify_expression(expr):
         if n.kind == "NOT":
             inner = rewrite(n.left)
             if inner.kind == "NOT":  # double negation
-                applied.append(f"Double Negation: \u00ac\u00ac{node_to_string(inner.left)} "
-                               f"\u2192 {node_to_string(inner.left)}")
                 return inner.left
             return Node("NOT", inner)
         left = rewrite(n.left)
         right = rewrite(n.right) if n.right else None
         if n.kind == "IMPLIES":
-            before = node_to_string(n)
-            replaced = rewrite(Node("OR", Node("NOT", left), right))
-            applied.append(f"Implication rule: {before} \u2192 {node_to_string(replaced)}")
-            return replaced
+            return rewrite(Node("OR", Node("NOT", left), right))
         if n.kind == "IFF":
-            before = node_to_string(n)
-            replaced = Node("AND", Node("IMPLIES", left, right), Node("IMPLIES", right, left))
-            applied.append(f"Biconditional rule: {before} \u2192 {node_to_string(replaced)}")
-            return replaced
+            return Node("AND", Node("IMPLIES", left, right), Node("IMPLIES", right, left))
         if n.kind == "AND" and left.kind == "VAR" and right.kind == "VAR" and left.name == right.name:
-            applied.append(f"Idempotent: {left.name} \u2227 {left.name} \u2192 {left.name}")
             return left  # idempotent
         if n.kind == "OR" and left.kind == "VAR" and right.kind == "VAR" and left.name == right.name:
-            applied.append(f"Idempotent: {left.name} \u2228 {left.name} \u2192 {left.name}")
             return left
         return Node(n.kind, left, right)
 
@@ -378,23 +333,9 @@ def simplify_expression(expr):
     if len(minterms) == 2 ** len(variables):
         sop = "TRUE (tautology)"
 
-    steps = [f"Easy method: start from '{original_str}' and apply one rewrite rule at a "
-             f"time (double negation, implication, biconditional, idempotent laws) until "
-             f"nothing more applies."]
-    if applied:
-        steps.extend(applied)
-    else:
-        steps.append("No rewrite rule matched \u2014 the expression is already in its simplest "
-                      "rule-based form.")
-    steps.append(f"Result after rule-based rewriting: {simplified_str}.")
-    steps.append("For a guaranteed-minimal form instead, read every TRUE row of the truth "
-                 "table directly as a Sum of Products (one AND-term per TRUE row, OR'd together): "
-                 f"{sop}.")
-
     return {
         "original": original_str,
         "rule_simplified": simplified_str,
         "sum_of_products": sop,
-        "applicable_laws": LAWS,
-        "steps": steps,
+        "applicable_laws": LAWS
     }

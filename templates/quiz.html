@@ -12,20 +12,20 @@
     <div class="card-ledger p-4" id="quizSetupCard">
       <div class="row g-2">
         <div class="col-md-5">
-          <label class="form-label" for="quizTopic">Topic</label>
+          <label class="form-label">Topic</label>
           <select class="form-select" id="quizTopic">
             <option value="All">All Topics</option>
             {% for t in topics %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
           </select>
         </div>
         <div class="col-md-4">
-          <label class="form-label" for="quizCount">Number of Questions</label>
+          <label class="form-label">Number of Questions</label>
           <select class="form-select" id="quizCount">
             <option value="5">5</option><option value="10">10</option><option value="15">15</option>
           </select>
         </div>
         <div class="col-md-3 d-flex align-items-end">
-          <button class="btn btn-accent w-100" id="startQuizBtn"><i class="bi bi-play-fill" aria-hidden="true"></i> Start Quiz</button>
+          <button class="btn btn-accent w-100" id="startQuizBtn"><i class="bi bi-play-fill"></i> Start Quiz</button>
         </div>
       </div>
     </div>
@@ -36,7 +36,7 @@
         <div class="text-body-secondary" id="quizProgress" style="font-size:0.85rem;"></div>
       </div>
       <div id="questionsContainer"></div>
-      <button class="btn btn-accent mt-2" id="submitQuizBtn"><i class="bi bi-send" aria-hidden="true"></i> Submit Quiz</button>
+      <button class="btn btn-accent mt-2" id="submitQuizBtn"><i class="bi bi-send"></i> Submit Quiz</button>
     </div>
 
     <div id="quizResultArea" class="mt-3"></div>
@@ -44,7 +44,7 @@
 
   <div class="col-lg-4">
     <div class="card-ledger p-3">
-      <h3 style="font-size:1rem;"><i class="bi bi-trophy" aria-hidden="true"></i> Leaderboard</h3>
+      <h3 style="font-size:1rem;"><i class="bi bi-trophy"></i> Leaderboard</h3>
       <div id="leaderboardContainer" class="mt-2" style="font-size:0.82rem;">Loading...</div>
     </div>
   </div>
@@ -85,7 +85,7 @@ document.getElementById('startQuizBtn').addEventListener('click', async () => {
       <div class="mb-2" style="font-weight:600;">${i+1}. ${q.question}</div>
       ${Object.entries(q.options).map(([k,v]) => `
         <div class="form-check">
-          <input class="form-check-input" type="radio" name="q_${q.id}" id="q_${q.id}_${k}" value="${k}" aria-label="Leaderboard name filter">
+          <input class="form-check-input" type="radio" name="q_${q.id}" id="q_${q.id}_${k}" value="${k}">
           <label class="form-check-label" for="q_${q.id}_${k}" style="font-size:0.88rem;">${k}. ${v}</label>
         </div>`).join('')}
     </div>
@@ -118,13 +118,6 @@ document.getElementById('submitQuizBtn').addEventListener('click', async () => {
   });
   document.getElementById('quizArea').style.display = 'none';
   const resultArea = document.getElementById('quizResultArea');
-  if (status !== 200 || !data || !data.ok) {
-    resultArea.innerHTML = `<div class="card-ledger p-4">
-      <p class="text-danger">Something went wrong saving your quiz result. Please try again.</p>
-      <button class="btn btn-outline-ledger mt-2" onclick="location.reload()">Retry</button>
-    </div>`;
-    return;
-  }
   resultArea.innerHTML = `<div class="card-ledger p-4">
     <h3 style="font-size:1.2rem;">Score: ${data.score} / ${data.total}</h3>
     ${data.details.map(d => `

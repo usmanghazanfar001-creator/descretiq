@@ -1,89 +1,90 @@
 {% extends "base.html" %}
+{% block title %}DiscreteSolver – Discrete Mathematics Calculator{% endblock %}
+{% block meta_description %}DiscreteSolver is an online Discrete Mathematics Calculator with logic, sets, relations, functions, counting, number theory, quizzes, and practice questions.{% endblock %}
 {% block content %}
-<div class="hero-panel mb-4">
-  <div class="orb orb-a"></div>
-  <div class="orb orb-b"></div>
-  <h1>{{ seo.h1 }}</h1>
+<div class="hero-panel fade-up mb-4">
+  <div class="eyebrow">A Full-Stack Academic Toolkit</div>
+  <h1>Discrete Mathematics Calculator</h1>
   <p class="lead">
-    Enter a problem in logic, sets, graphs, number theory or automata and see it solved one step at a time.
-    Every topic also has a written study guide with worked examples, so you learn the method and not just the answer.
+    Ten interactive modules covering propositional and predicate logic, set theory,
+    functions, relations, counting, number theory, and proof techniques &mdash;
+    with step-by-step working, a quiz engine, and a random practice generator.
+    Built with Flask, SQLite, and Bootstrap 5 as a semester capstone project.
   </p>
-  <a href="#modules" class="btn btn-accent mt-2"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Browse the topics</a>
-  <a href="{{ url_for('pages.learning_path') }}" class="btn btn-outline-ledger mt-2"><i class="bi bi-signpost-2" aria-hidden="true"></i> Where should I start?</a>
+  <a href="#modules" class="btn btn-accent mt-2"><i class="bi bi-grid-3x3-gap"></i> Explore Modules</a>
+  <a href="{{ url_for('quiz.quiz_page') }}" class="btn btn-outline-ledger mt-2"><i class="bi bi-question-circle"></i> Take a Quiz</a>
 </div>
 
 <div class="row g-3 mb-4">
-  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-count="{{ stats.modules }}">0</div><div class="label">Topic pages with calculators</div></div></div>
-  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-count="{{ stats.glossary_terms }}">0</div><div class="label">Glossary terms</div></div></div>
-  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-count="{{ stats.quiz_questions }}">0</div><div class="label">Quiz questions</div></div></div>
-  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-count="{{ stats.practice_problems }}">0</div><div class="label">Practice problems</div></div></div>
+  <div class="col-6 col-md">
+    <div class="stat-tile fade-up"><div class="value">{{ stats.modules }}</div><div class="label">Modules</div></div>
+  </div>
+  <div class="col-6 col-md">
+    <div class="stat-tile fade-up"><div class="value">{{ stats.quiz_questions }}</div><div class="label">Quiz Questions</div></div>
+  </div>
+  <div class="col-6 col-md">
+    <div class="stat-tile fade-up"><div class="value">{{ stats.practice_problems }}</div><div class="label">Practice Problems</div></div>
+  </div>
+  <div class="col-6 col-md">
+    <div class="stat-tile fade-up"><div class="value">{{ stats.quiz_attempts }}</div><div class="label">Quiz Attempts</div></div>
+  </div>
+  <div class="col-6 col-md">
+    <div class="stat-tile fade-up"><div class="value">{{ stats.calculations_run }}</div><div class="label">Calculations Run</div></div>
+  </div>
 </div>
 
-<h2 id="modules" class="mb-3" style="font-size:1.3rem;">Topics</h2>
+<h2 id="modules" class="mb-3" style="font-size:1.3rem;">Modules</h2>
 <div class="row g-3 mb-5">
   {% for m in modules %}
   <div class="col-md-6 col-lg-4">
-    <a href="/{{ m.slug }}" class="module-card reveal">
-      <span class="stamp">Module {{ m.num }}{% if m.gated and not current_user %} <i class="bi bi-lock lock" role="img" aria-label="Free account required" title="Free account required"></i>{% endif %}</span>
-      <div class="icon-badge"><i class="bi {{ m.icon }}" aria-hidden="true"></i></div>
+    <a href="/{{ m.slug }}" class="module-card fade-up">
+      <span class="stamp">MODULE {{ m.num }}</span>
+      <div><i class="bi {{ m.icon }}"></i></div>
       <h3>{{ m.title }}</h3>
-      <p>{{ m.desc }}{% if m.gated and not current_user %} Free account required.{% endif %}</p>
+      <p>{{ m.desc }}</p>
     </a>
   </div>
   {% endfor %}
 </div>
 
-<h2 class="mb-3" style="font-size:1.3rem;">Popular tools and guides</h2>
-<div class="row g-3 mb-5">
-  <div class="col-md-6 col-lg-4">
-    <a href="/predicate-logic-translator" class="module-card reveal">
-      <span class="stamp">Tool</span>
-      <div class="icon-badge"><i class="bi bi-translate" aria-hidden="true"></i></div>
-      <h3>Predicate Logic Translator</h3>
-      <p>Turn an English sentence into a &forall; / &exist; formula, with the predicates and the steps.</p>
-    </a>
+<div class="row g-4 mb-5">
+  <div class="col-lg-7">
+    <div class="card-ledger p-4 h-100">
+      <h2 style="font-size:1.15rem;">About this project</h2>
+      <p class="text-body-secondary" style="font-size:0.9rem;">
+        This application implements the core curriculum of a discrete mathematics
+        course as an interactive calculator suite. Every module performs real
+        computation server-side (no canned answers) and shows step-by-step
+        working wherever the topic supports it &mdash; truth tables, the Euclidean
+        algorithm, equivalence-class construction, and more.
+      </p>
+      <h3 style="font-size:0.95rem; margin-top:1rem;">Key Features</h3>
+      <ul class="text-body-secondary" style="font-size:0.88rem;">
+        <li>Step-by-step evaluation for logic, GCD, and modular arithmetic</li>
+        <li>Interactive truth tables, Venn diagrams, and mapping/arrow diagrams</li>
+        <li>Randomized, timed quizzes with a persistent leaderboard</li>
+        <li>Randomized practice problems with hints and full solutions</li>
+        <li>Admin panel for managing quiz questions and practice problems</li>
+        <li>Calculation history, dark mode, PDF export, and print support</li>
+      </ul>
+    </div>
   </div>
-  {% for key, a in guides %}
-  <div class="col-md-6 col-lg-4">
-    <a href="/{{ key }}" class="module-card reveal">
-      <span class="stamp">Guide</span>
-      <div class="icon-badge"><i class="bi bi-journal-text" aria-hidden="true"></i></div>
-      <h3>{{ a.crumb }}</h3>
-      <p>{{ a.desc }}</p>
-    </a>
+  <div class="col-lg-5">
+    <div class="card-ledger p-4 h-100">
+      <h2 style="font-size:1.15rem;">Team</h2>
+      {% for member in team %}
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;">
+          {{ member.name[0] }}
+        </div>
+        <div>
+          <div style="font-weight:600; font-size:0.9rem;">{{ member.name }}</div>
+          <div class="text-body-secondary" style="font-size:0.8rem;">{{ member.role }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
   </div>
-  {% endfor %}
 </div>
 
-<div class="card-ledger p-4 mb-4 prose">
-  <h2>What makes these discrete mathematics calculators different</h2>
-  <p>Discrete mathematics is usually taught through methods: build a truth table, run the Euclidean algorithm, trace
-  Dijkstra's algorithm, simulate an automaton. If a calculator only prints the final result, you cannot tell where your
-  own working went wrong. Each tool here is built to display the intermediate steps, and each topic page explains the
-  ideas behind them.</p>
-
-  <h3>How to use a topic page</h3>
-  <ol>
-    <li><strong>Try the calculator.</strong> Enter an example (each input shows a sample) and read the steps it produces.</li>
-    <li><strong>Read the study guide</strong> below the calculator: key ideas, two fully worked examples, common mistakes and where the topic is used in computing.</li>
-    <li><strong>Test yourself.</strong> Each guide ends with short questions whose answers are hidden until you open them.</li>
-  </ol>
-
-  <h3>Who it is for</h3>
-  <p>Computer science and mathematics students meeting these topics for the first time, anyone revising for an exam,
-  and self-taught programmers who want to understand the mathematics behind algorithms, databases and hardware.
-  Not sure of the order? The <a href="{{ url_for('pages.learning_path') }}">learning path</a> groups the topics into five stages,
-  and the <a href="{{ url_for('pages.glossary') }}">glossary</a> defines the common terms in plain language.</p>
-
-  <h3>How we keep it accurate</h3>
-  <p>Calculators run deterministic algorithms rather than generating answers, and the numbers in worked examples are checked
-  automatically. Read the <a href="{{ url_for('pages.editorial_policy') }}">editorial and accuracy policy</a>, or
-  <a href="{{ url_for('pages.contact') }}">report a mistake</a> if you find one.</p>
-
-  <h3>Free accounts</h3>
-  <p>Every calculator and study guide is open to everyone. A free account additionally unlocks the timed quizzes,
-  practice problems with hints and full solutions, PDF export and a saved calculation history.
-  <a href="{{ url_for('auth.register') }}">Create an account</a> or <a href="{{ url_for('auth.login') }}">log in</a>.
-  The site is funded by advertising; see <a href="{{ url_for('pages.about') }}">About</a> for details.</p>
-</div>
 {% endblock %}

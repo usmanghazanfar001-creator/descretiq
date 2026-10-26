@@ -1,6 +1,5 @@
 from flask import Blueprint, render_template, request, jsonify
 from logic_engine import number_theory as nt
-from routes.auth import enforce_daily_limit
 
 numtheory_bp = Blueprint("numtheory", __name__)
 
@@ -11,7 +10,6 @@ def numtheory_page():
 
 
 @numtheory_bp.route("/api/numtheory/prime", methods=["POST"])
-@enforce_daily_limit
 def api_prime():
     data = request.get_json()
     n = int(data.get("n"))
@@ -19,7 +17,6 @@ def api_prime():
 
 
 @numtheory_bp.route("/api/numtheory/factorize", methods=["POST"])
-@enforce_daily_limit
 def api_factorize():
     data = request.get_json()
     try:
@@ -30,19 +27,14 @@ def api_factorize():
 
 
 @numtheory_bp.route("/api/numtheory/gcd", methods=["POST"])
-@enforce_daily_limit
 def api_gcd():
     data = request.get_json()
-    try:
-        a, b = int(data.get("a")), int(data.get("b"))
-    except (TypeError, ValueError):
-        return jsonify({"ok": False, "error": "a and b must be integers"}), 400
+    a, b = int(data.get("a")), int(data.get("b"))
     result = nt.gcd_steps(a, b)
     return jsonify({"ok": True, "result": result})
 
 
 @numtheory_bp.route("/api/numtheory/lcm", methods=["POST"])
-@enforce_daily_limit
 def api_lcm():
     data = request.get_json()
     a, b = int(data.get("a")), int(data.get("b"))
@@ -50,22 +42,14 @@ def api_lcm():
 
 
 @numtheory_bp.route("/api/numtheory/extended-euclidean", methods=["POST"])
-@enforce_daily_limit
 def api_extended_euclidean():
     data = request.get_json()
-    try:
-        a, b = int(data.get("a")), int(data.get("b"))
-    except (TypeError, ValueError):
-        return jsonify({"ok": False, "error": "a and b must be integers"}), 400
-    try:
-        result = nt.extended_gcd(a, b)
-    except nt.NumberTheoryError as e:
-        return jsonify({"ok": False, "error": str(e)}), 400
+    a, b = int(data.get("a")), int(data.get("b"))
+    result = nt.extended_gcd(a, b)
     return jsonify({"ok": True, "result": result})
 
 
 @numtheory_bp.route("/api/numtheory/modular-inverse", methods=["POST"])
-@enforce_daily_limit
 def api_modular_inverse():
     data = request.get_json()
     try:
@@ -77,7 +61,6 @@ def api_modular_inverse():
 
 
 @numtheory_bp.route("/api/numtheory/congruence", methods=["POST"])
-@enforce_daily_limit
 def api_congruence():
     data = request.get_json()
     a, b, m = int(data.get("a")), int(data.get("b")), int(data.get("m"))
@@ -85,55 +68,12 @@ def api_congruence():
 
 
 @numtheory_bp.route("/api/numtheory/crt", methods=["POST"])
-@enforce_daily_limit
 def api_crt():
     data = request.get_json()
     try:
         remainders = [int(x) for x in data.get("remainders", [])]
         moduli = [int(x) for x in data.get("moduli", [])]
-    except (TypeError, ValueError):
-        return jsonify({"ok": False, "error": "Remainders and moduli must be integers"}), 400
-    try:
         result = nt.chinese_remainder_theorem(remainders, moduli)
-    except nt.NumberTheoryError as e:
-        # Bad input (mismatched lengths, non-positive modulus, etc.)
-        return jsonify({"ok": False, "error": str(e)}), 400
-    # A domain "no solution exists" is a valid, well-explained result, not an
-    # input error, so it is still returned as ok:True with solvable:False.
-    return jsonify({"ok": True, "result": result})
-
-
-@numtheory_bp.route("/api/numtheory/totient", methods=["POST"])
-@enforce_daily_limit
-def api_totient():
-    data = request.get_json()
-    try:
-        n = int(data.get("n"))
-        result = nt.euler_totient(n)
-        return jsonify({"ok": True, "result": result})
-    except nt.NumberTheoryError as e:
-        return jsonify({"ok": False, "error": str(e)}), 400
-
-
-@numtheory_bp.route("/api/numtheory/fermat", methods=["POST"])
-@enforce_daily_limit
-def api_fermat():
-    data = request.get_json()
-    try:
-        a, p = int(data.get("a")), int(data.get("p"))
-        result = nt.fermats_little_theorem_check(a, p)
-        return jsonify({"ok": True, "result": result})
-    except nt.NumberTheoryError as e:
-        return jsonify({"ok": False, "error": str(e)}), 400
-
-
-@numtheory_bp.route("/api/numtheory/euler-theorem", methods=["POST"])
-@enforce_daily_limit
-def api_euler_theorem():
-    data = request.get_json()
-    try:
-        a, n = int(data.get("a")), int(data.get("n"))
-        result = nt.eulers_theorem_check(a, n)
         return jsonify({"ok": True, "result": result})
     except nt.NumberTheoryError as e:
         return jsonify({"ok": False, "error": str(e)}), 400

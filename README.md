@@ -1,4 +1,4 @@
- # Discrete Mathematics Calculator
+python # Discrete Mathematics Calculator
 
 A full-stack, modular web application implementing an interactive discrete
 mathematics course toolkit: 10 topic modules, a quiz engine, a random
@@ -31,15 +31,9 @@ practice-problem generator, and an admin panel — built with **Flask**,
 - **Module 10 — Practice**: randomized practice problems with hints and
   full solutions, filterable by topic and difficulty.
 - **Admin Panel**: add/remove quiz questions and practice problems, manage
-  users, and review quiz results. Access is restricted to a single admin
-  account you control via `ADMIN_USERNAME`/`ADMIN_PASSWORD` (see "Admin
-  Access" below) — no default credentials are shipped.
+  users, and review quiz results (login: `admin` / `admin123`).
 - **Extras**: dark/light mode, global module search, calculation history log,
   PDF export, print, and copy-to-clipboard on results.
-
-Every module — including Quiz, Practice, and PDF export — is free for any
-logged-in user. There are no paid plans; the app is monetized through
-Google AdSense instead.
 
 ## Project Structure
 
@@ -98,63 +92,13 @@ admin account) are created automatically on first run.
 
 ## Admin Access
 
-Navigate to `/admin/login`. No default admin account is seeded — you
-control exactly who that is:
+Navigate to `/admin/login`.
 
-- **Recommended:** set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in your
-  environment (see `.env.example`) before starting the app. That exact
-  account is created/updated as the sole admin on every startup, so only
-  someone with your server's environment variables can log in as admin.
-- **If left unset:** on first run only, a random strong password is
-  generated for a user named `admin` and printed **once** to the server
-  console/log — it is never shown in the browser or stored anywhere in
-  plaintext. Log in with it, then change it immediately from `/account`.
-- You can also promote an existing normal account to admin by setting
-  `PROMOTE_TO_ADMIN=<your-username>` in the environment and restarting.
+- **Username:** `admin`
+- **Password:** `admin123`
 
-## Deploying to Vercel (or another serverless host)
-
-Vercel's Python runtime has no persistent filesystem — a local SQLite
-file gets wiped on every cold start, which would silently discard all
-users and history. So on Vercel specifically, this app **requires**
-a real hosted Postgres database. `database.py` auto-detects which
-backend to use: set a `DATABASE_URL` environment variable and it uses
-Postgres (via `psycopg2`); leave it unset and it falls back to the local
-SQLite file, which is what `python app.py` and any host with a
-persistent disk (Render, Railway, Fly.io, a VPS) should keep using.
-
-Steps:
-1. Create a free Postgres database — Neon, Supabase, and Vercel Postgres
-   (Vercel Storage tab) all work — and copy its connection string.
-2. In your Vercel project settings, set `DATABASE_URL` to that connection
-   string, plus every other env var from the list above (`SECRET_KEY`,
-   `ADSENSE_PUBLISHER_ID`, etc.).
-3. Deploy. `vercel.json` and `api/index.py` are already in this repo —
-   they route every request to the existing Flask app in `app.py`
-   unchanged. The database schema is created automatically on first
-   request (`db.init_db()` runs at import time and is safe to re-run on
-   every cold start).
-
-**Before relying on this in production:** the Postgres code path in
-`database.py` was written carefully but has not been tested against a
-live Postgres server in the environment that built it (no outbound
-network access there). Run through account creation and login against
-your real Postgres instance before sending real traffic to it. The
-SQLite path remains the well-tested default for non-serverless hosts.
-
-## Monetization — Google AdSense
-
-This app is free for every user; it's monetized entirely through Google
-AdSense rather than paid plans. To enable it:
-
-1. Apply for AdSense with your deployed site's URL.
-2. Once approved, set `ADSENSE_PUBLISHER_ID` (e.g. `pub-1234567890123456`)
-   as an environment variable. This automatically:
-   - serves the required `/ads.txt` file at the site root, and
-   - loads the AdSense script tag in `base.html` on every page.
-3. Place actual `<ins class="adsbygoogle">` ad units in whichever
-   templates you want ads to appear (e.g. in `home.html` or the sidebar in
-   `base.html`) once AdSense gives you ad unit codes from your dashboard.
+> Change these credentials before any real deployment — they are seeded
+> for demonstration purposes only.
 
 ## Notes on Scope
 
@@ -173,5 +117,5 @@ capstone.
 |------------|-----------------------------------|
 | Frontend   | HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js, Bootstrap Icons |
 | Backend    | Python, Flask (Blueprints, MVC-style) |
-| Database   | SQLite by default; PostgreSQL automatically when `DATABASE_URL` is set (required on serverless hosts like Vercel) |
+| Database   | SQLite (built-in `sqlite3` module) |
 | PDF Export | ReportLab                         |
