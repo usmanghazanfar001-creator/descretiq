@@ -15,8 +15,8 @@
 <div class="row g-3 mb-4">
   <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-count="{{ stats.modules }}">0</div><div class="label">Topic pages with calculators</div></div></div>
   <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-count="{{ stats.glossary_terms }}">0</div><div class="label">Glossary terms</div></div></div>
-  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-count="{{ stats.quiz_questions }}">0</div><div class="label">Quiz questions</div></div></div>
-  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-count="{{ stats.practice_problems }}">0</div><div class="label">Practice problems</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-stat="quiz_questions" data-count="{{ stats.quiz_questions }}">0</div><div class="label">Quiz questions</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-stat="practice_problems" data-count="{{ stats.practice_problems }}">0</div><div class="label">Practice problems</div></div></div>
 </div>
 
 <h2 id="modules" class="mb-3" style="font-size:1.3rem;">Topics</h2>
@@ -35,14 +35,16 @@
 
 <h2 class="mb-3" style="font-size:1.3rem;">Popular tools and guides</h2>
 <div class="row g-3 mb-5">
+  {% for key, t in tools %}
   <div class="col-md-6 col-lg-4">
-    <a href="/predicate-logic-translator" class="module-card reveal">
+    <a href="/{{ key }}" class="module-card reveal">
       <span class="stamp">Tool</span>
-      <div class="icon-badge"><i class="bi bi-translate" aria-hidden="true"></i></div>
-      <h3>Predicate Logic Translator</h3>
-      <p>Turn an English sentence into a &forall; / &exist; formula, with the predicates and the steps.</p>
+      <div class="icon-badge"><i class="bi {{ t.icon }}" aria-hidden="true"></i></div>
+      <h3>{{ t.crumb }}</h3>
+      <p>{{ t.desc }}</p>
     </a>
   </div>
+  {% endfor %}
   {% for key, a in guides %}
   <div class="col-md-6 col-lg-4">
     <a href="/{{ key }}" class="module-card reveal">
@@ -86,4 +88,22 @@
   <a href="{{ url_for('auth.register') }}">Create an account</a> or <a href="{{ url_for('auth.login') }}">log in</a>.
   The site is funded by advertising; see <a href="{{ url_for('pages.about') }}">About</a> for details.</p>
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// The page is rendered without a database query; fetch the live content counts afterwards (cached on the server).
+fetch('/api/stats', { headers: { 'Accept': 'application/json' } })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    if (!d) return;
+    document.querySelectorAll('.stat-tile .value[data-stat]').forEach((el) => {
+      const n = d[el.dataset.stat];
+      if (typeof n !== 'number' || n === parseInt(el.dataset.count, 10)) return;
+      el.dataset.count = n;                                   // picked up if the count-up has not started yet
+      if (el.textContent !== '0') el.textContent = n.toLocaleString();   // already animated: show the real number
+    });
+  })
+  .catch(() => {});
+</script>
 {% endblock %}

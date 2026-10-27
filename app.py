@@ -341,14 +341,12 @@ def create_app():
 
 app = create_app()
 
-# Make sure the SQLite DB/tables exist whether we're started via
-# `python app.py` (dev) or via gunicorn/another WSGI server (production).
-# Doing this only inside `if __name__ == "__main__"` meant the DB was
-# never created in production, so every calculator route that logs a
-# result via db.log_history() failed with "no such table: history".
-db.init_db()
-
+# The database is initialised lazily: db.get_connection() runs db.init_db() once, just before the first database
+# use, under gunicorn/Vercel as well as `python app.py`. (Initialising at import time put the whole schema/admin
+# setup on every serverless cold start, even for pages that never use the database.) In dev we still do it up front
+# so the generated admin password is printed at start-up.
 if __name__ == "__main__":
     import os
+    db.ensure_initialised()
     port = int(os.environ.get("PORT", 5000))
     app.run(debug=True, host="0.0.0.0", port=port)

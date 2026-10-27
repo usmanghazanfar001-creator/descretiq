@@ -62,3 +62,12 @@ Hamming code worked example · Bayes' theorem examples. Each guide should answer
 ## 6. What to track weekly
 Indexed pages (Pages report) · impressions and average position for the six target queries · clicks and CTR · Bing Webmaster impressions.
 New sites usually take months; nothing here guarantees a ranking.
+
+---
+
+## Update (late October)
+The Search Console queries list is unchanged from two weeks earlier (same terms, same impression counts), so Google is still not showing the site more.
+The new pages (`/transitive-closure-calculator`, `/predicate-logic-translator`, the four guides) need to be **discovered and indexed** before they can rank:
+resubmit the sitemap, request indexing for each new URL, and run `python scripts/indexnow.py` after each deploy. Then check Indexing → Pages in a week:
+if the new URLs show "Discovered – currently not indexed" or "Crawled – currently not indexed", Google has seen them and is waiting for stronger signals, which means links from other sites
+(see section 4). If they do not appear at all, send me what URL Inspection says and I will look for a technical cause.

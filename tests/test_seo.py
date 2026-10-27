@@ -274,9 +274,9 @@ def test_real_404_not_soft_404(client):
 
 
 def test_real_500(client, monkeypatch):
-    import database
+    import routes.main as rmain
     def boom(*a, **k): raise RuntimeError("simulated failure")
-    monkeypatch.setattr(database, "get_connection", boom)
+    monkeypatch.setattr(rmain, "cached_counts", boom)          # an unexpected error while rendering the home page
     A.app.config.update(PROPAGATE_EXCEPTIONS=False, TESTING=False)
     try:
         r = client.get("/", base_url=BASE, headers={"X-Forwarded-Proto": "https"})

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-3">
+  <h1 style="font-size:1.7rem;">{{ seo.h1 }}</h1>
+  <p class="text-body-secondary" style="max-width:70ch;">
+    Enter a set and a relation (a list of pairs) and get its transitive closure, the smallest transitive relation that contains it, with the steps
+    shown. You can also compute the reflexive, symmetric or reflexive + transitive closure.
+  </p>
+</div>
+
+<div class="card-ledger p-4 mb-3">
+  <form id="tcForm" novalidate>
+    <div class="row g-2">
+      <div class="col-md-4">
+        <label class="form-label" for="tcSet">Set A</label>
+        <input type="text" class="form-control mono" id="tcSet" value="1,2,3,4" autocomplete="off">
+      </div>
+      <div class="col-md-5">
+        <label class="form-label" for="tcPairs">Relation R (pairs)</label>
+        <input type="text" class="form-control mono" id="tcPairs" value="(1,2),(2,3),(3,4),(4,2)" autocomplete="off">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="tcType">Closure type</label>
+        <select class="form-select" id="tcType">
+          <option value="transitive" selected>Transitive</option>
+          <option value="reflexive-transitive">Reflexive + transitive</option>
+          <option value="reflexive">Reflexive</option>
+          <option value="symmetric">Symmetric</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-accent mt-3"><i class="bi bi-play" aria-hidden="true"></i> Compute closure</button>
+  </form>
+  <div class="result-panel" id="tcResult" aria-live="polite"></div>
+</div>
+
+{% include '_seo_sections.html' %}
+{% include '_faq.html' %}
+{% include '_related.html' %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pairsText = (a) => a.map((p) => `(${p[0]},${p[1]})`).join(', ');
+async function runClosure() {
+  const panel = document.getElementById('tcResult');
+  panel.innerHTML = '<span class="text-body-secondary">Computing...</span>';
+  const {status, data} = await postJSON('/api/relations/closure', {
+    set: document.getElementById('tcSet').value,
+    pairs: document.getElementById('tcPairs').value,
+    closure_type: document.getElementById('tcType').value
+  });
+  if (status !== 200) { panel.innerHTML = `<div class="text-danger">${esc(data.error || 'Could not compute the closure.')}</div>`; return; }
+  const r = data.result;
+  panel.innerHTML = `<div id="tcContent">
+    <div class="result-title">Original relation R (${r.original.length} pairs)</div><p class="mono">${esc(pairsText(r.original))}</p>
+    <div class="result-title">${esc(r.closure_type)} closure (${r.closure.length} pairs)</div><p class="mono">${esc(pairsText(r.closure))}</p>
+    ${stepsHTML(r.steps, 'Step-by-step')}
+  </div>`;
+  panel.insertAdjacentHTML('beforeend', resultToolbarHTML('tcContent', 'Transitive Closure'));
+}
+document.getElementById('tcForm').addEventListener('submit', (e) => { e.preventDefault(); runClosure(); });
+// app.min.js is deferred, so postJSON / stepsHTML exist from DOMContentLoaded onward, not while this inline script runs.
+document.addEventListener('DOMContentLoaded', runClosure);
+</script>
+{% endblock %}

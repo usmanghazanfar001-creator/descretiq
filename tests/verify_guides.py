@@ -212,6 +212,28 @@ fibs = [None, 1, 1]
 for n in range(3, 101): fibs.append(fibs[-1] + fibs[-2])
 check(all(fibs[n] < 2**n for n in range(1, 101)), "article: F(n) < 2^n")
 
+# --- Transitive closure page (content/seo.py): the Warshall table is recomputed step by step
+def warshall_log(R, V):
+    cur = set(R); log = [("start", "none (R itself)", len(cur))]
+    for k in V:
+        new = sorted((i, j) for i in V for j in V if (i, k) in cur and (k, j) in cur and (i, j) not in cur)
+        cur |= set(new); log.append((str(k), new, len(cur)))
+    return log
+from content.seo import EXTRA_TOOLS
+sec = next(x for x in EXTRA_TOOLS["transitive-closure-calculator"]["sections"] if x["id"] == "warshall")
+tbl = next(b for b in sec["blocks"] if b[0] == "table")
+log = warshall_log({(1,2),(2,3),(3,4),(4,2)}, [1, 2, 3, 4])
+check(len(tbl[2]) == len(log), "closure page: one row per step")
+for row, (k, new, total) in zip(tbl[2], log):
+    if k == "start":
+        ok = row[1].startswith("none")
+    elif not new:
+        ok = row[1].startswith("none")                        # e.g. "none (nothing points to 1)"
+    else:
+        ok = row[1] == ", ".join(f"({a},{b})" for a, b in new)
+    check(row[0] == k and ok and row[2] == str(total), f"closure page: Warshall row {k}")
+check(log[-1][2] == 12, "closure page: 12 pairs in the final closure")
+
 # --- schema
 from routes.main import MODULES
 calculators = {m["slug"] for m in MODULES if not m.get("gated")}

@@ -279,3 +279,18 @@ FAQS["predicate-logic-translator"] = [
      "No. Predicate names are conventions, and many formulas are logically equivalent. For example, “No A are B” can be written "
      "∀x (A(x) → ¬B(x)) or ¬∃x (A(x) ∧ B(x)). The translator shows the common equivalent form alongside its answer."),
 ]
+
+FAQS["transitive-closure-calculator"] = [
+    ("What is the transitive closure of a relation?",
+     "It is the smallest transitive relation that contains the original: you keep every pair of R and add (a, c) whenever there is a chain "
+     "from a to c. In a graph it is the “can reach” relation."),
+    ("How do you find the transitive closure?",
+     "Repeatedly add (a, c) whenever (a, b) and (b, c) are already present, until nothing new appears. Warshall's algorithm does this "
+     "systematically by letting each element act in turn as the intermediate stop, which guarantees every chain is found."),
+    ("What is the difference between the transitive closure and the reflexive-transitive closure?",
+     "The reflexive-transitive closure is the transitive closure plus (a, a) for every element of the set. It means reachable in zero or more "
+     "steps, while the transitive closure alone means reachable in one or more steps."),
+    ("How is the transitive closure related to graphs?",
+     "A relation on a set is a directed graph, with an arrow from a to b for each pair (a, b). Its transitive closure has an arrow from a to c "
+     "exactly when there is a path from a to c, so it records reachability."),
+]

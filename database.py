@@ -26,6 +26,7 @@ traffic at it.
 import os
 import re
 import hashlib
+import threading
 from datetime import datetime, timedelta
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -91,7 +92,8 @@ class _PGConnection:
         self._conn.close()
 
 
-def get_connection():
+def _connect():
+    """Open a raw connection. Use get_connection() everywhere except inside init_db()."""
     if USE_POSTGRES:
         return _PGConnection(DATABASE_URL)
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
@@ -99,6 +101,34 @@ def get_connection():
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
+
+
+# --- Lazy initialisation ---------------------------------------------------------------------------------
+# init_db() (schema, migrations, admin provisioning from env vars, seeding) used to run while the app module
+# was being imported, i.e. on EVERY serverless cold start, even for pages that never touch the database (guides,
+# tool pages, the glossary...). It now runs exactly once per process, immediately before the first database use,
+# with unchanged logic. Anything that needs the database still sees a fully initialised one.
+_init_lock = threading.RLock()
+_init_state = {"done": False, "running": False}
+
+
+def ensure_initialised():
+    if _init_state["done"]:
+        return
+    with _init_lock:                      # other threads wait here until initialisation has finished
+        if _init_state["done"] or _init_state["running"]:   # 'running' = re-entrant call from init_db itself
+            return
+        _init_state["running"] = True
+        try:
+            init_db()
+            _init_state["done"] = True
+        finally:
+            _init_state["running"] = False
+
+
+def get_connection():
+    ensure_initialised()
+    return _connect()
 
 
 SCHEMA_SQLITE = """
@@ -461,7 +491,8 @@ def _provision_admin_account(conn):
 
 
 def init_db():
-    conn = get_connection()
+    """Create/upgrade the schema and apply env-driven setup. Called once, lazily, by ensure_initialised()."""
+    conn = _connect()
     conn.executescript(SCHEMA)
     conn.commit()
     migrate_db(conn)

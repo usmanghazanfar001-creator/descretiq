@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, jsonify, request, Response, current_app, send_from_directory
 import os
+import time
 import database as db
 from routes.auth import login_required, current_user
 from content.glossary import GLOSSARY
@@ -55,23 +56,61 @@ MODULES = [
      "desc": "Random problems with hints and solutions.", "num": "22"},
 ]
 
+# --- Home-page content counts ----------------------------------------------------------------------------------
+# The two stat tiles (quiz questions / practice problems) used to be counted with a fresh database connection on
+# every home-page request. The page now renders from the last known counts and never touches the database; the
+# browser then asks /api/stats for the live numbers (cached here for 10 minutes).
+SEED_COUNTS = {"quiz_questions": 18, "practice_problems": 7}      # what a fresh database is seeded with (tested)
+_COUNTS = {"value": None, "at": 0.0}
+_COUNTS_TTL = 600
+
+
+def cached_counts():
+    """Last known counts, or the seeded defaults. Never touches the database."""
+    return dict(_COUNTS["value"] or SEED_COUNTS)
+
+
+def refresh_counts():
+    """Read the counts from the database, at most once per _COUNTS_TTL seconds."""
+    now = time.time()
+    if _COUNTS["value"] and now - _COUNTS["at"] < _COUNTS_TTL:
+        return dict(_COUNTS["value"])
+    conn = db.get_connection()
+    try:
+        q = conn.execute("SELECT COUNT(*) c FROM quiz_questions").fetchone()["c"]
+        p = conn.execute("SELECT COUNT(*) c FROM practice_problems").fetchone()["c"]
+    finally:
+        conn.close()
+    _COUNTS["value"] = {"quiz_questions": q, "practice_problems": p}
+    _COUNTS["at"] = now
+    return dict(_COUNTS["value"])
+
+
+@main_bp.route("/api/stats")
+def api_stats():
+    try:
+        counts = refresh_counts()
+    except Exception:                      # database unavailable: show what we last knew rather than an error
+        counts = cached_counts()
+    resp = jsonify(counts)
+    resp.headers["Cache-Control"] = "public, max-age=300, s-maxage=600"
+    return resp
+
+
 @main_bp.route("/")
 def home():
-    conn = db.get_connection()
-    q_count = conn.execute("SELECT COUNT(*) c FROM quiz_questions").fetchone()["c"]
-    p_count = conn.execute("SELECT COUNT(*) c FROM practice_problems").fetchone()["c"]
-    conn.close()
+    counts = cached_counts()
     # Only describe what the site offers. Usage counters (attempts, calculations
     # run) were removed: on a young site they show small or zero numbers, which
     # reads as "nobody uses this" to visitors and reviewers alike.
     calculators = [m for m in MODULES if not m.get("gated")]
     stats = {
         "modules": len(calculators),
-        "quiz_questions": q_count,
-        "practice_problems": p_count,
+        "quiz_questions": counts["quiz_questions"],
+        "practice_problems": counts["practice_problems"],
         "glossary_terms": len(GLOSSARY),
     }
-    return render_template("home.html", modules=MODULES, stats=stats, guides=list(ARTICLES.items()))
+    return render_template("home.html", modules=MODULES, stats=stats, guides=list(ARTICLES.items()), tools=list(EXTRA_TOOLS.items()))
 
 
 @main_bp.route("/history")

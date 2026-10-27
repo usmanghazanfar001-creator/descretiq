@@ -70,23 +70,18 @@ TOOLS = {
             ("set-theory", "Set theory calculator", "domains and codomains are sets"),
             ("counting", "Counting and pigeonhole calculator", "the pigeonhole principle explains why some functions cannot be injective")]),
  "relations": dict(
-   title="Transitive Closure Calculator – Relation Properties",
-   h1="Transitive Closure & Relations Calculator",
-   desc="Free transitive closure calculator: compute reflexive, symmetric and transitive closures, check relation properties and compose relations step by step.",
-   crumb="Transitive Closure Calculator",
-   related=[("functions", "Functions calculator", "functions are relations with exactly one output per input"),
+   title="Relations Calculator – Properties, Closures & Composition",
+   h1="Relations Calculator: Properties, Closures & Composition",
+   desc="Free relations calculator: test reflexive, symmetric, antisymmetric and transitive properties, find equivalence classes and compose relations step by step.",
+   crumb="Relations Calculator",
+   related=[("transitive-closure-calculator", "Transitive closure calculator", "a dedicated tool with the Warshall walk-through"),
+            ("functions", "Functions calculator", "functions are relations with exactly one output per input"),
             ("graph-theory", "Graph theory calculator", "a relation on a set is a directed graph"),
             ("matrices", "Matrix calculator", "relations can be stored and composed as Boolean matrices"),
             ("set-theory", "Set theory calculator", "a relation is a subset of a Cartesian product")],
-   sections=[dict(id="find-transitive-closure", heading="How to find the transitive closure of a relation", blocks=[
-     ("p", "The **transitive closure** of a relation R is the smallest relation that contains R and is transitive: whenever it holds a pair (a, b) and a pair (b, c), it must also hold (a, c). In graph terms it answers “can I get from a to c by following one or more arrows?”"),
-     ("ol", ["List the pairs of R and draw them as arrows between elements.",
-             "For every pair (a, b) and (b, c) in the list, add (a, c) if it is not there already.",
-             "Repeat step 2 with the enlarged list until a full pass adds nothing new.",
-             "The final list is the transitive closure. Warshall's algorithm does the same job by allowing one more intermediate element at a time."]),
-     ("h3", "Worked example"),
-     ("p", "Let A = {1, 2, 3, 4} and R = {(1,2), (2,3), (3,4), (4,2)}. Following arrows: 1 reaches 2, then 3, then 4. The elements 2, 3 and 4 form a loop (2 → 3 → 4 → 2), so each of them reaches all of 2, 3 and 4, including itself."),
-     ("p", "The transitive closure therefore has 12 pairs: (1,2), (1,3), (1,4), (2,2), (2,3), (2,4), (3,2), (3,3), (3,4), (4,2), (4,3), (4,4). Enter the set and pairs in the **Closure** tab and choose *Transitive* to check it. *Reflexive + Transitive* additionally adds (a, a) for every element."),
+   sections=[dict(id="closures", heading="Closures: making a relation reflexive, symmetric or transitive", blocks=[
+     ("p", "The **Closure** tab adds the fewest pairs needed to give a relation a property: the reflexive closure adds every missing (a, a), the symmetric closure adds every missing reverse pair, and the transitive closure adds every pair joined by a chain of existing pairs."),
+     ("p", "For the transitive closure, with a full worked example and Warshall's algorithm, use the dedicated [transitive closure calculator](/transitive-closure-calculator)."),
    ])]),
  "counting": dict(
    title="Permutations & Combinations Calculator – Counting Steps",
@@ -124,7 +119,8 @@ TOOLS = {
    related=[("graph-algorithms", "Graph algorithms calculator (BFS, DFS, Dijkstra)", "runs search and shortest-path algorithms on your graph"),
             ("trees", "Binary tree calculator", "a tree is a connected graph with no cycles"),
             ("matrices", "Matrix calculator", "adjacency matrices count walks between vertices"),
-            ("relations", "Relations calculator", "every relation on a set is a directed graph")]),
+            ("relations", "Relations calculator", "every relation on a set is a directed graph"),
+            ("transitive-closure-calculator", "Transitive closure calculator", "computes which vertices can reach which")]),
  "graph-algorithms": dict(
    title="Graph Algorithms Calculator – BFS, DFS & Dijkstra Steps",
    h1="Graph Algorithms Calculator: BFS, DFS & Dijkstra",
@@ -258,7 +254,58 @@ TOOLS = {
 
 # ---- Tool pages that are not numbered modules in the sidebar ----------------------------------------------
 EXTRA_TOOLS = {
+ "transitive-closure-calculator": dict(
+   icon="bi-diagram-3",
+   title="Transitive Closure Calculator – Step-by-Step Warshall",
+   h1="Transitive Closure Calculator: Step-by-Step with Warshall's Algorithm",
+   desc="Free transitive closure calculator: enter a set and a relation to get the transitive, reflexive or symmetric closure with every step explained. Try it now.",
+   crumb="Transitive Closure Calculator",
+   related=[("relations", "Relations calculator", "tests reflexive, symmetric, antisymmetric and transitive properties"),
+            ("graph-theory", "Graph theory calculator", "the closure answers reachability questions on a directed graph"),
+            ("matrices", "Matrix calculator", "Warshall's algorithm works on a Boolean adjacency matrix"),
+            ("graph-algorithms", "Graph algorithms calculator (BFS, DFS, Dijkstra)", "other ways to find which vertices can reach which")],
+   sections=[
+     dict(id="what-is", heading="What is the transitive closure of a relation?", blocks=[
+       ("p", "A relation R is **transitive** if whenever it contains (a, b) and (b, c) it also contains (a, c). The **transitive closure** of R is the smallest transitive relation that contains R: you keep R's pairs and add only the shortcut pairs that transitivity forces."),
+       ("p", "Think of R as arrows between elements. The transitive closure has an arrow from a to c exactly when you can get from a to c by following one or more arrows. That is why it answers “can A eventually reach B?” in graphs, ancestry trees and dependency lists."),
+     ]),
+     dict(id="warshall", heading="How to find it: Warshall's algorithm", blocks=[
+       ("ol", ["List the pairs of R. These are all kept in the answer.",
+               "Take the elements one at a time as an intermediate stop k. For every pair (i, k) and (k, j) already present, add (i, j) if it is missing.",
+               "After every element has been used as a stop, no further pairs can be added. The list is the transitive closure."]),
+       ("p", "Worked example. Let A = {1, 2, 3, 4} and R = {(1,2), (2,3), (3,4), (4,2)}. Using each element as the intermediate stop in turn:"),
+       ("table", ["Stop k", "Pairs added", "Pairs in total"], [
+         ["start", "none (R itself)", "4"],
+         ["1", "none (nothing points to 1)", "4"],
+         ["2", "(1,3), (4,3)", "6"],
+         ["3", "(1,4), (2,4), (4,4)", "9"],
+         ["4", "(2,2), (3,2), (3,3)", "12"]]),
+       ("p", "The transitive closure has 12 pairs. The elements 2, 3 and 4 form a loop (2 → 3 → 4 → 2), so each of them reaches all of 2, 3 and 4, including itself, while 1 reaches everything but is reached by nothing. The calculator above is set to this example."),
+     ]),
+     dict(id="other-closures", heading="The other closures it computes", blocks=[
+       ("ul", ["**Reflexive closure:** adds (a, a) for every element a of the set.",
+               "**Symmetric closure:** adds the reverse (b, a) of every pair (a, b).",
+               "**Reflexive + transitive closure:** the transitive closure with every (a, a) added. It means “reachable in zero or more steps”."]),
+       ("p", "The set A matters: it decides which elements exist, and so which (a, a) pairs the reflexive closure must add."),
+     ]),
+     dict(id="vs-transitive", heading="Transitive closure versus a transitive relation", blocks=[
+       ("p", "A relation either is transitive or is not; the closure is a new relation built from it. If R is already transitive, its transitive closure is R itself. If not, the closure is R plus the missing shortcut pairs. Taking the closure twice changes nothing."),
+     ]),
+     dict(id="uses", heading="Where the transitive closure is used", blocks=[
+       ("ul", ["**Reachability in graphs:** which vertices can be reached from which, in networks and state machines.",
+               "**Databases:** recursive queries such as “all managers above this employee” are transitive closures of a manager-of relation.",
+               "**Dependency resolution:** build systems and package managers need every direct and indirect dependency of an item.",
+               "**Permissions and inheritance:** a group of a group of a group inherits access, which is a closure over “member of”."]),
+     ]),
+     dict(id="mistakes", heading="Common mistakes", blocks=[
+       ("ul", ["Stopping after one pass. New shortcut pairs can create further shortcuts, so repeat until nothing new appears (Warshall's algorithm handles this by its ordering).",
+               "Forgetting loops. In a cycle every element reaches itself, so pairs such as (2,2) belong in the closure.",
+               "Adding pairs that are not forced by a chain. The closure is the smallest transitive relation, nothing more.",
+               "Mixing up transitive and reflexive-transitive closure: only the second adds (a, a) for elements that are not on a cycle."]),
+     ]),
+   ]),
  "predicate-logic-translator": dict(
+   icon="bi-translate",
    title="Predicate Logic Translator – English to Logic Converter",
    h1="Predicate Logic Translator: English to Logic Converter",
    desc="Free predicate logic translator: type an English sentence and get its ∀ and ∃ formula, the predicates, a plain-English reading and the steps. Try it now.",

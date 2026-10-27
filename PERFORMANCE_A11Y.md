@@ -87,3 +87,32 @@ Other ideas I did not implement, because they need testing on Vercel and carry t
 
 ## Update: padlock icon on Quiz / Practice
 It marks pages that need a free account, but it was shown to logged-in users too. It now appears only when you are logged out (sidebar and home cards).
+
+---
+
+## Update: server and delivery speed (Oct 2026)
+PageSpeed mobile is now 75 / 100 / 100 / 100. The remaining Performance gap is the ad scripts (see above). These changes cut what your own server does:
+
+1. **Lazy database start-up.** `init_db()` (schema, migrations, admin setup from env vars, seeding) used to run while the app was imported, i.e. on every
+   serverless cold start, even for pages that never use the database. It now runs once per process, just before the first database use, with unchanged
+   logic (`database.ensure_initialised()`). Measured on fresh processes with the admin env vars set: first response **~350 ms → ~230 ms** on local SQLite;
+   on hosted Postgres it also skips the connection and about seven round trips. Tests cover: no database access for content pages, exactly-once init under
+   concurrent requests, no deadlock if init re-enters `get_connection()`, and a failed init is retried.
+2. **Home page no longer queries the database.** It used to open a Postgres connection on every view just to count quiz questions and practice problems.
+   It now renders from last-known counts and the browser fetches `/api/stats` (cached 10 minutes, falls back to the last known counts if the database is down).
+3. **Static files from the CDN.** Previously `vercel.json` sent *everything*, including CSS, JS and fonts, to the Python function (a local `vercel build` showed
+   0 static files in the output). Now `static/**` is built as static output: Vercel serves it from its CDN with Brotli, and anything not found still falls back to Flask.
+   I validated the build output with Vercel's own CLI (20 static files, route order `headers → filesystem → function`), but I could not test the live behaviour.
+
+### Roll out the `vercel.json` change safely
+1. Push to a branch so Vercel makes a **Preview** deployment (do not merge to production yet).
+2. Open the preview URL: the site must look normal (styled, icons and fonts loading).
+3. `curl -sI -H "Accept-Encoding: br" https://<preview-url>/static/css/app.min.css` should return `200`, `cache-control: public, max-age=31536000, immutable` and `content-encoding: br`.
+4. If anything looks wrong, restore the previous file and redeploy:
+   `{"builds":[{"src":"api/index.py","use":"@vercel/python"}],"routes":[{"src":"/(.*)","dest":"api/index.py"}]}`
+5. Then merge.
+
+## Update: dedicated Transitive Closure Calculator page
+`/transitive-closure-calculator` (Search Console showed "transitive closure calculator" with 5 impressions). It reuses the Relations engine, includes a step-by-step
+Warshall walk-through (recomputed by `tests/verify_guides.py`), FAQ schema, and is linked from the home page, Guides hub, Relations, Graph Theory and the sitemap.
+The Relations page was retargeted to "properties, closures and composition" so the two pages don't compete for the same query.

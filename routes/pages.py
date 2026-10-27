@@ -82,3 +82,8 @@ def _article_view(slug):
 
 for _slug in ARTICLES:
     pages_bp.add_url_rule("/" + _slug, endpoint="article_" + _slug.replace("-", "_"), view_func=_article_view(_slug))
+
+
+@pages_bp.route("/transitive-closure-calculator")
+def transitive_closure_calculator():
+    return render_template("closure_calculator.html")
