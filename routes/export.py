@@ -1,5 +1,4 @@
-import io
-from flask import Blueprint, request, send_file, jsonify
+from flask import Blueprint, request, Response, jsonify
 from routes.auth import premium_required
 
 export_bp = Blueprint("export", __name__)
@@ -8,31 +7,24 @@ export_bp = Blueprint("export", __name__)
 @export_bp.route("/api/export/pdf", methods=["POST"])
 @premium_required
 def export_pdf():
-    """Exports a simple text/HTML result summary as a PDF using reportlab."""
+    """Render a calculator result as a branded PDF (see logic_engine/pdf_report.py for the payload format).
+
+    The browser sends the *structure* of the on-screen result (tables, headings, lists, the entered inputs). The older
+    payload {"title", "lines"} is still accepted so a cached copy of the old JavaScript keeps working."""
     try:
-        from reportlab.lib.pagesizes import letter
-        from reportlab.lib.units import inch
-        from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
-        from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+        from logic_engine import pdf_report
     except ImportError:
-        return jsonify({"ok": False, "error": "reportlab is not installed on the server."}), 500
-
-    data = request.get_json()
-    title = data.get("title", "Discrete Mathematics Calculator - Result")
-    lines = data.get("lines", [])
-
-    buf = io.BytesIO()
-    doc = SimpleDocTemplate(buf, pagesize=letter, topMargin=0.75 * inch, bottomMargin=0.75 * inch)
-    styles = getSampleStyleSheet()
-    title_style = ParagraphStyle("TitleStyle", parent=styles["Title"], fontSize=18, spaceAfter=16)
-    body_style = ParagraphStyle("BodyStyle", parent=styles["Normal"], fontSize=11, spaceAfter=8, leading=16)
-
-    story = [Paragraph(title, title_style), Spacer(1, 8)]
-    for line in lines:
-        safe = str(line).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-        story.append(Paragraph(safe, body_style))
-
-    doc.build(story)
-    buf.seek(0)
-    return send_file(buf, mimetype="application/pdf", as_attachment=True,
-                      download_name="discrete_math_result.pdf")
+        return jsonify({"ok": False, "error": "PDF export is not available on this server."}), 500
+    try:
+        payload = pdf_report.clean_payload(request.get_json(silent=True))
+    except ValueError as e:
+        return jsonify({"ok": False, "error": str(e)}), 400
+    try:
+        pdf = pdf_report.render_pdf(payload)
+    except Exception:                                    # a layout failure must never look like a bad request
+        from flask import current_app
+        current_app.logger.exception("PDF export failed")
+        return jsonify({"ok": False, "error": "Sorry, the PDF could not be created. Please try again."}), 500
+    name = pdf_report.filename_for(payload["title"])
+    return Response(pdf, mimetype="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="{name}"', "Cache-Control": "no-store"})
