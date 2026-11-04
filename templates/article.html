@@ -7,6 +7,15 @@
     {% for para in seo.intro %}<p>{{ para | inline_md }}</p>{% endfor %}
   </div>
   {% include '_seo_sections.html' %}
+  {% if seo.faqs %}
+  <section class="card-ledger p-4 mt-4 prose" id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    {% for q, a in seo.faqs %}
+    <h3 style="font-size:1.02rem; margin-top:1.1rem;">{{ q }}</h3>
+    <p>{{ a | inline_md }}</p>
+    {% endfor %}
+  </section>
+  {% endif %}
   {% if seo.cta %}
   <div class="card-ledger p-4 mt-4">
     <h2 style="font-size:1.15rem;">Try it yourself</h2>
@@ -15,5 +24,13 @@
   </div>
   {% endif %}
   {% include '_related.html' %}
+  {% if seo.references %}
+  <section class="mt-4" id="references" aria-labelledby="references-heading">
+    <h2 id="references-heading" style="font-size:1.1rem;">References and further reading</h2>
+    <ul class="small text-body-secondary">
+      {% for r in seo.references %}<li>{{ r }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 </article>
 {% endblock %}

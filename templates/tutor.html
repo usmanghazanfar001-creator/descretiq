@@ -107,7 +107,7 @@ document.getElementById('tutorForm').addEventListener('submit', async (e) => {
   let fullText = '';
 
   if (data.verified) {
-    badgeRow.innerHTML = '<span class="badge badge-true"><i class="bi bi-check-circle" aria-hidden="true"></i> Verified by ' + data.topic + ' calculator</span>';
+    badgeRow.innerHTML = '<span class="badge badge-true"><i class="bi bi-check-circle" aria-hidden="true"></i> Verified by ' + escapeHtml(data.topic) + ' calculator</span>';
     formulaEl.textContent = data.formula ? ('Formula: ' + data.formula) : '';
     structured.innerHTML = '<div class="mono">' + escapeHtml(JSON.stringify(data.result, null, 2)) + '</div>';
     fullText = data.question_restated + '\n\n' + formulaEl.textContent + '\n\n' + JSON.stringify(data.result, null, 2) + '\n\n' + data.explanation;

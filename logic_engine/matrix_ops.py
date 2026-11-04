@@ -5,6 +5,9 @@ class MatrixError(Exception):
     pass
 
 
+MAX_DIM = 8   # cofactor expansion is O(n!); 8x8 is instant, 80x80 would never finish
+
+
 def parse_matrix(text):
     """Parses '1,2;3,4' (rows separated by ';', entries by ',') into a
     list of lists of floats/ints."""
@@ -32,6 +35,8 @@ def parse_matrix(text):
         elif len(parsed_row) != width:
             raise MatrixError("All rows must have the same number of columns.")
         matrix.append(parsed_row)
+        if len(matrix) > MAX_DIM or len(parsed_row) > MAX_DIM:
+            raise MatrixError(f"Matrices are limited to {MAX_DIM}x{MAX_DIM} here.")
     return matrix
 
 

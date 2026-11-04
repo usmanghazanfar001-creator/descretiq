@@ -1,7 +1,7 @@
 {
  "inputs": {
   "style.css": "1118949ab92d3c8e",
-  "main.js": "bc54807593a105c5",
+  "main.js": "0c91d6b52c885d85",
   "tools/package.json": "a9699c7aa792ab5e",
   "icons": [
    "bi-arrow-counterclockwise",
@@ -63,6 +63,7 @@
    "bi-signpost-split",
    "bi-sort-down",
    "bi-speedometer2",
+   "bi-stars",
    "bi-sun",
    "bi-table",
    "bi-toggle2-on",
@@ -79,6 +80,6 @@
   "space-grotesk-latin": "space-grotesk-latin.ebd08444.woff2",
   "jetbrains-mono-latin": "jetbrains-mono-latin.26081238.woff2",
   "jetbrains-mono-greek": "jetbrains-mono-greek.bb142018.woff2",
-  "bootstrap-icons": "bootstrap-icons.bf469c85.woff2"
+  "bootstrap-icons": "bootstrap-icons.4d0044bd.woff2"
  }
 }

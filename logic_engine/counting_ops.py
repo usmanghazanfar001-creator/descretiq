@@ -6,9 +6,19 @@ class CountingError(Exception):
     pass
 
 
+MAX_N = 1000   # 1000! has 2,568 digits: large enough for any coursework, small enough to answer instantly
+
+
+def _check_n(*values):
+    for v in values:
+        if v > MAX_N:
+            raise CountingError(f"Please use values up to {MAX_N:,}; larger inputs would produce unreadably long results.")
+
+
 def factorial(n):
     if n < 0:
         raise CountingError("Factorial undefined for negative numbers")
+    _check_n(n)
     result = math.factorial(n)
     if n <= 1:
         steps = [f"By definition, 0! = 1! = 1, so {n}! = 1."]
@@ -25,6 +35,7 @@ def factorial(n):
 def permutation(n, r):
     if r > n or n < 0 or r < 0:
         raise CountingError("Require 0 <= r <= n")
+    _check_n(n)
     result = math.factorial(n) // math.factorial(n - r)
     if r == 0:
         steps = [f"P({n},0) = 1 \u2014 there is exactly one way to arrange zero items (do nothing)."]
@@ -43,6 +54,7 @@ def permutation(n, r):
 def combination(n, r):
     if r > n or n < 0 or r < 0:
         raise CountingError("Require 0 <= r <= n")
+    _check_n(n)
     result = math.comb(n, r)
     r_eff = min(r, n - r)  # smaller side keeps the "easy method" short
     if r_eff == 0:

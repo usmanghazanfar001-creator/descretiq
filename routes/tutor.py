@@ -37,7 +37,7 @@ def tutor_page():
 @enforce_ai_limit
 def api_tutor_ask():
     data = request.get_json(silent=True) or {}
-    question = (data.get("question") or "").strip()
+    question = str(data.get("question") or "").strip()
     if not question:
         return jsonify({"ok": False, "error": "Please enter a question."}), 400
     if len(question) > 500:
@@ -84,9 +84,11 @@ def api_tutor_ask():
 @enforce_ai_limit
 def api_tutor_hint():
     data = request.get_json(silent=True) or {}
-    question = (data.get("question") or "").strip()
+    question = str(data.get("question") or "").strip()
     if not question:
         return jsonify({"ok": False, "error": "Please enter a question."}), 400
+    if len(question) > 500:
+        return jsonify({"ok": False, "error": "Please keep questions under 500 characters."}), 400
     try:
         hint = ai_tutor.give_hint(question)
     except ai_tutor.TutorAIError as e:
@@ -99,9 +101,11 @@ def api_tutor_hint():
 @enforce_ai_limit
 def api_tutor_practice():
     data = request.get_json(silent=True) or {}
-    question = (data.get("question") or "").strip()
+    question = str(data.get("question") or "").strip()
     if not question:
         return jsonify({"ok": False, "error": "Ask a question first, then request a similar one."}), 400
+    if len(question) > 500:
+        return jsonify({"ok": False, "error": "Please keep questions under 500 characters."}), 400
 
     routed = tutor_router.route_question(question)
     topic = routed.topic if routed else "Discrete Mathematics"

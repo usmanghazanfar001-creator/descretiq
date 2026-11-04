@@ -189,6 +189,13 @@ CREATE TABLE IF NOT EXISTS usage_daily (
     calculation_count INTEGER DEFAULT 0,
     PRIMARY KEY (user_id, day)
 );
+
+CREATE TABLE IF NOT EXISTS ai_usage_daily (
+    user_id INTEGER NOT NULL,
+    day TEXT NOT NULL,
+    request_count INTEGER DEFAULT 0,
+    PRIMARY KEY (user_id, day)
+);
 """
 
 # Postgres differences from the SQLite schema above:
@@ -252,6 +259,13 @@ CREATE TABLE IF NOT EXISTS usage_daily (
     user_id INTEGER NOT NULL,
     day TEXT NOT NULL,
     calculation_count INTEGER DEFAULT 0,
+    PRIMARY KEY (user_id, day)
+);
+
+CREATE TABLE IF NOT EXISTS ai_usage_daily (
+    user_id INTEGER NOT NULL,
+    day TEXT NOT NULL,
+    request_count INTEGER DEFAULT 0,
     PRIMARY KEY (user_id, day)
 );
 """
@@ -669,6 +683,26 @@ def increment_usage(user_id, calculations=0):
     )
     conn.commit()
     conn.close()
+
+
+def consume_ai_request(user_id, daily_limit):
+    """Count one AI-tutor request for this user today. Returns (allowed, used_so_far).
+
+    The counter is incremented first and then compared, so two simultaneous requests cannot both slip under the limit.
+    Rejected attempts still count, which also stops a script from hammering the endpoint at the limit."""
+    conn = get_connection()
+    try:
+        conn.execute(
+            "INSERT INTO ai_usage_daily (user_id, day, request_count) VALUES (?, ?, 1) "
+            "ON CONFLICT(user_id, day) DO UPDATE SET request_count = ai_usage_daily.request_count + 1",
+            (user_id, _today()))
+        conn.commit()
+        row = conn.execute("SELECT request_count FROM ai_usage_daily WHERE user_id=? AND day=?",
+                           (user_id, _today())).fetchone()
+        used = row["request_count"]
+    finally:
+        conn.close()
+    return used <= daily_limit, used
 
 
 def log_history(username, module, operation, input_summary, result_summary):

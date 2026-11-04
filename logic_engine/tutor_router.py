@@ -46,8 +46,9 @@ def _num(s):
 
 # --- Number theory -----------------------------------------------------
 
-_RE_GCD = re.compile(r"\bgcd\s*\(?\s*(-?\d+)\s*,\s*(-?\d+)\s*\)?", re.I)
-_RE_LCM = re.compile(r"\blcm\s*\(?\s*(-?\d+)\s*,\s*(-?\d+)\s*\)?", re.I)
+_PAIR = r"(?:\s+of)?\s*\(?\s*(-?\d+)\s*(?:,|and|&)\s*(-?\d+)\s*\)?"     # "(48, 18)", "of 48 and 18", "48 & 18"
+_RE_GCD = re.compile(r"\b(?:gcd|hcf|greatest common (?:divisor|factor)|highest common factor)" + _PAIR, re.I)
+_RE_LCM = re.compile(r"\b(?:lcm|least common multiple|lowest common multiple)" + _PAIR, re.I)
 _RE_PRIME_CHECK = re.compile(r"\bis\s+(-?\d+)\s+(?:a\s+)?prime\b", re.I)
 _RE_FACTORIZE = re.compile(r"\b(?:factori[sz]e|prime factori[sz]ation of)\s+(-?\d+)", re.I)
 _RE_MOD_INVERSE = re.compile(

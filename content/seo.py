@@ -5,7 +5,7 @@ H1, breadcrumb label, related-tool links and long-form guide sections.
 Titles are 50-60 characters and start with the page's main keyword;
 descriptions are 140-160 characters. tests/test_seo.py enforces both.
 """
-LASTMOD = "2026-10-21"          # bump when a page's content changes materially
+LASTMOD = "2026-11-03"          # bump when a page's content changes materially
 
 SITE_NAME = "Discretiq"
 
@@ -368,6 +368,23 @@ PAGES = {
 from .articles import ARTICLES   # noqa: E402  (long-form guides)
 for _k, _v in ARTICLES.items():
     _v.setdefault("parent", ("Guides", "/guides"))
+
+
+# Calculator pages link to the guide that teaches the same topic (and vice versa), so readers and crawlers can move
+# between "how do I do this?" and "do it for me" without leaving the topic.
+_GUIDE_LINKS = {
+    "number-theory": ("euclidean-algorithm-explained", "Euclidean algorithm explained", "the method behind the GCD steps, with worked examples"),
+    "counting": ("permutations-vs-combinations", "Permutations vs combinations", "how to decide which formula a problem needs"),
+    "graph-algorithms": ("dijkstras-algorithm-explained", "Dijkstra's algorithm explained", "a full worked table for the shortest-path trace"),
+    "algorithms-complexity": ("big-o-notation-explained", "Big O notation explained", "the definition, the simple rules and growth tables"),
+    "propositional-logic": ("propositional-logic-explained", "Propositional logic explained", "connectives, equivalences and valid arguments"),
+    "predicate-logic": ("propositional-logic-explained", "Propositional logic explained", "the foundation that predicate logic builds on"),
+    "set-theory": ("discrete-math-formulas", "Discrete maths formulas", "set identities and counting formulas on one page"),
+}
+for _tool, _link in _GUIDE_LINKS.items():
+    _page = TOOLS.get(_tool) or EXTRA_TOOLS.get(_tool)
+    if _page and _link[0] not in [r[0] for r in _page["related"]]:
+        _page["related"] = list(_page["related"]) + [_link]
 
 
 def page_for(path):

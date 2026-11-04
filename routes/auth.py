@@ -26,9 +26,29 @@ from functools import wraps
 from flask import (
     Blueprint, render_template, request, redirect, url_for, session, flash, jsonify, g
 )
+import re
+from urllib.parse import urlsplit
 import database as db
 
 auth_bp = Blueprint("auth", __name__)
+
+USERNAME_RE = re.compile(r"^[A-Za-z0-9_.-]{3,32}$")
+MIN_PASSWORD_LENGTH = 8
+MAX_PASSWORD_LENGTH = 128
+
+
+def safe_next(target, default=None):
+    """Only ever redirect to a path on this site. A `next` value such as https://evil.example or //evil.example
+    (or one using a backslash, which browsers treat as a slash) is an open redirect: a crafted login link could
+    send a freshly logged-in user to a phishing page."""
+    if not target or not isinstance(target, str):
+        return default
+    if "\\" in target or any(ord(ch) < 32 for ch in target):
+        return default
+    parts = urlsplit(target)
+    if parts.scheme or parts.netloc or not target.startswith("/") or target.startswith("//"):
+        return default
+    return target
 
 
 def current_user():
@@ -54,7 +74,9 @@ def resolve_history_username(data):
     user = current_user()
     if user:
         return user["username"]
-    return data.get("username", "guest")
+    # Anonymous visitors are always "guest". The client-supplied name used to be trusted here, which let anyone write
+    # rows into another user's saved history just by posting that user's name.
+    return "guest"
 
 
 def _is_api_request():
@@ -95,6 +117,29 @@ def enforce_daily_limit(view):
     return wrapped
 
 
+def ai_daily_limit():
+    import os
+    try:
+        return max(1, int(os.environ.get("AI_DAILY_LIMIT", "20")))
+    except ValueError:
+        return 20
+
+
+def enforce_ai_limit(view):
+    """Per-user daily cap on AI-tutor requests (AI_DAILY_LIMIT, default 20). Runs after @login_required, so a
+    user id always exists. Calculators are unaffected; only the paid-per-call AI endpoints use this."""
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        user = current_user()
+        limit = ai_daily_limit()
+        allowed, _used = db.consume_ai_request(user["id"], limit)
+        if not allowed:
+            return jsonify({"ok": False, "error": f"You have used today's {limit} AI tutor requests. "
+                                                  "The calculators are unlimited; the tutor resets tomorrow (UTC)."}), 429
+        return view(*args, **kwargs)
+    return wrapped
+
+
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():
     if current_user():
@@ -108,11 +153,17 @@ def register():
         if not username or not password:
             flash("Username and password are required.")
             return render_template("register.html")
+        if not USERNAME_RE.match(username):
+            flash("Usernames are 3-32 characters: letters, numbers, dot, dash or underscore.")
+            return render_template("register.html")
         if password != confirm:
             flash("Passwords do not match.")
             return render_template("register.html")
-        if len(password) < 6:
-            flash("Password must be at least 6 characters.")
+        if not (MIN_PASSWORD_LENGTH <= len(password) <= MAX_PASSWORD_LENGTH):
+            flash(f"Password must be {MIN_PASSWORD_LENGTH}-{MAX_PASSWORD_LENGTH} characters.")
+            return render_template("register.html")
+        if email and (len(email) > 254 or not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email)):
+            flash("That email address does not look valid (or leave it blank).")
             return render_template("register.html")
 
         user_id = db.create_user(username, password, email)
@@ -123,7 +174,7 @@ def register():
         session["user_id"] = user_id
         session["username"] = username
         flash("Account created! All modules are free to use.")
-        return redirect(request.form.get("next") or url_for("main.home"))
+        return redirect(safe_next(request.form.get("next"), url_for("main.home")))
 
     return render_template("register.html")
 
@@ -149,7 +200,7 @@ def login():
 
         session["user_id"] = user["id"]
         session["username"] = user["username"]
-        return redirect(request.form.get("next") or request.args.get("next") or url_for("main.home"))
+        return redirect(safe_next(request.form.get("next") or request.args.get("next"), url_for("main.home")))
     return render_template("login.html", next=request.args.get("next", ""))
 
 

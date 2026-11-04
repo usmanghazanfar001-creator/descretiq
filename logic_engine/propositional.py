@@ -28,6 +28,17 @@ TOKEN_REGEX = re.compile(r"""
 RESERVED = {"AND", "OR", "NOT", "XOR", "IMPLIES", "IFF"}
 
 
+MAX_EXPR_LENGTH = 500
+MAX_VARIABLES = 10          # 2**10 = 1,024 truth-table rows
+
+
+def check_variable_count(variables):
+    if len(variables) > MAX_VARIABLES:
+        raise LogicSyntaxError(
+            f"This expression has {len(variables)} variables. Truth tables are limited to {MAX_VARIABLES} "
+            f"variables ({2 ** MAX_VARIABLES:,} rows) so results stay readable and fast.")
+
+
 class LogicSyntaxError(Exception):
     pass
 
@@ -157,11 +168,31 @@ class Parser:
         raise LogicSyntaxError(f"Unexpected token '{text}'")
 
 
+MAX_NESTING = 40
+
+
 def parse_expression(expr):
+    if not isinstance(expr, str):
+        raise LogicSyntaxError("The expression must be text.")
+    if len(expr) > MAX_EXPR_LENGTH:
+        raise LogicSyntaxError(f"Expression is too long ({len(expr)} characters); the limit is {MAX_EXPR_LENGTH}.")
     tokens = tokenize(expr)
     if not tokens:
         raise LogicSyntaxError("Empty expression")
-    return Parser(tokens).parse()
+    depth = deepest = 0
+    for t in tokens:                                  # tokens may be tuples or strings; test the text of each
+        text = t[1] if isinstance(t, (tuple, list)) else t
+        if text == "(":
+            depth += 1
+            deepest = max(deepest, depth)
+        elif text == ")":
+            depth -= 1
+    if deepest > MAX_NESTING:
+        raise LogicSyntaxError(f"Parentheses are nested too deeply (limit {MAX_NESTING}).")
+    try:
+        return Parser(tokens).parse()
+    except RecursionError:
+        raise LogicSyntaxError("Expression is too deeply nested to parse.")
 
 
 def get_variables(node, seen=None):
@@ -226,6 +257,7 @@ def truth_table(expr):
     node = parse_expression(expr)
     variables = get_variables(node)
     variables.sort()
+    check_variable_count(variables)
     subs = sub_expressions(node)
     rows = []
     n = len(variables)
@@ -293,6 +325,7 @@ def are_equivalent(expr1, expr2):
         f"Build a truth table for both '{node_to_string(node1)}' and '{node_to_string(node2)}' "
         f"side by side and compare row by row.",
     ]
+    check_variable_count(all_vars)
     for combo in itertools.product([True, False], repeat=len(all_vars)):
         env = dict(zip(all_vars, combo))
         v1, v2 = evaluate(node1, env), evaluate(node2, env)
@@ -368,6 +401,7 @@ def simplify_expression(expr):
     # Derive minimal-ish Sum of Products from truth table (canonical, not minimized)
     variables = get_variables(node)
     variables.sort()
+    check_variable_count(variables)
     minterms = []
     for combo in itertools.product([True, False], repeat=len(variables)):
         env = dict(zip(variables, combo))

@@ -57,7 +57,9 @@ from routes.export import export_bp
 from routes.auth import auth_bp
 from routes.pages import pages_bp
 from routes.translator import translator_bp
+from routes.tutor import tutor_bp
 from content import GUIDES
+from logic_engine.number_theory import NumberTheoryError
 from content.seo import page_for
 from content.faqs import FAQS
 from content.schema import build_jsonld
@@ -78,11 +80,30 @@ CONTACT_EMAIL = _CONTACT_RAW or DEFAULT_CONTACT_EMAIL
 INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "").strip() or "3aea8a899d7e2de0069a7056cb0af806"
 
 
+def _resolve_secret_key(app):
+    """Session-signing key. Never fall back to a key that is public in the source code on a real deployment:
+    anyone who can read this repository could forge a login cookie. Order: SECRET_KEY, then (production only) a
+    key derived from DATABASE_URL, which is a private credential that every instance shares, then the dev key."""
+    import hashlib as _h
+    key = os.environ.get("SECRET_KEY", "").strip()
+    if key:
+        return key
+    prod_secret = os.environ.get("DATABASE_URL", "").strip()
+    if prod_secret:
+        app.logger.warning("SECRET_KEY is not set; deriving the session key from DATABASE_URL. "
+                           "Set SECRET_KEY in the environment (a long random string).")
+        return _h.sha256(("discretiq-session-key|" + prod_secret).encode()).hexdigest()
+    if os.environ.get("VERCEL"):
+        app.logger.error("SECRET_KEY is not set on a production host. Using a temporary random key; "
+                         "logins will not persist across server instances. Set SECRET_KEY.")
+        return os.urandom(32).hex()
+    return "discrete-math-calculator-dev-secret-key-change-in-production"   # local development only
+
+
 def create_app():
     app = Flask(__name__)
-    app.config["SECRET_KEY"] = os.environ.get(
-        "SECRET_KEY", "discrete-math-calculator-dev-secret-key-change-in-production"
-    )
+    app.config["SECRET_KEY"] = _resolve_secret_key(app)
+    app.config["MAX_CONTENT_LENGTH"] = 256 * 1024      # no calculator needs more than 256 KB of input
     app.config["JSON_SORT_KEYS"] = False
     # AdSense uses two spellings of the same ID: the page script needs the
     # "ca-pub-XXXXXXXXXXXXXXXX" form, while ads.txt needs "pub-XXXXXXXXXXXXXXXX".
@@ -271,6 +292,7 @@ def create_app():
     app.register_blueprint(auth_bp)
     app.register_blueprint(pages_bp)
     app.register_blueprint(translator_bp)
+    app.register_blueprint(tutor_bp)
 
     @app.template_filter("inline_md")
     def inline_md(text):
@@ -289,6 +311,45 @@ def create_app():
         d = date.fromisoformat(str(iso))
         return f"{d.day} {d.strftime('%B %Y')}"
 
+    @app.before_request
+    def api_body_must_be_a_json_object():
+        """Every calculator reads data.get(...). A null, list or non-JSON body used to crash with a 500."""
+        if request.method == "POST" and request.path.startswith("/api/"):
+            body = request.get_json(silent=True)
+            if not isinstance(body, dict):
+                return jsonify({"ok": False, "error": "The request must be a JSON object."}), 400
+        return None
+
+    @app.errorhandler(ZeroDivisionError)
+    @app.errorhandler(RecursionError)
+    @app.errorhandler(OverflowError)
+    @app.errorhandler(ValueError)
+    @app.errorhandler(TypeError)
+    @app.errorhandler(KeyError)
+    @app.errorhandler(AttributeError)
+    def bad_api_input(e):
+        """Malformed input to an /api/ endpoint is the caller's mistake (400 with a JSON message), not a server fault.
+        Anything else, and every non-API page, still goes to the normal 500 handler."""
+        if request.path.startswith("/api/"):
+            app.logger.info("API input rejected on %s: %s: %s", request.path, type(e).__name__, str(e)[:120])
+            return jsonify({"ok": False, "error": "Those inputs could not be processed. Check that every field is "
+                                                  "filled in with valid numbers or text, and try a smaller input."}), 400
+        raise e
+
+    @app.errorhandler(NumberTheoryError)
+    def number_theory_limit(e):
+        """Engine-level validation messages (e.g. the 10^19 size cap) are written for users: show them as-is."""
+        if request.path.startswith("/api/"):
+            return jsonify({"ok": False, "error": str(e)}), 400
+        raise e
+
+    @app.errorhandler(413)
+    def too_large(e):
+        if request.path.startswith("/api/"):
+            return jsonify({"ok": False, "error": "That input is too large."}), 413
+        return render_template("error.html", code=413, heading="Request too large",
+                               message="That request was too large to process."), 413
+
     @app.errorhandler(404)
     def not_found(e):
         return render_template("error.html", code=404, heading="Page not found",
@@ -296,6 +357,8 @@ def create_app():
 
     @app.errorhandler(500)
     def server_error(e):
+        if request.path.startswith("/api/"):
+            return jsonify({"ok": False, "error": "Something went wrong on our side. Please try again."}), 500
         return render_template("error.html", code=500, heading="Something went wrong",
                                message="An unexpected error occurred on our side. Please try again in a moment."), 500
 
@@ -314,6 +377,7 @@ def create_app():
             "study_guide": GUIDES.get,
             "site_owner": os.environ.get("SITE_OWNER_NAME", "").strip(),
             "contact_email": CONTACT_EMAIL,
+            "ai_tutor_enabled": bool(os.environ.get("ANTHROPIC_API_KEY", "").strip()),
             "assets": _assets,
             **_seo_context(),
         }
@@ -325,7 +389,7 @@ def create_app():
             return {"seo": None}
         url = base + ("/" if key == "home" else "/" + key)
         seo = dict(data, key=key, is_tool=is_tool, url=url,
-                   faqs=FAQS.get(key, []))
+                   faqs=FAQS.get(key) or data.get("faqs", []))
         graph = build_jsonld(key, data, is_tool, base, url)
         return {
             "seo": seo,

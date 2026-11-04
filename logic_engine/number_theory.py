@@ -5,36 +5,82 @@ class NumberTheoryError(Exception):
     pass
 
 
+MAX_NT_INPUT = 10 ** 19   # keeps every number-theory request fast on a shared server (and results readable)
+_MR_BASES = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)   # deterministic for every n < 3.3 * 10**24
+
+
+def _check_size(n):
+    if abs(n) > MAX_NT_INPUT:
+        raise NumberTheoryError(f"Please use numbers up to {MAX_NT_INPUT:,} (10^19); larger inputs are not supported.")
+
+
 def is_prime(n):
+    """Deterministic Miller-Rabin (exact for all n < 3.3e24, so exact for everything we accept)."""
+    _check_size(n)
     if n < 2:
         return False
-    if n in (2, 3):
-        return True
-    if n % 2 == 0:
-        return False
-    i = 3
-    while i * i <= n:
-        if n % i == 0:
+    for p in _MR_BASES:
+        if n % p == 0:
+            return n == p
+    d, r = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        r += 1
+    for a in _MR_BASES:
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(r - 1):
+            x = x * x % n
+            if x == n - 1:
+                break
+        else:
             return False
-        i += 2
     return True
+
+
+def _pollard_rho(n):
+    """Return a non-trivial factor of the composite n (Brent-style cycle finding)."""
+    from math import gcd
+    if n % 2 == 0:
+        return 2
+    c = 1
+    while True:
+        x = y = 2
+        d = 1
+        f = lambda v: (v * v + c) % n
+        while d == 1:
+            x = f(x)
+            y = f(f(y))
+            d = gcd(abs(x - y), n)
+        if d != n:
+            return d
+        c += 1
 
 
 def prime_factorization(n):
     if n < 1:
         raise NumberTheoryError("Factorization defined for positive integers")
+    _check_size(n)
     if n == 1:
         return {"n": 1, "factors": [], "factorization_str": "1"}
     original = n
     factors = []
-    d = 2
-    while d * d <= n:
+    for d in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):      # strip small primes quickly
         while n % d == 0:
             factors.append(d)
             n //= d
-        d += 1
-    if n > 1:
-        factors.append(n)
+    stack = [n] if n > 1 else []
+    while stack:                                               # split the rest with Miller-Rabin + Pollard's rho
+        m = stack.pop()
+        if m == 1:
+            continue
+        if is_prime(m):
+            factors.append(m)
+            continue
+        f = _pollard_rho(m)
+        stack.extend((f, m // f))
+    factors.sort()
     # build exponent string
     from collections import Counter
     c = Counter(factors)
@@ -45,7 +91,9 @@ def prime_factorization(n):
 def gcd_steps(a, b):
     """Euclidean algorithm with step-by-step trace."""
     steps = []
-    x, y = a, b
+    # gcd(a, b) = gcd(|a|, |b|) and is never negative. Running the algorithm on signed values (floor division)
+    # produced negative results such as gcd(410, -108) = -2.
+    x, y = abs(a), abs(b)
     while y != 0:
         q = x // y
         r = x % y

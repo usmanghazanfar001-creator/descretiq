@@ -139,30 +139,6 @@ document.addEventListener('DOMContentLoaded', () => {
       revealEls.forEach(el => el.classList.add('in-view'));
     }
   }
-
-  // ===== Stat counters: animate each .stat-tile .value from 0 up to
-  // its real number once, when it scrolls into view. =====
-  const statEls = document.querySelectorAll('.stat-tile .value[data-count]');
-  if (statEls.length && 'IntersectionObserver' in window) {
-    const countIo = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = parseInt(el.dataset.count, 10) || 0;
-        const duration = 900;
-        const start = performance.now();
-        function tick(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(eased * target).toLocaleString();
-          if (progress < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-        countIo.unobserve(el);
-      });
-    }, { threshold: 0.4 });
-    statEls.forEach(el => countIo.observe(el));
-  }
 });
 
 // ===== Shared helper functions used across module pages =====

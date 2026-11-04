@@ -13,10 +13,10 @@
 </div>
 
 <div class="row g-3 mb-4">
-  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-count="{{ stats.modules }}">0</div><div class="label">Topic pages with calculators</div></div></div>
-  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-count="{{ stats.glossary_terms }}">0</div><div class="label">Glossary terms</div></div></div>
-  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-stat="quiz_questions" data-count="{{ stats.quiz_questions }}">0</div><div class="label">Quiz questions</div></div></div>
-  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-stat="practice_problems" data-count="{{ stats.practice_problems }}">0</div><div class="label">Practice problems</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value">{{ "{:,}".format(stats.modules) }}</div><div class="label">Topic pages with calculators</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value">{{ "{:,}".format(stats.glossary_terms) }}</div><div class="label">Glossary terms</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-stat="quiz_questions" data-count="{{ stats.quiz_questions }}">{{ "{:,}".format(stats.quiz_questions) }}</div><div class="label">Quiz questions</div></div></div>
+  <div class="col-6 col-md-3"><div class="stat-tile"><div class="value" data-stat="practice_problems" data-count="{{ stats.practice_problems }}">{{ "{:,}".format(stats.practice_problems) }}</div><div class="label">Practice problems</div></div></div>
 </div>
 
 <h2 id="modules" class="mb-3" style="font-size:1.3rem;">Topics</h2>
@@ -100,8 +100,8 @@ fetch('/api/stats', { headers: { 'Accept': 'application/json' } })
     document.querySelectorAll('.stat-tile .value[data-stat]').forEach((el) => {
       const n = d[el.dataset.stat];
       if (typeof n !== 'number' || n === parseInt(el.dataset.count, 10)) return;
-      el.dataset.count = n;                                   // picked up if the count-up has not started yet
-      if (el.textContent !== '0') el.textContent = n.toLocaleString();   // already animated: show the real number
+      el.dataset.count = n;
+      el.textContent = n.toLocaleString();                    // replace the last-known count with the live one
     });
   })
   .catch(() => {});

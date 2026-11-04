@@ -253,3 +253,6 @@ ARTICLES["mathematical-induction-examples"] = dict(
               "Using ordinary induction when the step needs more than the previous case (use strong induction and enough base cases)."]),
     ]),
   ])
+
+from .articles_more import register as _register_more   # noqa: E402
+_register_more(ARTICLES, "2026-11-03")

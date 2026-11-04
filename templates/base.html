@@ -155,6 +155,11 @@
     <a class="side-link {% if request.path == '/guides' %}active{% endif %}" href="{{ url_for('pages.guides') }}">
       <i class="bi bi-journal-text" aria-hidden="true"></i> Guides
     </a>
+    {% if ai_tutor_enabled %}
+    <a class="side-link {% if request.path == '/tutor' %}active{% endif %}" href="{{ url_for('tutor.tutor_page') }}">
+      <i class="bi bi-stars" aria-hidden="true"></i> AI Tutor
+    </a>
+    {% endif %}
   </nav>
 
   <div class="main-col">

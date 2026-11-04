@@ -6,12 +6,18 @@ class SetError(Exception):
     pass
 
 
+MAX_SET_ELEMENTS = 100      # Cartesian product of two 100-element sets is 10,000 pairs
+MAX_POWER_SET_LISTING = 12  # 2**12 = 4,096 subsets; larger power sets are reported by size only
+
+
 def parse_set(text):
     """Parses '{1,2,3}' or '1,2,3' into a Python set of ints/strings."""
     text = text.strip()
     if text.startswith("{") and text.endswith("}"):
         text = text[1:-1]
     items = [x.strip() for x in text.split(",") if x.strip() != ""]
+    if len(items) > MAX_SET_ELEMENTS:
+        raise SetError(f"Please enter at most {MAX_SET_ELEMENTS} elements per set.")
     parsed = []
     for it in items:
         try:
@@ -104,6 +110,9 @@ def all_operations(a_text, b_text, universal_text=None):
 
 
 def power_set(elements):
+    if len(elements) > MAX_POWER_SET_LISTING:
+        return [f"(too many subsets to list: 2^{len(elements)} = {2 ** len(elements):,}; "
+                f"only sets of {MAX_POWER_SET_LISTING} or fewer elements are listed)"]
     result = []
     for r in range(len(elements) + 1):
         for combo in itertools.combinations(elements, r):

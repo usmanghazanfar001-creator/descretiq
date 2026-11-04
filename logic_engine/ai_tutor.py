@@ -17,7 +17,7 @@ try:
 except ImportError:  # library not installed until `pip install -r requirements.txt`
     anthropic = None
 
-DEFAULT_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5")
+DEFAULT_MODEL = os.environ.get("ANTHROPIC_MODEL", "").strip() or "claude-sonnet-5-5"
 
 
 class TutorAIError(Exception):
@@ -38,7 +38,7 @@ def _client():
             "The AI tutor isn't configured yet. Set the ANTHROPIC_API_KEY "
             "environment variable on the server."
         )
-    return anthropic.Anthropic(api_key=api_key)
+    return anthropic.Anthropic(api_key=api_key, timeout=20.0, max_retries=1)   # bounded: never hang a request
 
 
 def _complete(system, user_message, max_tokens=900):
