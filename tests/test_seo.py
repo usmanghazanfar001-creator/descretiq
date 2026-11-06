@@ -85,7 +85,9 @@ def test_every_page(client, paths):
         # social tags
         assert meta(h, "property", "og:title") == title
         assert meta(h, "property", "og:description") == desc
-        assert meta(h, "property", "og:image") == BASE + "/static/img/og-default.png"
+        slug = path.strip("/")
+        want_img = BASE + ("/static/img/og-default.png" if not slug else f"/static/img/og/{slug}.png")   # each page has its own card
+        assert meta(h, "property", "og:image") == want_img, path
         assert meta(h, "name", "twitter:card") == "summary_large_image"
         assert meta(h, "name", "twitter:title") == title
         assert meta(h, "name", "twitter:image")

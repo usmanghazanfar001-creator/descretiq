@@ -3,6 +3,8 @@ Build schema.org JSON-LD as plain Python dicts. Templates serialise them with
 Flask's |tojson filter (which escapes <, > and & safely), so there is no
 hand-written JSON and no HTML-entity leakage into structured data.
 """
+import os
+
 from .faqs import FAQS
 from .seo import SITE_NAME
 
@@ -16,6 +18,21 @@ def _org(base):
         "logo": {"@type": "ImageObject", "url": f"{base}/static/img/favicon-512.png",
                  "width": 512, "height": 512},
     }
+
+
+_OG_DIR = os.path.join(os.path.dirname(__file__), "..", "static", "img", "og")
+_OG_CARDS = None
+
+
+def og_image_url(base, key):
+    """Per-page social card (static/img/og/<key>.png, built by scripts/build_og_images.py) or the site default."""
+    global _OG_CARDS
+    if _OG_CARDS is None:
+        try:
+            _OG_CARDS = {f[:-4] for f in os.listdir(_OG_DIR) if f.endswith(".png")}
+        except OSError:
+            _OG_CARDS = set()
+    return f"{base}/static/img/og/{key}.png" if key in _OG_CARDS else f"{base}/static/img/og-default.png"
 
 
 def _website(base, description):
@@ -77,7 +94,7 @@ def build_jsonld(key, data, is_tool, base, url):
             "@type": "Article", "@id": f"{url}#article", "headline": data["h1"], "description": data["desc"],
             "url": url, "mainEntityOfPage": url, "inLanguage": "en",
             "datePublished": data["published"], "dateModified": data["updated"],
-            "image": f"{base}/static/img/og-default.png",
+            "image": og_image_url(base, key),
             "author": {"@id": f"{base}/#organization"}, "publisher": {"@id": f"{base}/#organization"},
         })
     else:

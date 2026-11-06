@@ -4,7 +4,8 @@ import time
 import database as db
 from routes.auth import login_required, current_user
 from content.glossary import GLOSSARY
-from content.seo import LASTMOD, EXTRA_TOOLS
+from content.seo import EXTRA_TOOLS
+from content.lastmod import lastmod_for
 from content.articles import ARTICLES
 
 main_bp = Blueprint("main", __name__)
@@ -140,6 +141,15 @@ def terms_of_service():
     return render_template("terms_of_service.html")
 
 
+@main_bp.route("/apple-touch-icon.png")
+@main_bp.route("/apple-touch-icon-precomposed.png")
+def apple_touch_icon_root():
+    """iOS and Safari request this exact root path on their own, whatever the <head> says; without it every visit
+    from an iPhone logged a 404."""
+    static_dir = os.path.join(current_app.root_path, "static", "img")
+    return send_from_directory(static_dir, "favicon-180.png", mimetype="image/png")
+
+
 @main_bp.route("/favicon.ico")
 def favicon_root():
     """Serve /favicon.ico at the true site root. Browsers and crawlers
@@ -208,7 +218,6 @@ def sitemap():
     # Always the canonical origin (https, non-www), never the host this
     # request happened to arrive on, so the sitemap cannot list duplicate URLs.
     base = current_app.config["CANONICAL_DOMAIN"]
-    lastmod = LASTMOD
     urls = [
         {"loc": base + "/", "changefreq": "weekly", "priority": "1.0"},
         {"loc": base + "/learning-path", "changefreq": "monthly", "priority": "0.7"},
@@ -241,7 +250,7 @@ def sitemap():
     for u in urls:
         xml_parts.append(
             f"  <url><loc>{u['loc']}</loc>"
-            f"<lastmod>{lastmod}</lastmod>"
+            f"<lastmod>{lastmod_for(u['loc'].replace(base, '').strip('/') or 'home')}</lastmod>"
             f"<changefreq>{u['changefreq']}</changefreq>"
             f"<priority>{u['priority']}</priority></url>"
         )

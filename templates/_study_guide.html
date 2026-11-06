@@ -4,7 +4,7 @@
 {% set guide = study_guide(guide_slug) %}
 {% if guide %}
 {% set mod = (nav_modules | selectattr('slug', 'equalto', guide_slug) | list | first) %}
-<article class="card-ledger p-4 mt-4 study-guide" id="studyGuide">
+<article class="card-ledger p-4 mt-4 study-guide defer-render" id="studyGuide">
   <header>
     <h2 class="sg-title">Study guide: {{ mod.title if mod else guide_slug }}</h2>
     <p class="sg-meta">Written for students learning this topic for the first time. Last updated {{ content_updated }}.</p>

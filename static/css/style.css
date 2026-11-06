@@ -711,3 +711,18 @@ main .module-card, main .module-card:hover{ text-decoration: none; }
 
 /* Links in the cookie banner are inline text too: underline them (not distinguishable by colour alone). */
 #dmcConsentBanner a{ text-decoration: underline; text-underline-offset: 0.15em; }
+
+
+/* Long blocks that start below the first screen are not styled, laid out or painted until the visitor scrolls near
+   them (they stay in the DOM: searchable, indexable, in the accessibility tree and reachable by #fragment links).
+   `auto` in contain-intrinsic-size remembers the real height after the first render, so scrolling back does not jump. */
+.defer-render{ content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Visible breadcrumb trail; mirrors the BreadcrumbList structured data on the same page. */
+.breadcrumbs{ margin: 0 0 .9rem; font-size: .82rem; color: var(--ink-soft, #5B5D78); }
+.breadcrumbs ol{ display:flex; flex-wrap:wrap; gap:.25rem .5rem; list-style:none; margin:0; padding:0; }
+.breadcrumbs li{ display:inline-flex; align-items:center; gap:.5rem; }
+.breadcrumbs li + li::before{ content:"\203A"; opacity:.6; }
+.breadcrumbs a{ color: inherit; text-decoration: none; }
+.breadcrumbs a:hover, .breadcrumbs a:focus-visible{ text-decoration: underline; }
+.breadcrumbs [aria-current="page"]{ color: var(--ink, #14152B); font-weight: 600; }

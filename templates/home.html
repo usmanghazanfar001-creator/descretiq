@@ -20,7 +20,7 @@
 </div>
 
 <h2 id="modules" class="mb-3" style="font-size:1.3rem;">Topics</h2>
-<div class="row g-3 mb-5">
+<div class="row g-3 mb-5 defer-render">
   {% for m in modules %}
   <div class="col-md-6 col-lg-4">
     <a href="/{{ m.slug }}" class="module-card reveal">
@@ -34,7 +34,7 @@
 </div>
 
 <h2 class="mb-3" style="font-size:1.3rem;">Popular tools and guides</h2>
-<div class="row g-3 mb-5">
+<div class="row g-3 mb-5 defer-render">
   {% for key, t in tools %}
   <div class="col-md-6 col-lg-4">
     <a href="/{{ key }}" class="module-card reveal">
@@ -57,7 +57,7 @@
   {% endfor %}
 </div>
 
-<div class="card-ledger p-4 mb-4 prose">
+<div class="card-ledger p-4 mb-4 prose defer-render">
   <h2>What makes these discrete mathematics calculators different</h2>
   <p>Discrete mathematics is usually taught through methods: build a truth table, run the Euclidean algorithm, trace
   Dijkstra's algorithm, simulate an automaton. If a calculator only prints the final result, you cannot tell where your

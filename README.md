@@ -175,3 +175,11 @@ capstone.
 | Backend    | Python, Flask (Blueprints, MVC-style) |
 | Database   | SQLite by default; PostgreSQL automatically when `DATABASE_URL` is set (required on serverless hosts like Vercel) |
 | PDF Export | ReportLab                         |
+
+## SEO maintenance scripts
+After editing page content (calculator pages, guides, FAQs, glossary):
+
+    python scripts/update_lastmod.py        # keeps sitemap <lastmod> honest; tests fail if you forget
+    python scripts/build_og_images.py       # regenerates the per-page social cards (needs only Pillow)
+    python scripts/build_assets.py          # rebuilds minified CSS/JS (needs `cd tools && npm ci` once)
+

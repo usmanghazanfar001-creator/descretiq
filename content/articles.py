@@ -254,5 +254,6 @@ ARTICLES["mathematical-induction-examples"] = dict(
     ]),
   ])
 
-from .articles_more import register as _register_more   # noqa: E402
-_register_more(ARTICLES, "2026-11-03")
+from .articles_more import register as _register_more, register_part2 as _register_part2   # noqa: E402
+_register_more(ARTICLES, "2026-11-05")
+_register_part2(ARTICLES, "2026-11-05")

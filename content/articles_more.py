@@ -415,3 +415,265 @@ def register(ARTICLES, date):
         ("Are these formulas the same in every textbook?", "The mathematics is, but notation varies, for example nCr versus C(n, r)."),
       ],
       references=[REF_ROSEN, REF_CONCRETE])
+
+
+def register_part2(ARTICLES, date):
+    base = dict(kind="article", published=date, updated=date)
+
+    # ------------------------------------------------------------------ Boolean algebra laws
+    ARTICLES["boolean-algebra-laws-explained"] = dict(base,
+      title="Boolean Algebra Laws Explained – Rules and Examples",
+      h1="Boolean Algebra Laws Explained: Every Rule with Worked Examples",
+      desc="Learn the Boolean algebra laws: identity, complement, distributive, absorption and De Morgan, with step-by-step simplifications you can check on a calculator.",
+      crumb="Boolean Algebra Laws",
+      intro=[
+        "Boolean algebra is the algebra of two values, 0 and 1 (false and true). Its laws let you rewrite a logic expression into a simpler one that behaves identically, which means fewer gates in a circuit and fewer conditions in a program.",
+        "Here + means OR, a dot or plain juxtaposition means AND, and a prime (A') means NOT. Every law below can be checked by building a truth table, and every simplification in this guide has been verified that way.",
+      ],
+      cta=("boolean-algebra", "Simplify your own expression with the free Boolean algebra calculator"),
+      related=[("boolean-algebra", "Boolean algebra calculator", "simplifies expressions and builds Karnaugh maps"),
+               ("how-to-simplify-boolean-expressions", "How to simplify Boolean expressions", "a step-by-step method that uses these laws"),
+               ("logic-circuits", "Logic circuits calculator", "turns simplified expressions into gate diagrams"),
+               ("propositional-logic-explained", "Propositional logic explained", "the same laws written with ∧, ∨ and ¬")],
+      sections=[
+        dict(id="laws", heading="The laws at a glance", blocks=[
+          ("p", "Each law comes in two forms. Swapping + with ·, and 0 with 1, turns one form into the other. This is the **duality principle**: if an identity is true, its dual is also true."),
+          ("table", ["Law", "OR form", "AND form"], [
+            ["Identity", "A + 0 = A", "A · 1 = A"],
+            ["Null (domination)", "A + 1 = 1", "A · 0 = 0"],
+            ["Idempotent", "A + A = A", "A · A = A"],
+            ["Complement", "A + A' = 1", "A · A' = 0"],
+            ["Commutative", "A + B = B + A", "A · B = B · A"],
+            ["Associative", "(A + B) + C = A + (B + C)", "(A · B) · C = A · (B · C)"],
+            ["Distributive", "A + (B · C) = (A + B) · (A + C)", "A · (B + C) = A · B + A · C"],
+            ["Absorption", "A + A · B = A", "A · (A + B) = A"],
+            ["De Morgan", "(A · B)' = A' + B'", "(A + B)' = A' · B'"]]),
+          ("p", "Double negation, (A')' = A, completes the set. Notice that the OR-form distributive law, A + BC = (A + B)(A + C), has no counterpart in ordinary arithmetic. It is a common source of mistakes."),
+        ]),
+        dict(id="proof", heading="Proving a law with a truth table", blocks=[
+          ("p", "With two variables there are only four rows, so any claimed identity can be tested exhaustively. To check De Morgan's law (A · B)' = A' + B', evaluate both sides for every combination:"),
+          ("table", ["A", "B", "(A · B)'", "A' + B'"], [
+            ["0", "0", "1", "1"], ["0", "1", "1", "1"], ["1", "0", "1", "1"], ["1", "1", "0", "0"]]),
+          ("p", "The last two columns match in every row, so the law holds. The same method disproves a wrong rule in seconds."),
+        ]),
+        dict(id="example-1", heading="Example 1: A + A'B = A + B", blocks=[
+          ("ol", ["A + A'B = (A + A') · (A + B)   (distributive law)",
+                  "= 1 · (A + B)   (complement law)",
+                  "= A + B   (identity law)"]),
+          ("p", "This is one of the most useful shortcuts: if a term is ORed with a variable's own complement attached to something else, the complement can be dropped."),
+        ]),
+        dict(id="example-2", heading="Example 2: A'B + AB + AB' = A + B", blocks=[
+          ("ol", ["A'B + AB = B(A' + A)   (factor out B)",
+                  "= B · 1 = B   (complement and identity laws)",
+                  "So the expression becomes B + AB'.",
+                  "B + AB' = B + A   (Example 1 with the roles of A and B swapped)"]),
+          ("p", "The result A + B uses a single OR gate instead of three AND terms, and its truth table matches the original in all four rows."),
+        ]),
+        dict(id="consensus", heading="The consensus theorem", blocks=[
+          ("p", "AB + A'C + BC = AB + A'C. The term BC is redundant: whenever it would be 1, either AB or A'C is already 1, because A is either 1 or 0. Spotting a consensus term can remove a whole gate from a circuit."),
+        ]),
+        dict(id="mistakes", heading="Common mistakes", blocks=[
+          ("ul", ["Distributing a NOT without flipping the operator: (A + B)' is A'B', not A' + B'.",
+                  "Treating A + A = 2A. In Boolean algebra A + A = A, because there is no value larger than 1.",
+                  "Forgetting that AND binds tighter than OR, so A + BC means A + (BC), not (A + B)C.",
+                  "Cancelling like in arithmetic: AB = AC does not imply B = C.",
+                  "Stopping too early. Check whether the result still contains a term that absorption or consensus can remove."]),
+        ]),
+      ],
+      faqs=[
+        ("What is the duality principle?", "Swap every OR with AND and every 0 with 1 in a true identity and the result is also a true identity. It halves the number of laws you need to memorise."),
+        ("How do I know an expression is fully simplified?", "No law can reduce it further. For up to four variables a Karnaugh map or the Quine–McCluskey method gives a guaranteed minimal sum of products."),
+        ("Are Boolean algebra laws the same as logic equivalences?", "Yes. De Morgan's laws, absorption and distribution are identical in propositional logic, where the symbols are ∨, ∧ and ¬."),
+      ],
+      references=["Boole, G. (1854). An Investigation of the Laws of Thought.", "Mano, M. M. and Ciletti, M. D. Digital Design. Pearson.", REF_ROSEN])
+
+    # ------------------------------------------------------------------ Graph theory for beginners
+    ARTICLES["graph-theory-for-beginners"] = dict(base,
+      title="Graph Theory for Beginners – Core Concepts Explained",
+      h1="Graph Theory for Beginners: Core Concepts with Worked Examples",
+      desc="Start graph theory with clear definitions: vertices, edges, degree, the handshaking lemma, paths, trees, and Euler and Hamiltonian paths, with checked examples.",
+      crumb="Graph Theory for Beginners",
+      intro=[
+        "A graph is a set of points called vertices joined by lines called edges. That simple structure models road maps, computer networks, friendships, scheduling conflicts and the links between web pages.",
+        "This guide builds the vocabulary in order, then uses one small graph to show how the main results are applied.",
+      ],
+      cta=("graph-theory", "Analyse your own graph with the free graph theory calculator"),
+      related=[("graph-theory", "Graph theory calculator", "degrees, connectivity, bipartite checks and Euler paths"),
+               ("graph-algorithms", "Graph algorithms calculator", "BFS, DFS, Dijkstra and minimum spanning trees"),
+               ("dijkstras-algorithm-explained", "Dijkstra's algorithm explained", "shortest paths in a weighted graph"),
+               ("trees", "Trees calculator", "spanning trees and tree properties")],
+      sections=[
+        dict(id="basics", heading="Vertices, edges and degree", blocks=[
+          ("ul", ["A graph G = (V, E) has a vertex set V and an edge set E. In a simple graph there are no loops and no repeated edges.",
+                  "Two vertices joined by an edge are **adjacent**.",
+                  "The **degree** of a vertex is the number of edges that touch it.",
+                  "In a **directed** graph each edge has a direction, and a vertex has separate in-degree and out-degree.",
+                  "In a **weighted** graph each edge carries a number, such as a distance or a cost."]),
+        ]),
+        dict(id="handshake", heading="The handshaking lemma", blocks=[
+          ("p", "Adding up all the degrees counts every edge twice, once at each end. So **the sum of the degrees equals 2 × the number of edges**. A consequence: the number of odd-degree vertices is always even."),
+          ("p", "Take the graph with vertices A, B, C, D, E and edges AB, AC, BC, BD, CD, DE. The degrees are A = 2, B = 3, C = 3, D = 3, E = 1. Their sum is 12, and the graph has 6 edges, so 12 = 2 × 6. The four odd-degree vertices (B, C, D, E) are an even number, as the lemma requires."),
+        ]),
+        dict(id="paths", heading="Walks, paths, cycles and connectivity", blocks=[
+          ("ul", ["A **walk** is a sequence of vertices where consecutive ones are adjacent.",
+                  "A **path** is a walk that never repeats a vertex.",
+                  "A **cycle** is a path that returns to its starting vertex.",
+                  "A graph is **connected** if there is a path between every pair of vertices."]),
+        ]),
+        dict(id="special", heading="Special graphs and counting formulas", blocks=[
+          ("table", ["Graph", "Meaning", "Edges"], [
+            ["Complete graph Kₙ", "every pair of vertices is adjacent", "n(n − 1)/2, so K₅ has 10"],
+            ["Tree", "connected, no cycles", "n − 1, so a tree on 7 vertices has 6"],
+            ["Cycle Cₙ", "a single closed loop of n vertices", "n"],
+            ["Bipartite graph", "vertices split into two groups, every edge joins different groups", "at most (n/2)² when balanced"]]),
+          ("p", "A graph is bipartite exactly when it has no odd cycle. The square A–B–C–D–A is bipartite: put A and C in one group, B and D in the other."),
+        ]),
+        dict(id="euler", heading="Euler paths and circuits", blocks=[
+          ("p", "An **Euler circuit** uses every edge exactly once and returns to the start. An **Euler path** uses every edge exactly once but may end elsewhere. The test is about degrees:"),
+          ("ul", ["A connected graph has an Euler circuit if and only if **every** vertex has even degree.",
+                  "It has an Euler path (but no circuit) if and only if **exactly two** vertices have odd degree."]),
+          ("p", "The square A–B–C–D–A has all degrees equal to 2, so it has an Euler circuit, for example A → D → C → B → A. Our five-vertex graph above has four odd-degree vertices, so it has **no** Euler path at all. This is the same reasoning Euler used in 1736 to show that the Königsberg bridges cannot be crossed once each."),
+        ]),
+        dict(id="hamilton", heading="Hamiltonian paths", blocks=[
+          ("p", "A **Hamiltonian path** visits every vertex exactly once. Unlike the Euler case there is no simple degree test, and finding one is computationally hard in general. In our five-vertex graph, A → B → C → D → E is a Hamiltonian path (each consecutive pair is an edge). There is no Hamiltonian **cycle**, because E has degree 1: a cycle would need to enter and leave E through two different edges."),
+        ]),
+        dict(id="mistakes", heading="Common mistakes", blocks=[
+          ("ul", ["Confusing Euler (edges once) with Hamiltonian (vertices once).",
+                  "Forgetting that the Euler degree test also requires the graph to be connected.",
+                  "Counting a loop as degree 1. A loop adds 2 to a vertex's degree.",
+                  "Assuming a graph with n − 1 edges is a tree. It must also be connected.",
+                  "Mixing up a walk and a path. Walks may repeat vertices."]),
+        ]),
+      ],
+      faqs=[
+        ("What is the difference between a graph and a tree?", "A tree is a connected graph with no cycles. Every tree on n vertices has exactly n − 1 edges."),
+        ("Can a graph have an odd number of odd-degree vertices?", "No. By the handshaking lemma the number of odd-degree vertices is always even."),
+        ("Where is graph theory used?", "Routing and navigation, network design, scheduling, social network analysis, circuit layout and recommendation systems."),
+      ],
+      references=["Euler, L. (1736). Solutio problematis ad geometriam situs pertinentis (the Königsberg bridges).", "Diestel, R. Graph Theory. Springer.", REF_ROSEN])
+
+    # ------------------------------------------------------------------ Relations and functions
+    ARTICLES["relations-and-functions-explained"] = dict(base,
+      title="Relations and Functions Explained – Properties, Examples",
+      h1="Relations and Functions Explained: Properties, Types and Examples",
+      desc="Understand relations and functions: reflexive, symmetric and transitive tests, equivalence classes, partial orders, and one-to-one, onto and bijective maps.",
+      crumb="Relations and Functions",
+      intro=[
+        "A relation describes how elements of sets are connected, such as 'is less than', 'divides' or 'is a friend of'. A function is a special relation in which every input is connected to exactly one output.",
+        "Most exam questions ask you to decide which properties a given relation or function has. This guide gives a clear test for each property and checks it on small examples.",
+      ],
+      cta=("relations", "Test the properties of your own relation with the free relations calculator"),
+      related=[("relations", "Relations calculator", "checks every property and builds equivalence classes"),
+               ("functions", "Functions calculator", "tests one-to-one, onto and composition"),
+               ("transitive-closure-calculator", "Transitive closure calculator", "adds the pairs needed to make a relation transitive"),
+               ("counting", "Counting calculator", "counts functions and injections")],
+      sections=[
+        dict(id="relations", heading="What a relation is", blocks=[
+          ("p", "A relation R from a set A to a set B is a set of ordered pairs (a, b) with a in A and b in B. A relation on A is a subset of A × A. If A has n elements there are n² possible pairs, so there are **2^(n²)** different relations on A. For n = 3 that is 2⁹ = 512."),
+        ]),
+        dict(id="properties", heading="The four properties and how to test them", blocks=[
+          ("table", ["Property", "Test", "Fails when"], [
+            ["Reflexive", "(a, a) is in R for every a", "some (a, a) is missing"],
+            ["Symmetric", "if (a, b) is in R then (b, a) is in R", "(a, b) is there but (b, a) is not"],
+            ["Antisymmetric", "if (a, b) and (b, a) are in R then a = b", "two different elements point at each other"],
+            ["Transitive", "if (a, b) and (b, c) are in R then (a, c) is in R", "a chain a → b → c has no shortcut a → c"]]),
+          ("p", "Antisymmetric is not the opposite of symmetric. A relation can be both (the equality relation) or neither."),
+        ]),
+        dict(id="example-1", heading="Example 1: a relation that fails most tests", blocks=[
+          ("p", "On {1, 2, 3} let R = {(1, 2), (2, 3)}."),
+          ("ul", ["Not reflexive: (1, 1) is missing.",
+                  "Not symmetric: (1, 2) is present but (2, 1) is not.",
+                  "Antisymmetric: no pair of different elements point at each other.",
+                  "Not transitive: (1, 2) and (2, 3) are present, but (1, 3) is not."]),
+          ("p", "Adding (1, 3) produces the **transitive closure**, the smallest transitive relation that contains R."),
+        ]),
+        dict(id="equivalence", heading="Equivalence relations and classes", blocks=[
+          ("p", "A relation that is reflexive, symmetric and transitive is an **equivalence relation**. It splits the set into **equivalence classes**: groups of elements that are all related to each other."),
+          ("p", "Example: on {1, 2, 3} let R = {(1,1), (2,2), (3,3), (1,2), (2,1)}. It is reflexive, symmetric and transitive, so it is an equivalence relation with classes {1, 2} and {3}."),
+          ("p", "A larger example is congruence modulo 3 on {1, 2, 3, 4, 5, 6}, where a ~ b means 3 divides a − b. The classes are {1, 4}, {2, 5} and {3, 6}. There are three classes of two elements, so the relation has 3 × 2 × 2 = 12 pairs."),
+        ]),
+        dict(id="order", heading="Partial orders", blocks=[
+          ("p", "A relation that is reflexive, **antisymmetric** and transitive is a **partial order**. 'Divides' on {1, 2, 3, 4, 6} is one: every number divides itself, a | b and b | a force a = b, and a | b with b | c gives a | c. It is 'partial' because some pairs, such as 2 and 3, are not comparable."),
+        ]),
+        dict(id="functions", heading="Functions and their types", blocks=[
+          ("p", "A function f from A to B assigns each element of A exactly one element of B. There are n^m functions from an m-element set to an n-element set, so 2³ = 8 functions from a 3-element set to a 2-element set."),
+          ("table", ["Type", "Meaning", "Example"], [
+            ["One-to-one (injective)", "different inputs give different outputs", "f(x) = 2x on the integers"],
+            ["Onto (surjective)", "every element of the codomain is hit", "f(x) = x + 1 on the integers"],
+            ["Bijective", "both one-to-one and onto", "f(x) = x + 1 on the integers"],
+            ["Neither", "repeats an output and misses another", "f(x) = x² on the integers"]]),
+          ("p", "f(x) = 2x is one-to-one but not onto, because odd integers are never produced. f(x) = x² is not one-to-one, since f(2) = f(−2) = 4."),
+          ("p", "Counting: the number of one-to-one functions from an m-element set to an n-element set is P(n, m). From a 2-element set to a 3-element set that is 3 × 2 = 6. The number of onto functions from a 3-element set to a 2-element set is 2³ − 2 = 6, because we remove the 2 constant functions."),
+        ]),
+        dict(id="mistakes", heading="Common mistakes", blocks=[
+          ("ul", ["Treating antisymmetric as 'not symmetric'. They are different conditions.",
+                  "Forgetting reflexivity needs **every** (a, a), not just some.",
+                  "Calling a relation a function when one input has two outputs.",
+                  "Deciding injective or surjective without naming the domain and codomain. f(x) = x² is onto the non-negative reals but not onto all reals.",
+                  "Checking transitivity only for obvious chains and missing one."]),
+        ]),
+      ],
+      faqs=[
+        ("Is every function a relation?", "Yes. A function is a relation in which each input appears in exactly one pair."),
+        ("What makes a relation an equivalence relation?", "It must be reflexive, symmetric and transitive. Then it partitions the set into equivalence classes."),
+        ("What is the inverse of a function?", "A function has an inverse exactly when it is bijective; the inverse swaps inputs and outputs."),
+      ],
+      references=[REF_ROSEN, "Halmos, P. R. Naive Set Theory. Springer."])
+
+    # ------------------------------------------------------------------ Set theory operations
+    ARTICLES["set-theory-operations-explained"] = dict(base,
+      title="Set Theory Operations Explained – Formulas and Examples",
+      h1="Set Theory Operations Explained: Union, Intersection and More",
+      desc="Learn the set operations: union, intersection, difference, complement, power sets and Cartesian products, with inclusion–exclusion formulas and worked examples.",
+      crumb="Set Theory Operations",
+      intro=[
+        "A set is an unordered collection of distinct objects. Set theory gives a precise language for grouping things and counting how groups overlap, and it underlies functions, relations, probability and databases.",
+        "This guide covers every standard operation with one running example, then shows the counting formulas that answer overlap questions.",
+      ],
+      cta=("set-theory", "Compute set operations with the free set theory calculator"),
+      related=[("set-theory", "Set theory calculator", "union, intersection, power set and Cartesian product with steps"),
+               ("permutations-vs-combinations", "Permutations vs combinations", "counting subsets of a given size"),
+               ("discrete-math-formulas", "Discrete maths formulas", "set identities on a single cheat sheet"),
+               ("relations-and-functions-explained", "Relations and functions explained", "built on Cartesian products of sets")],
+      sections=[
+        dict(id="operations", heading="The main operations", blocks=[
+          ("p", "Let A = {1, 2, 3, 4} and B = {3, 4, 5}."),
+          ("table", ["Operation", "Symbol", "Meaning", "Result"], [
+            ["Union", "A ∪ B", "in A or B (or both)", "{1, 2, 3, 4, 5}"],
+            ["Intersection", "A ∩ B", "in both A and B", "{3, 4}"],
+            ["Difference", "A − B", "in A but not in B", "{1, 2}"],
+            ["Difference", "B − A", "in B but not in A", "{5}"],
+            ["Symmetric difference", "A △ B", "in exactly one of A, B", "{1, 2, 5}"]]),
+          ("p", "The complement of A, written Aᶜ, needs a universal set U. If U = {1, 2, 3, 4, 5, 6} then Aᶜ = {5, 6}."),
+        ]),
+        dict(id="size", heading="Power sets and Cartesian products", blocks=[
+          ("ul", ["The **power set** P(A) is the set of all subsets of A, including the empty set and A itself. A set with n elements has **2ⁿ** subsets, so P(A) has 2⁴ = 16 elements.",
+                  "The **Cartesian product** A × B is the set of all ordered pairs (a, b). Its size is |A| × |B| = 4 × 3 = **12**."]),
+          ("p", "Order matters in a pair: (3, 4) and (4, 3) are different elements of the product, even though {3, 4} and {4, 3} are the same set."),
+        ]),
+        dict(id="laws", heading="Set identities", blocks=[
+          ("ul", ["**De Morgan:** (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ and (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ.",
+                  "**Distributive:** A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C), and A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C).",
+                  "**Difference as intersection:** A − B = A ∩ Bᶜ.",
+                  "**Subset test:** A ⊆ B exactly when A ∩ B = A."]),
+          ("p", "These mirror the laws of propositional logic and Boolean algebra, with union as OR, intersection as AND and complement as NOT."),
+        ]),
+        dict(id="inclusion", heading="Counting overlaps: inclusion–exclusion", blocks=[
+          ("p", "For two sets, **|A ∪ B| = |A| + |B| − |A ∩ B|**. Adding |A| and |B| counts the overlap twice, so subtract it once."),
+          ("p", "Example: of 100 students, 60 take mathematics, 45 take computer science and 20 take both. At least one subject: 60 + 45 − 20 = **85**. Neither subject: 100 − 85 = **15**. Only mathematics: 60 − 20 = 40, and only computer science: 45 − 20 = 25."),
+          ("p", "For three sets: |A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|. Among the integers 1 to 30, let A be the multiples of 2, B of 3 and C of 5. Then |A| = 15, |B| = 10, |C| = 6, |A ∩ B| = 5, |A ∩ C| = 3, |B ∩ C| = 2 and |A ∩ B ∩ C| = 1. So 15 + 10 + 6 − 5 − 3 − 2 + 1 = **22** numbers are divisible by at least one of 2, 3 or 5."),
+        ]),
+        dict(id="mistakes", heading="Common mistakes", blocks=[
+          ("ul", ["Confusing ∈ with ⊆. 3 ∈ A says 3 is an element; {3} ⊆ A says the set containing 3 is a subset.",
+                  "Forgetting the empty set and the set itself when listing subsets.",
+                  "Listing a repeated element: {1, 1, 2} is the same set as {1, 2}.",
+                  "Using complement without stating the universal set.",
+                  "Skipping the final + |A ∩ B ∩ C| term in three-set inclusion–exclusion."]),
+        ]),
+      ],
+      faqs=[
+        ("What is the difference between a subset and a proper subset?", "A ⊆ B allows A = B. A proper subset, A ⊂ B, requires A to be strictly smaller than B."),
+        ("How many subsets of size k does an n-element set have?", "C(n, k), the number of combinations. Summing over every k gives 2ⁿ."),
+        ("Is the empty set a subset of every set?", "Yes. Every element of the empty set (there are none) is in any set, so the condition holds vacuously."),
+      ],
+      references=[REF_ROSEN, "Halmos, P. R. Naive Set Theory. Springer."])

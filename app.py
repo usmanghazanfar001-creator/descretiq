@@ -62,7 +62,7 @@ from content import GUIDES
 from logic_engine.number_theory import NumberTheoryError
 from content.seo import page_for
 from content.faqs import FAQS
-from content.schema import build_jsonld
+from content.schema import build_jsonld, og_image_url
 
 
 # Shown on the Contact, Privacy and Terms pages. The old fallback was a
@@ -394,7 +394,7 @@ def create_app():
         return {
             "seo": seo,
             "canonical_url": url,
-            "og_image": base + "/static/img/og-default.png",
+            "og_image": og_image_url(base, key),
             "jsonld": {"@context": "https://schema.org", "@graph": graph},
         }
 

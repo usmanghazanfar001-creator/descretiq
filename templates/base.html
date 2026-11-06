@@ -65,12 +65,12 @@
 <meta property="og:image" content="{{ og_image or url_for('static', filename='img/og-default.png', _external=True) }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Discretiq: free discrete mathematics calculators with step-by-step solutions">
+<meta property="og:image:alt" content="{{ (seo.crumb ~ ' | Discretiq') if seo and seo.crumb and seo.key != 'home' else 'Discretiq: free discrete mathematics calculators with step-by-step solutions' }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ self.title() }}">
 <meta name="twitter:description" content="{{ self.meta_description() }}">
 <meta name="twitter:image" content="{{ og_image or url_for('static', filename='img/og-default.png', _external=True) }}">
-<meta name="twitter:image:alt" content="Discretiq: free discrete mathematics calculators with step-by-step solutions">
+<meta name="twitter:image:alt" content="{{ (seo.crumb ~ ' | Discretiq') if seo and seo.crumb and seo.key != 'home' else 'Discretiq: free discrete mathematics calculators with step-by-step solutions' }}">
 {% if jsonld %}<script type="application/ld+json">{{ jsonld | tojson }}</script>{% endif %}
 
 <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
@@ -197,6 +197,7 @@
           {% endfor %}
         {% endif %}
       {% endwith %}
+      {% if seo and seo.key != 'home' and seo.crumb %}{% include '_breadcrumbs.html' %}{% endif %}
       {% block content %}{% endblock %}
     </main>
 

@@ -1,0 +1,8 @@
+{# Same trail as the BreadcrumbList JSON-LD (content/schema.py): Home > [parent] > current page. #}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    {% if seo.parent %}<li><a href="{{ seo.parent[1] }}">{{ seo.parent[0] }}</a></li>{% endif %}
+    <li><span aria-current="page">{{ seo.crumb }}</span></li>
+  </ol>
+</nav>
