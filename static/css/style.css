@@ -32,8 +32,8 @@
   --radius-sm:  10px;
   --radius:     16px;
   --radius-lg:  22px;
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', 'Space Grotesk Fallback', 'Inter', sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
 
   /* Bootstrap variable bridge — keeps every Bootstrap utility class

@@ -80,6 +80,25 @@ CONTACT_EMAIL = _CONTACT_RAW or DEFAULT_CONTACT_EMAIL
 INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "").strip() or "3aea8a899d7e2de0069a7056cb0af806"
 
 
+def critical_css_enabled(environ=None):
+    """Opt-in: CRITICAL_CSS=1 inlines the first-screen CSS. Off by default because the benefit is real-user paint time
+    (about 40-50% faster first paint on slow 4G in testing) while a simulated PageSpeed/Lighthouse run can score slightly
+    LOWER (the model counts the extra inline bytes and the post-paint stylesheet work). Try it, compare, keep or revert."""
+    env = os.environ if environ is None else environ
+    return str(env.get("CRITICAL_CSS", "")).strip().lower() in ("1", "true", "yes", "on")
+
+
+def load_critical_css(static_folder):
+    """Contents of static/css/critical.min.css ready to inline, or "" if the file is absent (then base.html falls back to
+    a normal blocking stylesheet link). The build stamp comment is removed and "</" is escaped so the CSS can never close
+    the <style> element early."""
+    try:
+        with open(os.path.join(static_folder, "css", "critical.min.css"), encoding="utf-8") as fh:
+            return re.sub(r"^/\*src:[0-9a-f]+\*/", "", fh.read()).replace("</", "<\\/")
+    except OSError:
+        return ""
+
+
 def _resolve_secret_key(app):
     """Session-signing key. Never fall back to a key that is public in the source code on a real deployment:
     anyone who can read this repository could forge a login cookie. Order: SECRET_KEY, then (production only) a
@@ -204,6 +223,10 @@ def create_app():
 
     with open(os.path.join(app.static_folder, "build-manifest.json"), encoding="utf-8") as _fh:
         _assets = json.load(_fh)
+
+    # Critical CSS (scripts/build_critical_css.py): inlined in <head> so the first screen paints without waiting for the
+    # full stylesheet. If the file is missing the page simply falls back to the normal blocking stylesheet link.
+    _assets["critical_css"] = load_critical_css(app.static_folder) if critical_css_enabled() else ""
 
     @lru_cache(maxsize=None)
     def _asset_version(filename):

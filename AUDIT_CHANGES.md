@@ -58,6 +58,30 @@ formulas, truth tables, propositional logic, induction, Euclidean algorithm, Boo
 functions, permutations vs combinations, Dijkstra, Big O, set operations, recurrence relations (how-to-find-a-recurrence-relation)
 and transitive closure (transitive-closure-calculator page, which carries its own guide).
 
+## PageSpeed follow-up (7 Nov 2026)
+Live PageSpeed (mobile, 6 Nov): Performance 64 (was 25 on 21 Oct), Accessibility/Best Practices/SEO 100, TBT 150 ms
+(was 6,160), CLS 0.01, but FCP 4.0 s and LCP 5.8 s. Local real-network tests (Chromium, slow-4G + 4x CPU, cold cache)
+put first-party pages at FCP = LCP of about 1.0 s, so the extra ~3 s on the live site is not in the page's own CSS/JS.
+- **Tested and ruled out**: Google scripts competing for bandwidth (stand-ins of realistic size moved FCP only
+  1.03 -> 1.15 s; they do cost ~250 ms of blocking time, which `ADSENSE_DEFER=interaction` removes: 302 -> 50 ms) and the
+  font swap delaying LCP (single LCP event at first paint). The likely remaining causes are server response/network path
+  from the PageSpeed test location (cold start, region) - needs the "LCP breakdown" and "Reduce initial server response
+  time" rows from the PSI report to confirm.
+- **Critical CSS (opt-in, `CRITICAL_CSS=1`, default OFF)**: inlines ~36 KB (8.4 KB gzip) of first-screen CSS and loads the
+  full stylesheet without blocking. Real slow-4G: FCP 1,008 -> ~560-610 ms (-40-45%). Verified safe on all 45 pages x 5
+  size/theme combinations: first screen differs by <= 0.32% of pixels (home) with the full stylesheet blocked; layout
+  shift when it arrives late <= 0.014. BUT simulated Lighthouse (what PageSpeed scores) came out slightly worse in a
+  5-run A/B: perf 98 vs 100, LCP +300 ms, TBT 113 vs 18 ms (observed load is identical; the model counts the extra
+  inline bytes and post-paint style work). Hence opt-in: set CRITICAL_CSS=1, run PageSpeed 3 times, keep or revert.
+  Tools: scripts/build_critical_css.py, scripts/verify_critical_css.py. Rebuild after any CSS change (a test fails if stale).
+- **Font fallbacks now actually used** (always on): `Inter Fallback` was defined in the build but no font stack referenced
+  it; added `Space Grotesk Fallback` (metrics computed with fontTools, method validated against the Inter values).
+- Build fix: `scripts/build_assets.py` deleted all fonts before building the new ones, so a failed build left no fonts.
+  It now removes stale files only after success.
+- Two tiny layout shifts (0.013-0.014 on /functions and /transitive-closure-calculator) exist with and without the
+  critical CSS; left alone.
+- Tests: tests/test_critical_css.py (26).
+
 ## Still needs your decision / configuration
 - **AdSense is the main performance cost** (about 6 s main-thread on your 21 Oct mobile run, plus gtag ~2.8 s). The site
   uses Auto ads (no ad slots in templates), so set `ADSENSE_DEFER=interaction` to load the ad script on first

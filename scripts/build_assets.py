@@ -44,7 +44,6 @@ FAMILIES = [
 
 def build_fonts():
     out_dir = os.path.join(STATIC, "fonts"); os.makedirs(out_dir, exist_ok=True)
-    for old in glob.glob(os.path.join(out_dir, "*.woff2")): os.remove(old)
     css, files = [], {}
     for fam, pkg, subs, (w0, w1) in FAMILIES:
         for sub in subs:
@@ -56,8 +55,16 @@ def build_fonts():
             shutil.move(tmp, os.path.join(out_dir, name)); files[f"{pkg}-{sub}"] = name
             css.append(f'@font-face{{font-family:"{fam}";font-style:normal;font-display:swap;font-weight:{w0} {w1};'
                        f'src:url(../fonts/{name}) format("woff2");unicode-range:{LATIN if sub == "latin" else GREEK}}}')
-    # Fallback with matching metrics: the system font is scaled so text does not jump when Inter swaps in (CLS).
-    css.append('@font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.5%;line-gap-override:0%}')
+    # Fallbacks with matching metrics: a system font scaled/offset to the web font's proportions, so text does not move
+    # when the web font arrives and swaps in (layout shift). Values: size-adjust = average glyph width ratio (English
+    # letter-frequency weighted) vs Arial; ascent/descent/line-gap are the web font's metrics divided by that ratio.
+    # Computed with fontTools; the Inter figures match the previous hand-set ones, which were defined but never used.
+    local = 'local(\"Arial\"),local(\"Liberation Sans\"),local(\"Arimo\"),local(\"Helvetica\")'
+    css.append(f'@font-face{{font-family:\"Inter Fallback\";src:{local};size-adjust:107.5%;ascent-override:90.1%;descent-override:22.4%;line-gap-override:0%}}')
+    css.append(f'@font-face{{font-family:\"Space Grotesk Fallback\";src:{local};size-adjust:111.3%;ascent-override:88.4%;descent-override:26.2%;line-gap-override:0%}}')
+    for old in glob.glob(os.path.join(out_dir, "*.woff2")):         # remove stale fonts only after every new one was built
+        if os.path.basename(old) not in files.values():
+            os.remove(old)
     return "\n".join(css), files
 
 # ------------------------------------------------------------------ icons

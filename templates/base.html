@@ -87,7 +87,14 @@
 <link rel="preload" href="/static/fonts/{{ assets.fonts['inter-latin'] }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/{{ assets.fonts['space-grotesk-latin'] }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/{{ assets.fonts['bootstrap-icons'] }}" as="font" type="font/woff2" crossorigin>
+{% if assets.critical_css %}
+{# First screen paints from this inline CSS; the full stylesheet loads without blocking rendering (print -> all swap). #}
+<style>{{ assets.critical_css | safe }}</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.min.css') }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ url_for('static', filename='css/app.min.css') }}"></noscript>
+{% else %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/app.min.css') }}">
+{% endif %}
 <script defer src="{{ url_for('static', filename='js/app.min.js') }}"></script>
 {% if config.get('ADSENSE_PUBLISHER_ID') and not dmc_utility %}
 {% if config.get('ADSENSE_DEFER') %}

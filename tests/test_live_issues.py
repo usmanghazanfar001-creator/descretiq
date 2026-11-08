@@ -1,3 +1,4 @@
+import re
 """Regression tests for issues found on the live site (Lighthouse report + user screenshots)."""
 import os, re, subprocess, sys
 import pytest
@@ -68,7 +69,9 @@ def test_lock_icon_only_shows_to_visitors_who_are_not_logged_in(monkeypatch):
 
     monkeypatch.setattr(auth, "current_user", lambda: SimpleNamespace(username="tester", id=1, is_admin=False))
     logged_in = c.get("/", base_url=BASE, headers={"X-Forwarded-Proto": "https"}).get_data(as_text=True)
-    assert "bi-lock" not in logged_in and "Free account required" not in logged_in
+    # The padlock *element* must be gone. (The inlined critical CSS legitimately contains the text ".bi-lock", because
+    # anonymous visitors see that icon, so a plain substring search is the wrong check.)
+    assert not re.search(r'class="[^"]*\bbi-lock\b[^"]*"', logged_in) and "Free account required" not in logged_in
     assert ">Quiz" in logged_in and "Practice" in logged_in      # still listed, just unlocked
     assert "tester" in logged_in
 
