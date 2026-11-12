@@ -8,7 +8,14 @@
     Enter a problem in logic, sets, graphs, number theory or automata and see it solved one step at a time.
     Every topic also has a written study guide with worked examples, so you learn the method and not just the answer.
   </p>
-  <a href="#modules" class="btn btn-accent mt-2"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Browse the topics</a>
+  <form action="/solve" method="get" class="mt-3" aria-label="Solve a problem">
+    <div class="d-flex flex-wrap gap-2">
+      <input type="text" name="q" class="form-control" maxlength="600" style="max-width:34rem;" autocomplete="off"
+             aria-label="Type a discrete mathematics problem to solve" placeholder="Try: gcd of 252 and 105">
+      <button type="submit" class="btn btn-accent"><i class="bi bi-magic" aria-hidden="true"></i> Solve</button>
+    </div>
+  </form>
+  <a href="#modules" class="btn btn-outline-ledger mt-3"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Browse the topics</a>
   <a href="{{ url_for('pages.learning_path') }}" class="btn btn-outline-ledger mt-2"><i class="bi bi-signpost-2" aria-hidden="true"></i> Where should I start?</a>
 </div>
 

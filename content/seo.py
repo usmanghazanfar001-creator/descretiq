@@ -347,6 +347,11 @@ PAGES = {
    h1="Discrete mathematics glossary",
    desc="A plain-language glossary of 60 discrete mathematics terms, from adjacency matrix to Venn diagram, each linked to a free calculator and study guide.",
    crumb="Glossary"),
+ "solve": dict(
+   title="Discrete Math Problem Solver – Step-by-Step Answers",
+   h1="Discrete math problem solver with step-by-step solutions",
+   desc="Type a discrete mathematics problem and get a verified step-by-step solution: transitive closure, gcd, truth tables, sets, counting, matrices and more.",
+   crumb="Problem Solver"),
  "learning-path": dict(
    title="How to Learn Discrete Mathematics – A Step-by-Step Order",
    h1="How to learn discrete mathematics",

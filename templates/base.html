@@ -141,6 +141,9 @@
     <a class="side-link {% if request.path == '/' %}active{% endif %}" href="{{ url_for('main.home') }}">
       <i class="bi bi-house" aria-hidden="true"></i> Home
     </a>
+    <a class="side-link {% if request.path == '/solve' %}active{% endif %}" href="{{ url_for('solve.solve_page') }}">
+      <i class="bi bi-magic" aria-hidden="true"></i> Solve a problem
+    </a>
 
     <div class="nav-section-label">Modules</div>
     {% for m in nav_modules %}

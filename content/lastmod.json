@@ -80,8 +80,8 @@
   "hash": "794d22c9226ea8f6"
  },
  "home": {
-  "date": "2026-11-05",
-  "hash": "82de09a6a920bf8e"
+  "date": "2026-11-08",
+  "hash": "07567ad363592607"
  },
  "how-to-find-a-recurrence-relation": {
   "date": "2026-10-21",
@@ -166,6 +166,10 @@
  "set-theory-operations-explained": {
   "date": "2026-11-05",
   "hash": "a0717536774648ef"
+ },
+ "solve": {
+  "date": "2026-11-08",
+  "hash": "11edd6b8b4b87d44"
  },
  "terms-of-service": {
   "date": "2026-10-21",

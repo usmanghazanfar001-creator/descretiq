@@ -35,6 +35,12 @@ def fingerprint(key):
         parts.append(LEARNING_PATH)
     if key == "glossary":
         parts.append(GLOSSARY)
+    if key in ("home", "solve"):                           # pages whose visible content lives in their template
+        try:
+            with open(os.path.join(os.path.dirname(__file__), "..", "templates", f"{key}.html"), encoding="utf-8") as fh:
+                parts.append(fh.read())
+        except OSError:
+            pass
     blob = json.dumps(parts, sort_keys=True, default=str, ensure_ascii=False)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
 

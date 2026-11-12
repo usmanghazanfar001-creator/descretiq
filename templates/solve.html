@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="prose">
+  <h1 style="font-size:1.7rem;">{{ seo.h1 }}</h1>
+  <p class="lead" style="font-size:1.02rem;">Type a discrete mathematics problem in plain words or notation. Discretiq works out the answer with
+  exact algorithms, shows every step, and checks the result a second way before it appears. Nothing is guessed.</p>
+</div>
+
+<style>
+  .solve-box textarea{ min-height:5.5rem; resize:vertical; font-family:var(--font-mono, monospace); }
+  .solve-examples{ display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.75rem; }
+  .solve-examples .btn{ font-size:.8rem; }
+  .solve-answer{ display:inline-block; font-size:1.05rem; white-space:normal; text-align:left; padding:.6rem .9rem; }
+  .solve-matrix td, .solve-matrix th{ min-width:2.2rem; text-align:center; }
+  .solve-matrix th[scope=row]{ font-weight:600; }
+</style>
+
+<form id="solveForm" class="card-ledger p-4 solve-box" novalidate>
+  <label for="solveInput" class="form-label"><strong>Your problem</strong></label>
+  <textarea id="solveInput" class="form-control" rows="3" maxlength="600" aria-describedby="solveHelp"
+            placeholder="Find the transitive closure of R = {(1,2), (2,3), (3,4)}">{{ prefill }}</textarea>
+  <div id="solveHelp" class="small text-body-secondary mt-2">Examples: relations, gcd and lcm, modular inverses, primes, counting, truth tables, sets and matrices. Press Ctrl+Enter to solve.</div>
+  <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
+    <button type="submit" id="solveBtn" class="btn btn-accent"><i class="bi bi-play-fill" aria-hidden="true"></i> Solve</button>
+    <button type="button" id="solveClear" class="btn btn-outline-ledger">Clear</button>
+  </div>
+  <div class="solve-examples" role="group" aria-label="Example problems">
+    {% for e in examples %}<button type="button" class="btn btn-sm btn-outline-ledger{% if loop.index > 6 %} solve-more{% endif %}" data-q="{{ e }}">{{ e }}</button>{% endfor %}
+    <button type="button" id="solveMore" class="btn btn-sm btn-outline-ledger" aria-expanded="false" hidden>Show more examples</button>
+  </div>
+</form>
+
+<div id="solveResult" class="result-panel mt-4" aria-live="polite" aria-busy="false">
+  <p class="text-body-secondary mb-0" id="solveEmpty">Your step-by-step solution will appear here. Pick an example above or type your own problem.</p>
+</div>
+
+<div class="prose mt-4">
+  <h2>What the solver can do</h2>
+  <p>This solver is built for the topics in a first discrete mathematics course. It recognises the type of problem from your wording,
+  runs the matching algorithm, and explains each stage in plain language. For every answer you also get the formulas used and, where one
+  exists, a second method that reaches the same result.</p>
+  <ul>
+    <li><strong>Relations:</strong> transitive closure with adjacency matrices and Warshall's algorithm, and tests for reflexive, symmetric, antisymmetric and transitive relations.</li>
+    <li><strong>Number theory:</strong> gcd, lcm, the extended Euclidean algorithm, modular inverses, primality, prime factorization and Euler's totient.</li>
+    <li><strong>Counting:</strong> factorials, permutations P(n, r) and combinations C(n, r), with the reasoning for which formula applies.</li>
+    <li><strong>Logic:</strong> truth tables, tautology and contradiction checks, logical equivalence, and normal forms (DNF and CNF).</li>
+    <li><strong>Sets and matrices:</strong> union, intersection, differences, complements, power sets, determinants, inverses and products.</li>
+  </ul>
+  <h2>How answers are checked</h2>
+  <p>There is no language model deciding the mathematics. Each result is computed by an exact algorithm, then verified independently: a
+  closure from Warshall's algorithm is compared with a plain path search, a gcd with the standard library, and a matrix inverse is multiplied
+  back to confirm it gives the identity. If two methods ever disagree, the solver refuses to answer instead of showing a result that might be wrong.</p>
+  <h2>Frequently asked questions</h2>
+  <h3 style="font-size:1.02rem;">What if my problem is not recognised?</h3>
+  <p>The solver tells you so and shows examples of the supported wording. Each topic also has its own <a href="/">calculator</a> with more options, such as graphs, automata and Boolean algebra.</p>
+  <h3 style="font-size:1.02rem;">Can I keep my solutions?</h3>
+  <p>Use the Copy, Print or Export PDF buttons on any solution. If you are logged in, solved problems are added to your <a href="/history">history</a> automatically.</p>
+  <h3 style="font-size:1.02rem;">Can I write symbols such as ∧ and ∨?</h3>
+  <p>Yes. You can type either <code>P &amp; Q | ~R</code> or the symbols <code>P ∧ Q ∨ ¬R</code>; both are understood.</p>
+</div>
+
+<script>
+(function(){
+  const form = document.getElementById('solveForm'), input = document.getElementById('solveInput');
+  const btn = document.getElementById('solveBtn'), out = document.getElementById('solveResult');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function matrixHTML(m){
+    const head = m.col_labels ? '<thead><tr><th scope="col"></th>' + m.col_labels.map(c => `<th scope="col">${esc(c)}</th>`).join('') + '</tr></thead>' : '';
+    const body = m.rows.map((r, i) => '<tr>' + (m.row_labels ? `<th scope="row">${esc(m.row_labels[i])}</th>` : '') + r.map(v => `<td>${esc(v)}</td>`).join('') + '</tr>').join('');
+    return `<p class="small mb-1 mt-2"><strong>${esc(m.label)}</strong></p><div class="table-responsive"><table class="table table-ledger solve-matrix" style="width:auto;">${head}<tbody>${body}</tbody></table></div>`;
+  }
+  function tableHTML(t){
+    return '<div class="table-responsive"><table class="table table-ledger solve-matrix" style="width:auto;"><thead><tr>' + t.headers.map(h => `<th scope="col">${esc(h)}</th>`).join('') + '</tr></thead><tbody>' +
+      t.rows.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+  }
+  function render(sol){
+    let h = `<div id="solveContent"><div class="result-title">Problem</div><p>${esc(sol.problem)}</p>`;
+    sol.sections.forEach(s => {
+      h += `<div class="result-title mt-3">${esc(s.heading)}</div>`;
+      s.steps.forEach(st => { h += `<div class="step-line">${esc(st)}</div>`; });
+      (s.matrices || []).forEach(m => { h += matrixHTML(m); });
+      if (s.table) h += tableHTML(s.table);
+    });
+    h += `<div class="result-title mt-4">Final answer</div><span class="badge badge-true solve-answer">${esc(sol.answer)}</span>`;
+    if (sol.formulas.length){ h += '<div class="result-title mt-4">Formulas used</div>'; sol.formulas.forEach(f => { h += `<div class="step-line"><strong>${esc(f[0])}:</strong> ${esc(f[1])}</div>`; }); }
+    sol.alternatives.forEach(a => { h += `<div class="result-title mt-4">Alternative method: ${esc(a.title)}</div>`; a.steps.forEach(st => { h += `<div class="step-line">${esc(st)}</div>`; }); });
+    h += `<p class="small text-body-secondary mt-4 mb-0">Computed with exact algorithms and checked a second way. Want more options? Open the <a href="${esc(sol.url)}">${esc(sol.topic_label)} calculator</a>.</p></div>`;
+    out.innerHTML = h;
+    out.insertAdjacentHTML('beforeend', resultToolbarHTML('solveContent', sol.title));
+    out.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+  // Show six examples first so the solution is not pushed off small screens; the rest are one click away (all visible without JS).
+  const moreBtn = document.getElementById('solveMore'), more = form.querySelectorAll('.solve-more');
+  more.forEach(b => { b.style.display = 'none'; });
+  moreBtn.hidden = false;
+  moreBtn.addEventListener('click', () => {
+    const open = moreBtn.getAttribute('aria-expanded') === 'true';
+    more.forEach(b => { b.style.display = open ? 'none' : ''; });
+    moreBtn.setAttribute('aria-expanded', open ? 'false' : 'true'); moreBtn.textContent = open ? 'Show more examples' : 'Show fewer examples';
+  });
+  function showError(msg, examples){
+    let h = `<div class="alert alert-warning mb-2" role="alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> ${esc(msg)}</div>`;
+    if (examples && examples.length){ h += '<p class="small mb-1">Try one of these:</p><div class="solve-examples">' + examples.map(e => `<button type="button" class="btn btn-sm btn-outline-ledger" data-q="${esc(e)}">${esc(e)}</button>`).join('') + '</div>'; }
+    out.innerHTML = h;
+  }
+  async function solve(){
+    const text = input.value.trim();
+    if (!text){ showError('Type a problem first, for example: gcd of 252 and 105.', []); input.focus(); return; }
+    btn.disabled = true; out.setAttribute('aria-busy', 'true'); btn.innerHTML = 'Solving…';
+    out.innerHTML = '<p class="text-body-secondary mb-0">Working it out…</p>';
+    try {
+      const {status, data} = await postJSON('/api/solve', {text});
+      if (data && data.ok) render(data.solution);
+      else showError((data && data.error) || 'Something went wrong. Please try again.', data && data.examples);
+    } catch (e) {
+      if (!(e instanceof TypeError)) console.error(e);              // a real bug should be visible, not disguised as a network problem
+      showError('Could not reach the server. Check your connection and try again.', []);
+    } finally {
+      btn.disabled = false; out.setAttribute('aria-busy', 'false'); btn.innerHTML = '<i class="bi bi-play-fill" aria-hidden="true"></i> Solve';
+    }
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); solve(); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); solve(); } });
+  document.getElementById('solveClear').addEventListener('click', () => { input.value = ''; out.innerHTML = '<p class="text-body-secondary mb-0">Your step-by-step solution will appear here. Pick an example above or type your own problem.</p>'; input.focus(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b){ input.value = b.getAttribute('data-q'); solve(); input.scrollIntoView({block: 'center', behavior: 'smooth'}); } });
+  // main.js is deferred, so postJSON does not exist yet while this inline script runs: start after DOMContentLoaded.
+  document.addEventListener('DOMContentLoaded', () => { if (input.value.trim()) solve(); });
+})();
+</script>
+{% endblock %}

@@ -58,6 +58,7 @@ from routes.auth import auth_bp
 from routes.pages import pages_bp
 from routes.translator import translator_bp
 from routes.tutor import tutor_bp
+from routes.solve import solve_bp
 from content import GUIDES
 from logic_engine.number_theory import NumberTheoryError
 from content.seo import page_for
@@ -316,6 +317,7 @@ def create_app():
     app.register_blueprint(pages_bp)
     app.register_blueprint(translator_bp)
     app.register_blueprint(tutor_bp)
+    app.register_blueprint(solve_bp)
 
     @app.template_filter("inline_md")
     def inline_md(text):

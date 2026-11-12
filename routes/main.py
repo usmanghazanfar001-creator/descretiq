@@ -220,6 +220,7 @@ def sitemap():
     base = current_app.config["CANONICAL_DOMAIN"]
     urls = [
         {"loc": base + "/", "changefreq": "weekly", "priority": "1.0"},
+        {"loc": base + "/solve", "changefreq": "monthly", "priority": "0.9"},
         {"loc": base + "/learning-path", "changefreq": "monthly", "priority": "0.7"},
         {"loc": base + "/glossary", "changefreq": "monthly", "priority": "0.7"},
         {"loc": base + "/guides", "changefreq": "weekly", "priority": "0.8"},
