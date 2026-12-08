@@ -30,8 +30,16 @@
       s.src = 'https://www.googletagmanager.com/gtag/js?id={{ config["GA_MEASUREMENT_ID"] }}';
       document.head.appendChild(s);
     }
+    {% if config.get('GA_DEFER') == 'interaction' %}
+    // Opt-in (GA_DEFER=interaction): first scroll / tap / key press, or 6 s, whichever comes first.
+    var started = false;
+    function once() { if (started) return; started = true; load(); }
+    ['scroll', 'click', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, once, { once: true, passive: true }); });
+    setTimeout(once, 6000);
+    {% else %}
     function schedule() { if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 }); else setTimeout(load, 2500); }
     if (document.readyState === 'complete') schedule(); else window.addEventListener('load', schedule);
+    {% endif %}
   })();
 </script>
 {% endif %}
@@ -58,7 +66,7 @@
 
 <meta property="og:site_name" content="Discretiq">
 <meta property="og:locale" content="en_US">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
 <meta property="og:title" content="{{ self.title() }}">
 <meta property="og:description" content="{{ self.meta_description() }}">
 {% if seo %}<meta property="og:url" content="{{ canonical_url }}">{% endif %}

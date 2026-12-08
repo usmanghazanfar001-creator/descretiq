@@ -12,10 +12,9 @@ variable and is read server-side only; it is never sent to the browser.
 """
 import os
 
-try:
-    import anthropic
-except ImportError:  # library not installed until `pip install -r requirements.txt`
-    anthropic = None
+# The `anthropic` SDK is imported lazily, inside _client(). It takes over a second to import, and the AI tutor is a small
+# fraction of traffic, so importing it at module load would add that time to every serverless cold start, i.e. to the
+# first response of ordinary calculator and guide pages that never touch it.
 
 DEFAULT_MODEL = os.environ.get("ANTHROPIC_MODEL", "").strip() or "claude-sonnet-5-5"
 
@@ -27,11 +26,13 @@ class TutorAIError(Exception):
 
 
 def _client():
-    if anthropic is None:
+    try:
+        import anthropic
+    except ImportError:  # library not installed until `pip install -r requirements.txt`
         raise TutorAIError(
             "The AI tutor package isn't installed on the server. "
             "Run `pip install -r requirements.txt` (this adds the `anthropic` package)."
-        )
+        ) from None
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
         raise TutorAIError(

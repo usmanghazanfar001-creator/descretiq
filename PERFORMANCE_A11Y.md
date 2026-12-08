@@ -116,3 +116,14 @@ PageSpeed mobile is now 75 / 100 / 100 / 100. The remaining Performance gap is t
 `/transitive-closure-calculator` (Search Console showed "transitive closure calculator" with 5 impressions). It reuses the Relations engine, includes a step-by-step
 Warshall walk-through (recomputed by `tests/verify_guides.py`), FAQ schema, and is linked from the home page, Guides hub, Relations, Graph Theory and the sitemap.
 The Relations page was retargeted to "properties, closures and composition" so the two pages don't compete for the same query.
+
+## Update: cold start, analytics deferral, crawl hygiene (Dec 2026)
+1. **Lazy `anthropic` import.** The SDK was imported at module load and cost ~1.3 s of the ~1.5 s `import app` time on every serverless cold start, though only the
+   AI tutor uses it. It is now imported inside `ai_tutor._client()`. Measured locally: `import app` **~1.5 s → ~0.27 s**. Behaviour is unchanged (a missing
+   package still gives the same friendly `TutorAIError`).
+2. **`GA_DEFER=interaction` (optional, off by default).** Loads gtag.js on the first scroll/tap/key press, or after 6 s, instead of at first idle. gtag showed ~2.4 s of
+   scripting in the stored Lighthouse report. Trade-off: visits under 6 s with no interaction are not counted in Analytics.
+   Together with `ADSENSE_DEFER` (after AdSense approval) this targets the two scripts that make up the remaining mobile gap.
+3. **robots.txt** also disallows `/login`, `/register`, `/logout`, `/tutor` (utility pages, already `noindex`).
+4. **Guide pages** now emit `og:type=article` (other pages stay `website`).
+Not measured: live PageSpeed effect (no browser/network access to the live site here). Re-run `scripts/psi.py` after deploying.

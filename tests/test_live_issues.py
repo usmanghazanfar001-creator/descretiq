@@ -91,3 +91,16 @@ def test_adsense_deferral_is_off_by_default_and_opt_in():
         assert "client=ca-pub-1234567890123456" in head and "createElement('script')" in head
         assert ("addEventListener(ev, load" in head) == (mode == "interaction")
     assert re.search(r'<script async src="https://pagead2', _home(ADSENSE_DEFER="bogus")), "unknown values must fall back to the normal tag"
+
+
+def test_analytics_deferral_is_off_by_default_and_opt_in():
+    ga = dict(GA_MEASUREMENT_ID="G-TEST123", CONTACT_EMAIL="a@b.co", DATABASE_URL=None)
+    cmd = "import app; print(app.app.test_client().get('/').get_data(as_text=True))"
+    default = run_py(cmd, GA_DEFER=None, **ga).split("</head>")[0]
+    assert "requestIdleCallback" in default and "setTimeout(once, 6000)" not in default
+    out = run_py(cmd, GA_DEFER="interaction", **ga).split("</head>")[0]
+    assert "setTimeout(once, 6000)" in out and "addEventListener(ev, once" in out
+    assert not re.search(r'<script[^>]*\bsrc="https://www\.googletagmanager\.com', out), "still never a parser-inserted gtag tag"
+    assert "gtag('config', 'G-TEST123')" in out, "events must still queue in dataLayer straight away"
+    bogus = run_py(cmd, GA_DEFER="bogus", **ga).split("</head>")[0]
+    assert "requestIdleCallback" in bogus, "unknown values fall back to the default"

@@ -139,6 +139,11 @@ def create_app():
     app.config["ADSENSE_ADS_TXT_ID"] = _pub                       # pub-...
     app.config["ADSENSE_PUBLISHER_ID"] = ("ca-" + _pub) if _pub else ""  # ca-pub-...
     app.config["GA_MEASUREMENT_ID"] = os.environ.get("GA_MEASUREMENT_ID", "")
+    # Optional, OFF by default. "interaction" loads gtag.js on the first scroll/tap/key press (or after 6 s) instead of when the
+    # browser is first idle. gtag is ~180 KB and about as much main-thread work as the ad script, so this is the other big
+    # PageSpeed lever. Trade-off: a visit that ends in under 6 s with no scroll/tap is not recorded in Analytics.
+    _ga_defer = os.environ.get("GA_DEFER", "").strip().lower()
+    app.config["GA_DEFER"] = _ga_defer if _ga_defer == "interaction" else ""
     # One preferred origin: https, non-www. All canonical tags, sitemap URLs and
     # redirects are built from this, so http/www/old-domain variants cannot
     # become duplicate pages in search results.
