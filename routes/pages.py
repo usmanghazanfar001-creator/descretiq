@@ -36,7 +36,7 @@ LEARNING_PATH = [
 
 @pages_bp.route("/about")
 def about():
-    return render_template("about.html")
+    return render_template("about.html", guide_count=len(ARTICLES))
 
 
 @pages_bp.route("/contact")

@@ -32,3 +32,27 @@
 ## Run the checks
     python tests/verify_guides.py   # math in worked examples
     python tests/test_site.py       # meta tags, ads exclusions, sitemap, ads.txt, privacy text
+
+## Update (Dec 29, 2026): response to the "Low value content" decision
+**Added in code**
+- Five new in-depth guides (`content/articles_extra.py`, 790-930 words each, with worked examples, FAQs, references and common
+  mistakes): pigeonhole principle, inclusion-exclusion, modular arithmetic, BFS vs DFS, Kruskal vs Prim. Every number in them is
+  recomputed by `tests/test_extra_articles_math.py` (brute force or the calculators' own engines). The site now has 19 guides.
+- Calculator pages link to the matching new guides; each guide links back to its calculator and to related guides.
+- Sitemap entries, per-page social cards (`static/img/og/`) and lastmod records for the new pages.
+- About page: guide count, how content is verified, and a disclosure of the optional AI tutor (shown only when it is enabled).
+
+**What this message really measures (and what code cannot fix)**
+Google's text asks for "substantial unique value", "a consistent presence on the web" and "a level of user interest". The first
+is content, which is now much stronger. The other two are about time and audience: a site that is only weeks old with little
+organic traffic often gets this message even when the pages are good.
+
+**Suggested plan before clicking "Request review" (once)**
+1. Deploy, then in Search Console submit `/sitemap.xml` and use URL Inspection -> Request indexing on the 5 new guides.
+2. Wait until most pages show as "Indexed" (Pages report), and keep publishing roughly 1-2 guides a week. Candidates:
+   proof by contradiction, Bayes' theorem, Karnaugh maps, finite automata (DFA) examples, topological sort, binary search trees.
+3. Get real visitors: share individual guides in relevant communities (e.g. r/learnmath, course forums, university pages) and
+   ask for links from course resources. Search impressions and clicks in Search Console are the "user interest" signal.
+4. Read About and Editorial Policy once more and make sure every sentence is true for you; add your name via `SITE_OWNER_NAME`.
+5. Request review after a few weeks of indexed pages and some organic traffic, not immediately.
+Do not add ad units, change content wholesale, or spam review requests while waiting.

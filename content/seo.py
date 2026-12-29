@@ -377,13 +377,19 @@ for _k, _v in ARTICLES.items():
 # Calculator pages link to the guide that teaches the same topic (and vice versa), so readers and crawlers can move
 # between "how do I do this?" and "do it for me" without leaving the topic.
 _GUIDE_LINKS = {
-    "number-theory": [("euclidean-algorithm-explained", "Euclidean algorithm explained", "the method behind the GCD steps, with worked examples")],
-    "counting": [("permutations-vs-combinations", "Permutations vs combinations", "how to decide which formula a problem needs")],
-    "graph-algorithms": [("dijkstras-algorithm-explained", "Dijkstra's algorithm explained", "a full worked table for the shortest-path trace")],
+    "number-theory": [("euclidean-algorithm-explained", "Euclidean algorithm explained", "the method behind the GCD steps, with worked examples"),
+                      ("modular-arithmetic-explained", "Modular arithmetic explained", "congruences, inverses and last-digit tricks with examples")],
+    "counting": [("permutations-vs-combinations", "Permutations vs combinations", "how to decide which formula a problem needs"),
+                 ("pigeonhole-principle-examples", "Pigeonhole principle examples", "proving that some group must be crowded"),
+                 ("inclusion-exclusion-principle-explained", "Inclusion–exclusion explained", "counting with overlaps, derangements and onto functions")],
+    "graph-algorithms": [("dijkstras-algorithm-explained", "Dijkstra's algorithm explained", "a full worked table for the shortest-path trace"),
+                         ("bfs-vs-dfs-explained", "BFS vs DFS explained", "both traversals traced on one graph"),
+                         ("kruskal-vs-prim-minimum-spanning-tree", "Kruskal vs Prim", "two minimum spanning tree algorithms compared")],
     "algorithms-complexity": [("big-o-notation-explained", "Big O notation explained", "the definition, the simple rules and growth tables")],
     "propositional-logic": [("propositional-logic-explained", "Propositional logic explained", "connectives, equivalences and valid arguments")],
     "predicate-logic": [("propositional-logic-explained", "Propositional logic explained", "the foundation that predicate logic builds on")],
-    "set-theory": [("set-theory-operations-explained", "Set theory operations explained", "every operation with one running example"),
+    "set-theory": [("inclusion-exclusion-principle-explained", "Inclusion–exclusion explained", "counting the size of a union of overlapping sets"),
+                   ("set-theory-operations-explained", "Set theory operations explained", "every operation with one running example"),
                    ("discrete-math-formulas", "Discrete maths formulas", "set identities and counting formulas on one page")],
     "boolean-algebra": [("boolean-algebra-laws-explained", "Boolean algebra laws explained", "every law with worked simplifications")],
     "logic-circuits": [("boolean-algebra-laws-explained", "Boolean algebra laws explained", "the laws used to reduce a circuit's gates")],

@@ -15,6 +15,10 @@
   "date": "2026-10-21",
   "hash": "b9bfb06559d3c56b"
  },
+ "bfs-vs-dfs-explained": {
+  "date": "2026-12-29",
+  "hash": "fc793a971ccddd5f"
+ },
  "big-o-notation-explained": {
   "date": "2026-11-05",
   "hash": "619e281f6ef07e95"
@@ -36,8 +40,8 @@
   "hash": "8b180d96c17d2bda"
  },
  "counting": {
-  "date": "2026-11-05",
-  "hash": "293ce1cc1a8c80fc"
+  "date": "2026-12-29",
+  "hash": "dcece30a153c770c"
  },
  "dijkstras-algorithm-explained": {
   "date": "2026-11-05",
@@ -64,8 +68,8 @@
   "hash": "d10c00cbf2fceecd"
  },
  "graph-algorithms": {
-  "date": "2026-11-05",
-  "hash": "2f56398d56dc4c8d"
+  "date": "2026-12-29",
+  "hash": "4753e9799fc0aa4b"
  },
  "graph-theory": {
   "date": "2026-11-05",
@@ -76,12 +80,12 @@
   "hash": "38d0355e981ff225"
  },
  "guides": {
-  "date": "2026-11-05",
-  "hash": "794d22c9226ea8f6"
+  "date": "2026-12-29",
+  "hash": "db843ceea13dc248"
  },
  "home": {
-  "date": "2026-11-08",
-  "hash": "07567ad363592607"
+  "date": "2026-12-29",
+  "hash": "05b43ab27c6fbc7e"
  },
  "how-to-find-a-recurrence-relation": {
   "date": "2026-10-21",
@@ -94,6 +98,14 @@
  "how-to-simplify-boolean-expressions": {
   "date": "2026-10-21",
   "hash": "02edaaf3debecd08"
+ },
+ "inclusion-exclusion-principle-explained": {
+  "date": "2026-12-29",
+  "hash": "e8461f802ccf3f9a"
+ },
+ "kruskal-vs-prim-minimum-spanning-tree": {
+  "date": "2026-12-29",
+  "hash": "f08103bcf481b4ab"
  },
  "learning-path": {
   "date": "2026-10-21",
@@ -111,13 +123,21 @@
   "date": "2026-10-21",
   "hash": "8e58993e60b6605a"
  },
+ "modular-arithmetic-explained": {
+  "date": "2026-12-29",
+  "hash": "20d5f34876fb02c9"
+ },
  "number-theory": {
-  "date": "2026-11-05",
-  "hash": "cf761395a6065def"
+  "date": "2026-12-29",
+  "hash": "18646d253590ed08"
  },
  "permutations-vs-combinations": {
   "date": "2026-11-05",
   "hash": "90e72c713a224fb4"
+ },
+ "pigeonhole-principle-examples": {
+  "date": "2026-12-29",
+  "hash": "21a361c88f612d56"
  },
  "predicate-logic": {
   "date": "2026-11-05",
@@ -160,8 +180,8 @@
   "hash": "1a5489a1a09eb87a"
  },
  "set-theory": {
-  "date": "2026-11-05",
-  "hash": "accf5319b6abe750"
+  "date": "2026-12-29",
+  "hash": "d99c4baf1b968e78"
  },
  "set-theory-operations-explained": {
   "date": "2026-11-05",
