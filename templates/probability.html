@@ -22,8 +22,8 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Conditional Probability P(A|B)</h2>
       <form id="condForm" class="d-flex gap-2 mt-1">
-        <input type="number" step="any" class="form-control mono" id="cd_ab" value="0.1" placeholder="P(A\u2229B)" aria-label="Conditional Probability P(A|B) – P(A∩B)">
-        <input type="number" step="any" class="form-control mono" id="cd_b" value="0.4" placeholder="P(B)" aria-label="Conditional Probability P(A|B) – P(B)">
+        <input type="text" inputmode="decimal" autocomplete="off" class="form-control mono" id="cd_ab" value="0.1" placeholder="P(A\u2229B)" aria-label="Conditional Probability P(A|B) – P(A∩B)">
+        <input type="text" inputmode="decimal" autocomplete="off" class="form-control mono" id="cd_b" value="0.4" placeholder="P(B)" aria-label="Conditional Probability P(A|B) – P(B)">
         <button class="btn btn-accent">Go</button>
       </form>
       <div class="result-panel" id="condResult"></div>
@@ -33,9 +33,9 @@
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Independence Check</h2>
       <form id="indepForm" class="d-flex gap-2 mt-1">
-        <input type="number" step="any" class="form-control mono" id="in_a" value="0.5" placeholder="P(A)" aria-label="Independence Check – P(A)">
-        <input type="number" step="any" class="form-control mono" id="in_b" value="0.5" placeholder="P(B)" aria-label="Independence Check – P(B)">
-        <input type="number" step="any" class="form-control mono" id="in_ab" value="0.25" placeholder="P(A\u2229B)" aria-label="Independence Check – P(A∩B)">
+        <input type="text" inputmode="decimal" autocomplete="off" class="form-control mono" id="in_a" value="0.5" placeholder="P(A)" aria-label="Independence Check – P(A)">
+        <input type="text" inputmode="decimal" autocomplete="off" class="form-control mono" id="in_b" value="0.5" placeholder="P(B)" aria-label="Independence Check – P(B)">
+        <input type="text" inputmode="decimal" autocomplete="off" class="form-control mono" id="in_ab" value="0.25" placeholder="P(A\u2229B)" aria-label="Independence Check – P(A∩B)">
         <button class="btn btn-accent">Check</button>
       </form>
       <div class="result-panel" id="indepResult"></div>
@@ -44,11 +44,11 @@
   <div class="col-md-6">
     <div class="card-ledger p-3">
       <h2 style="font-size:1rem;">Bayes' Theorem</h2>
-      <p class="text-body-secondary" style="font-size:0.78rem;">P(A) = prior, P(B|A) and P(B|A') = likelihoods.</p>
+      <p class="text-body-secondary" style="font-size:0.78rem;">P(A) = prior, P(B|A) and P(B|A') = likelihoods. Decimals or fractions (such as 1/3) are fine.</p>
       <form id="bayesForm" class="row g-2 mt-1">
-        <div class="col-4"><input type="number" step="any" class="form-control mono" id="by_a" value="0.01" placeholder="P(A)" aria-label="Bayes' Theorem – P(A)"></div>
-        <div class="col-4"><input type="number" step="any" class="form-control mono" id="by_ba" value="0.99" placeholder="P(B|A)" aria-label="Bayes' Theorem – P(B|A)"></div>
-        <div class="col-4"><input type="number" step="any" class="form-control mono" id="by_bna" value="0.05" placeholder="P(B|A')" aria-label="Bayes' Theorem – P(B|A')"></div>
+        <div class="col-4"><input type="text" inputmode="decimal" autocomplete="off" class="form-control mono" id="by_a" value="0.01" placeholder="P(A)" aria-label="Bayes' Theorem – P(A)"></div>
+        <div class="col-4"><input type="text" inputmode="decimal" autocomplete="off" class="form-control mono" id="by_ba" value="0.99" placeholder="P(B|A)" aria-label="Bayes' Theorem – P(B|A)"></div>
+        <div class="col-4"><input type="text" inputmode="decimal" autocomplete="off" class="form-control mono" id="by_bna" value="0.05" placeholder="P(B|A')" aria-label="Bayes' Theorem – P(B|A')"></div>
         <div class="col-12"><button class="btn btn-accent w-100">Compute P(A|B)</button></div>
       </form>
       <div class="result-panel" id="bayesResult"></div>
@@ -59,7 +59,7 @@
       <h2 style="font-size:1rem;">Expected Value &amp; Variance</h2>
       <form id="expForm" class="d-flex flex-column gap-2 mt-1">
         <input type="text" class="form-control mono" id="ex_values" value="1,2,3,4,5,6" placeholder="values" aria-label="Expected Value & Variance – values">
-        <input type="text" class="form-control mono" id="ex_probs" value="0.1667,0.1667,0.1667,0.1667,0.1667,0.1665" placeholder="probabilities (sum to 1)" aria-label="Expected Value & Variance – probabilities (sum to 1)">
+        <input type="text" class="form-control mono" id="ex_probs" value="1/6,1/6,1/6,1/6,1/6,1/6" placeholder="probabilities (sum to 1)" aria-label="Expected Value & Variance – probabilities (sum to 1)">
         <button class="btn btn-accent">Compute</button>
       </form>
       <div class="result-panel" id="expResult"></div>
@@ -94,13 +94,16 @@
 {% endblock %}
 {% block extra_scripts %}
 <script>
+function esc(t) { return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
 function showProbResult(panelId, r, title) {
   const panel = document.getElementById(panelId);
   let html = resultToolbarHTML(panelId, title);
-  if (r.probability !== undefined) html += `<p class="mono" style="font-size:1.1rem;">${r.probability}</p>`;
+  if (r.probability !== undefined) html += `<p class="mono" style="font-size:1.1rem;">${esc(r.display || r.probability)}</p>`;
   if (r.independent !== undefined) html += `<p>${boolBadge(r.independent)} Independent</p>`;
-  if (r.expected_value !== undefined) html += `<p>E[X] = <span class="mono">${r.expected_value}</span><br>Var(X) = <span class="mono">${r.variance}</span><br>&sigma; = <span class="mono">${r.std_dev}</span></p>`;
-  html += `<div class="result-title mt-2">Steps</div><ol style="font-size:0.82rem;">${r.steps.map(s=>`<li class="mono">${s}</li>`).join('')}</ol>`;
+  if (r.expected_value !== undefined) html += `<p>E[X] = <span class="mono">${esc(r.expected_value_exact || r.expected_value)}</span><br>Var(X) = <span class="mono">${esc(r.variance_exact || r.variance)}</span><br>&sigma; = <span class="mono">${+r.std_dev.toPrecision(6)}</span></p>`;
+  html += `<div class="result-title mt-2">Steps</div><ol style="font-size:0.82rem;">${r.steps.map(s=>`<li class="mono">${esc(s)}</li>`).join('')}</ol>`;
+  if (r.natural_frequencies) html += `<div class="result-title mt-2">The same answer in plain counts</div><ul style="font-size:0.82rem;">${r.natural_frequencies.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
   panel.innerHTML = html;
 }
 
@@ -108,7 +111,7 @@ async function runProb(panelId, payload, title) {
   const panel = document.getElementById(panelId);
   panel.innerHTML = '<span class="text-body-secondary">Computing...</span>';
   const {status, data} = await postJSON('/api/probability/compute', {...payload, username: getUsername()});
-  if (!data.ok) { panel.innerHTML = `<div class="alert alert-danger py-2 mb-0">${data.error}</div>`; return; }
+  if (!data.ok) { panel.innerHTML = `<div class="alert alert-danger py-2 mb-0">${esc(data.error)}</div>`; return; }
   showProbResult(panelId, data.result, title);
 }
 

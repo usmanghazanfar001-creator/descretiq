@@ -61,7 +61,7 @@ document.getElementById('boolForm').addEventListener('submit', async (e) => {
   });
 
   if (!data.ok) {
-    panel.innerHTML = `<div class="alert alert-danger py-2 mb-0">${data.error}</div>`;
+    panel.innerHTML = `<div class="alert alert-danger py-2 mb-0">${escHtml(data.error)}</div>`;
     return;
   }
   const r = data.result;
@@ -77,11 +77,42 @@ document.getElementById('boolForm').addEventListener('submit', async (e) => {
     <p style="font-size:0.85rem;"><strong>SOP:</strong> <span class="mono">${r.canonical_sop}</span></p>
     <p style="font-size:0.85rem;"><strong>POS:</strong> <span class="mono">${r.canonical_pos}</span></p>`;
 
-  html += `<div class="result-title mt-2">Minimal SOP (Quine-McCluskey)</div>
+  html += `<div class="result-title mt-2">Minimal SOP (Quine-McCluskey, exact minimum cover)</div>
     <p class="mono" style="font-size:1rem;">${r.minimal_sop}</p>
     <ol style="font-size:0.8rem;">${r.minimization_steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
 
+  if (r.kmap) html += renderKmap(r.kmap);
+
   panel.innerHTML = html;
 });
+
+function escHtml(t) { return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// Karnaugh map: cells in Gray-code order; every group of the minimal cover gets its own colour and outline.
+function renderKmap(k) {
+  const hue = i => (i * 67 + 210) % 360;
+  const member = {};                                   // "r,c" -> [group indexes]
+  k.groups.forEach((g, gi) => g.cells.forEach(([r, c]) => { (member[r + ',' + c] = member[r + ',' + c] || []).push(gi); }));
+  let h = `<div class="result-title mt-2">Karnaugh map</div>
+    <div class="table-responsive"><table class="mono kmap" style="border-collapse:separate; border-spacing:3px; font-size:0.9rem; text-align:center;">
+    <thead><tr><th scope="col" style="font-weight:400; font-size:0.72rem;">${escHtml(k.row_vars)} \\ ${escHtml(k.col_vars)}</th>
+      ${k.col_labels.map(l => `<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>`;
+  k.cells.forEach((line, r) => {
+    h += `<tr><th scope="row">${k.row_labels[r]}</th>`;
+    line.forEach((cell, c) => {
+      const gs = member[r + ',' + c] || [];
+      const bg = gs.length ? `background:hsla(${hue(gs[0])},70%,50%,0.28);` : '';
+      const bd = gs.length ? gs.map(g => `0 0 0 2px hsl(${hue(g)},70%,45%)`).slice(0, 1).join('') : '';
+      h += `<td style="min-width:3rem; padding:.35rem .5rem; border:1px solid var(--bs-border-color); border-radius:6px; ${bg}${bd ? 'box-shadow:' + bd + ';' : ''}" title="m${cell.m}">
+        <div>${cell.v}</div><div style="font-size:0.62rem; opacity:.65;">m${cell.m}</div></td>`;
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table></div>';
+  h += `<ul style="font-size:0.8rem;">${k.groups.map((g, i) => `<li><span style="display:inline-block;width:.8rem;height:.8rem;border-radius:3px;background:hsl(${hue(i)},70%,50%);vertical-align:-1px;"></span>
+    <span class="mono">${escHtml(g.term)}</span> covers m${g.minterms.join(', m')} (${g.minterms.length} cells)</li>`).join('')}</ul>
+    <p class="text-body-secondary" style="font-size:0.76rem;">Neighbouring cells, including across the left/right and top/bottom edges, differ in exactly one variable. Each coloured group is a rectangle of 1, 2, 4, 8 or 16 ones.</p>`;
+  return h;
+}
 </script>
 {% endblock %}

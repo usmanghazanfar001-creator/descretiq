@@ -1,4 +1,30 @@
 {% extends "base.html" %}
+{% block extra_head %}
+<style>
+  .gcd-toggle{display:inline-flex;align-items:center;gap:.5rem;margin-top:.8rem;padding:.5rem 1rem;min-height:44px;
+    font-family:var(--font-body);font-size:.82rem;font-weight:600;color:var(--accent);background:var(--accent-soft);
+    border:1px solid transparent;border-radius:999px;cursor:pointer;text-align:left}
+  .gcd-toggle:hover{border-color:var(--accent)}
+  .gcd-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .gcd-chevron{display:inline-block;transition:transform .25s ease}
+  .gcd-toggle[aria-expanded="true"] .gcd-chevron{transform:rotate(180deg)}
+  .gcd-collapse{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s linear .3s}
+  .gcd-collapse.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease,visibility 0s}
+  .gcd-collapse-inner{overflow:hidden;min-height:0}
+  .gcd-body{padding-top:.9rem}
+  .gcd-formula{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-soft);margin-bottom:.8rem}
+  .gcd-step{margin-bottom:.85rem}
+  .gcd-step-label{font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.25rem}
+  .gcd-parts{display:flex;flex-wrap:wrap;gap:.2rem .75rem;padding-left:.75rem;margin-top:.15rem;font-size:.72rem;color:var(--ink-soft)}
+  .gcd-parts b{color:var(--ink);font-family:var(--font-mono)}
+  .gcd-final{margin:.3rem 0 1rem;padding:.7rem .9rem;border:1px solid var(--accent);border-radius:var(--radius-sm);background:var(--accent-soft);font-family:var(--font-mono);font-weight:700;overflow-wrap:anywhere}
+  .gcd-final .gcd-step-label{color:var(--accent)}
+  .gcd-note{font-size:.76rem;color:var(--ink-soft);margin-bottom:.5rem}
+  .gcd-warn{font-size:.8rem;padding:.6rem .8rem;border-radius:var(--radius-sm);background:var(--danger-soft);color:var(--ink);margin-bottom:.6rem}
+  .gcd-why p{font-size:.82rem;line-height:1.55;margin-bottom:.55rem}
+  @media (prefers-reduced-motion:reduce){.gcd-collapse,.gcd-chevron{transition:none}}
+</style>
+{% endblock %}
 {% block content %}
 
 <div class="mb-3">
@@ -197,8 +223,67 @@ handleSimple('gcdForm', '/api/numtheory/gcd',
   'gcdResult', (r) => {
     let html = `<div>gcd = <b>${r.gcd}</b></div>`;
     r.steps.forEach(s => html += `<div class="step-line">${s.eq}</div>`);
-    return html;
+    return html + renderGcdSteps(r.explained);
   });
+
+// ---- Step-by-step mode for the GCD calculator (all text is generated from the inputs by the server) ----
+let gcdStepsOpen = false;     // remembered so recalculating keeps the panel open
+function gcdEsc(t) { return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function renderGcdSteps(e) {
+  let body;
+  if (!e || e.error) {
+    body = `<div class="gcd-note">${gcdEsc((e && e.error) || 'Step-by-step details are not available for these numbers.')}</div>`;
+  } else {
+    body = `<div class="gcd-formula">a = b &times; q + r &nbsp;(dividend = divisor &times; quotient + remainder)</div>`;
+    e.notes.forEach(n => body += `<div class="${e.undefined ? 'gcd-warn' : 'gcd-note'}">${gcdEsc(n)}</div>`);
+    if (e.steps.length) {
+      e.steps.forEach(s => {
+        body += `<div class="gcd-step"><div class="gcd-step-label">Step ${s.n}:</div>
+          <div class="step-line">${gcdEsc(s.eq)}</div>
+          <div class="gcd-parts"><span>dividend <b>${s.a}</b></span><span>divisor <b>${s.b}</b></span><span>quotient <b>${s.q}</b></span><span>remainder <b>${s.r}</b></span></div></div>`;
+      });
+    } else if (!e.undefined) {
+      body += `<div class="gcd-note">No division steps are needed.</div>`;
+    }
+    body += `<div class="gcd-final"><div class="gcd-step-label">Final Answer:</div>GCD (${e.a}, ${e.b}) = ${e.gcd}</div>`;
+    if (e.explanation.length) {
+      body += `<div class="result-title">Why the last non-zero remainder is the GCD</div><div class="gcd-why">${e.explanation.map(p => `<p>${gcdEsc(p)}</p>`).join('')}</div>`;
+    }
+    if (e.bezout) {
+      const z = e.bezout;
+      body += `<div class="result-title mt-3">Going further: write the GCD as ax + by</div>
+        <div class="gcd-why"><p>Working the steps backwards gives B&eacute;zout's identity, the GCD as a combination of your two numbers:</p></div>
+        <div class="gcd-final" style="margin-top:0"><div class="gcd-step-label">Identity:</div>${gcdEsc(z.identity)}</div>
+        <div class="gcd-note">Check: ${gcdEsc(z.verification)}</div>
+        ${z.inverse_note ? `<div class="gcd-why"><p>${gcdEsc(z.inverse_note)}</p></div>` : ''}
+        <button type="button" class="gcd-toggle" id="gcdExtGo" data-a="${e.a}" data-b="${e.b}" style="margin-top:.2rem">Show how to find x and y step by step <span aria-hidden="true">&darr;</span></button>`;
+    }
+  }
+  return `<button type="button" class="gcd-toggle" id="gcdToggle" aria-expanded="${gcdStepsOpen}" aria-controls="gcdSteps">
+      <span id="gcdToggleLabel">${gcdStepsOpen ? 'Hide' : 'Show'} Step-by-Step Solution</span><span class="gcd-chevron" aria-hidden="true">&#9662;</span></button>
+    <div class="gcd-collapse${gcdStepsOpen ? ' open' : ''}" id="gcdSteps" role="region" aria-label="Step-by-step Euclidean algorithm">
+      <div class="gcd-collapse-inner"><div class="gcd-body">${body}</div></div></div>`;
+}
+
+document.getElementById('gcdResult').addEventListener('click', (ev) => {
+  const go = ev.target.closest('#gcdExtGo');
+  if (go) {                                  // hand the same two numbers to the Extended Euclidean Algorithm card below
+    document.getElementById('extA').value = go.dataset.a;
+    document.getElementById('extB').value = go.dataset.b;
+    document.getElementById('extForm').requestSubmit();
+    const target = document.getElementById('extResult');
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    return;
+  }
+  const btn = ev.target.closest('#gcdToggle');
+  if (!btn) return;
+  gcdStepsOpen = !gcdStepsOpen;
+  btn.setAttribute('aria-expanded', gcdStepsOpen);
+  document.getElementById('gcdToggleLabel').textContent = (gcdStepsOpen ? 'Hide' : 'Show') + ' Step-by-Step Solution';
+  document.getElementById('gcdSteps').classList.toggle('open', gcdStepsOpen);
+});
 
 function renderExtendedGcd(r){
   let html = '';

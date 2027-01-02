@@ -15,6 +15,10 @@
   "date": "2026-10-21",
   "hash": "b9bfb06559d3c56b"
  },
+ "bayes-theorem-explained": {
+  "date": "2027-01-02",
+  "hash": "7d9900970890dff2"
+ },
  "bfs-vs-dfs-explained": {
   "date": "2026-12-29",
   "hash": "fc793a971ccddd5f"
@@ -42,6 +46,10 @@
  "counting": {
   "date": "2026-12-29",
   "hash": "dcece30a153c770c"
+ },
+ "dfa-examples-finite-automata": {
+  "date": "2027-01-02",
+  "hash": "f29b610d8499a83a"
  },
  "dijkstras-algorithm-explained": {
   "date": "2026-11-05",
@@ -80,12 +88,12 @@
   "hash": "38d0355e981ff225"
  },
  "guides": {
-  "date": "2026-12-29",
-  "hash": "db843ceea13dc248"
+  "date": "2027-01-02",
+  "hash": "edb07d15d9e620ce"
  },
  "home": {
-  "date": "2026-12-29",
-  "hash": "05b43ab27c6fbc7e"
+  "date": "2027-01-02",
+  "hash": "604c53ba302a2e17"
  },
  "how-to-find-a-recurrence-relation": {
   "date": "2026-10-21",
@@ -102,6 +110,10 @@
  "inclusion-exclusion-principle-explained": {
   "date": "2026-12-29",
   "hash": "e8461f802ccf3f9a"
+ },
+ "karnaugh-map-simplification-guide": {
+  "date": "2027-01-02",
+  "hash": "006f9cffe205730d"
  },
  "kruskal-vs-prim-minimum-spanning-tree": {
   "date": "2026-12-29",
@@ -155,6 +167,10 @@
   "date": "2026-10-21",
   "hash": "ac0300f7f1ece9fc"
  },
+ "proof-by-contradiction-examples": {
+  "date": "2027-01-02",
+  "hash": "f0a5aada8ff169a3"
+ },
  "proofs": {
   "date": "2026-10-21",
   "hash": "71cfcbdbc28398e4"
@@ -194,6 +210,10 @@
  "terms-of-service": {
   "date": "2026-10-21",
   "hash": "f3c2909e4d69e4ba"
+ },
+ "topological-sort-explained": {
+  "date": "2027-01-02",
+  "hash": "7f49264a13498db9"
  },
  "transitive-closure-calculator": {
   "date": "2026-10-21",

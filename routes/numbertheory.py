@@ -32,12 +32,28 @@ def api_factorize():
 @numtheory_bp.route("/api/numtheory/gcd", methods=["POST"])
 @enforce_daily_limit
 def api_gcd():
-    data = request.get_json()
-    try:
-        a, b = int(data.get("a")), int(data.get("b"))
-    except (TypeError, ValueError):
-        return jsonify({"ok": False, "error": "a and b must be integers"}), 400
+    data = request.get_json(silent=True) or {}
+    parsed = []
+    for key, label in (("a", "first"), ("b", "second")):
+        raw = data.get(key)
+        text = "" if raw is None else str(raw).strip()
+        if text == "":
+            return jsonify({"ok": False, "error": f"Enter the {label} number."}), 400
+        try:
+            if isinstance(raw, float) and not raw.is_integer():
+                raise ValueError
+            parsed.append(int(raw) if isinstance(raw, (int, float)) and not isinstance(raw, bool) else int(text))
+        except (TypeError, ValueError):
+            return jsonify({"ok": False, "error": f"The {label} number must be a whole number such as 48, -18 or 0 "
+                                                  f"(no decimals, fractions or letters)."}), 400
+    a, b = parsed
     result = nt.gcd_steps(a, b)
+    try:                      # additive: the keys above are unchanged; the page shows this only when asked
+        result["explained"] = nt.gcd_explained(a, b)
+    except nt.NumberTheoryError as e:
+        result["explained"] = {"error": str(e)}
+    if "error" not in result["explained"]:
+        result["explained"]["bezout"] = nt.gcd_bezout_summary(a, b)
     return jsonify({"ok": True, "result": result})
 
 

@@ -37,7 +37,7 @@
 **Added in code**
 - Five new in-depth guides (`content/articles_extra.py`, 790-930 words each, with worked examples, FAQs, references and common
   mistakes): pigeonhole principle, inclusion-exclusion, modular arithmetic, BFS vs DFS, Kruskal vs Prim. Every number in them is
-  recomputed by `tests/test_extra_articles_math.py` (brute force or the calculators' own engines). The site now has 19 guides.
+  recomputed by `tests/test_extra_articles_math.py` (brute force or the calculators' own engines). The site then had 19 guides.
 - Calculator pages link to the matching new guides; each guide links back to its calculator and to related guides.
 - Sitemap entries, per-page social cards (`static/img/og/`) and lastmod records for the new pages.
 - About page: guide count, how content is verified, and a disclosure of the optional AI tutor (shown only when it is enabled).
@@ -56,3 +56,24 @@ organic traffic often gets this message even when the pages are good.
 4. Read About and Editorial Policy once more and make sure every sentence is true for you; add your name via `SITE_OWNER_NAME`.
 5. Request review after a few weeks of indexed pages and some organic traffic, not immediately.
 Do not add ad units, change content wholesale, or spam review requests while waiting.
+
+## Update 2 (Jan 2027): five more guides and better calculation methods
+- Five more guides (`register_more` in `content/articles_extra.py`): Bayes' theorem, Karnaugh maps, DFA examples, topological
+  sort, proof by contradiction. The site now has 24 guides. Their numbers are verified in `tests/test_extra_articles_math.py`.
+- **Probability calculator:** exact fraction arithmetic (no more 0.33333333333333337), fractions such as `1/6` accepted,
+  validation of impossible inputs, and a plain-counts ("out of 10,000 cases") explanation of Bayes' theorem.
+- **Boolean calculator:** the minimal SOP is now an exact minimum (fewest terms, then fewest literals) instead of a greedy
+  choice, and a colour-coded Karnaugh map is drawn for 2-4 variables. Verified against brute force in `tests/test_calculation_methods.py`.
+- **GCD calculator:** "Show Step-by-Step Solution" toggle with numbered `a = b x q + r` steps, swap/negative/zero handling,
+  a dynamic explanation of why the last non-zero remainder is the GCD, and clearer validation messages (`tests/test_gcd_step_mode.py`).
+- Next guide ideas: binary search trees and traversals, finite-state machine minimisation, relations and equivalence classes,
+  Hamming codes, recurrence relations by characteristic equation.
+
+## Update 3: GCD panel links to Bezout / extended Euclid, and a memory-exhaustion bug fixed
+- The step-by-step GCD panel now ends with Bezout's identity (`6 = (-1)(48) + (3)(18)`), the modular inverse when gcd = 1, and a
+  button that sends the same numbers to the existing Extended Euclidean Algorithm card (no duplicate calculator).
+- **Security/stability fix (existing bug):** `extended_gcd()` built its worked back-substitution text in a way that grows ~1.6x per
+  division step: 15-digit inputs took 16 s and 123 MB, 17-digit inputs were killed for memory. Anyone could hang a serverless
+  function with one request to `/api/numtheory/extended-euclidean`. The worked display is now limited to `MAX_BACKSUB_STEPS = 20`
+  division steps (covers every textbook-sized pair) with a clear message; `extended_gcd(..., worked=False)` skips the text and the limit
+  and is used by the modular-inverse solver. Regression tests: `tests/test_gcd_step_mode.py`.

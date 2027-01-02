@@ -257,9 +257,14 @@ def _combine_terms(t1, t2):
 
 
 def quine_mccluskey(minterms, num_vars, variables):
-    """Returns (minimal_sop_string, list_of_prime_implicant_terms, steps)."""
+    """Returns (minimal_sop_string, list_of_prime_implicant_terms, steps). The cover is an exact minimum."""
+    return _qm(minterms, num_vars, variables)[:3]
+
+
+def _qm(minterms, num_vars, variables):
+    """Quine-McCluskey; also returns the chosen implicants as binary patterns ("01-0") for the Karnaugh map."""
     if not minterms:
-        return "0", [], ["No minterms — expression is always False."]
+        return "0", [], ["No minterms — expression is always False."], []
 
     steps = []
     terms = {format(m, f"0{num_vars}b"): {m} for m in minterms}
@@ -291,29 +296,41 @@ def quine_mccluskey(minterms, num_vars, variables):
         if round_num > num_vars + 2:  # safety valve
             break
 
-    # Prime implicant chart: select a minimal cover via a simple greedy
-    # essential-PI + greedy-remaining approach (not guaranteed globally
-    # minimal in rare cases, but correct — always covers every minterm).
+    # Prime implicant chart. Essential prime implicants (the only cover of some minterm) are forced. For the rest we search
+    # exhaustively for the cover with the fewest terms and then the fewest literals, so the result is a true minimum SOP.
+    # Only if there are too many candidates for an exhaustive search do we fall back to a greedy choice.
     remaining = set(minterms)
     chosen = []
-    pi_items = list(prime_implicants.items())
+    pi_items = sorted(prime_implicants.items())
 
-    # essential prime implicants: those uniquely covering some minterm
-    for m in list(remaining):
+    for m in sorted(remaining):
         covering = [k for k, covered in pi_items if m in covered]
         if len(covering) == 1 and covering[0] not in chosen:
             chosen.append(covering[0])
-
     for k in chosen:
         remaining -= prime_implicants[k]
 
-    while remaining:
-        best = max(pi_items, key=lambda kv: len(kv[1] & remaining))
-        if best[0] not in chosen:
-            chosen.append(best[0])
-        remaining -= best[1]
-        if not any(m in remaining for m in best[1]):
-            continue
+    exact = True
+    if remaining:
+        candidates = [(k, c & remaining) for k, c in pi_items if k not in chosen and c & remaining]
+        literals = lambda k: sum(1 for ch in k if ch in "01")
+        if len(candidates) <= 18:
+            best = None
+            for size in range(1, len(candidates) + 1):
+                for combo in itertools.combinations(candidates, size):
+                    if set().union(*(c for _, c in combo)) >= remaining:
+                        cost = sum(literals(k) for k, _ in combo)
+                        if best is None or cost < best[0]:
+                            best = (cost, [k for k, _ in combo])
+                if best is not None:      # smallest number of terms found; stop growing
+                    break
+            chosen += best[1]
+        else:
+            exact = False
+            while remaining:
+                k, c = max(candidates, key=lambda kv: (len(kv[1] & remaining), -sum(1 for ch in kv[0] if ch in "01")))
+                chosen.append(k)
+                remaining -= c
 
     def term_str(binary_str):
         parts = []
@@ -326,5 +343,38 @@ def quine_mccluskey(minterms, num_vars, variables):
 
     minimal_terms = [term_str(k) for k in chosen]
     minimal_sop = " + ".join(minimal_terms) if minimal_terms else "0"
-    steps.append(f"Selected minimal cover: {minimal_sop}")
-    return minimal_sop, minimal_terms, steps
+    how = "fewest terms, then fewest literals" if exact else "greedy choice: too many candidates for an exhaustive search"
+    steps.append(f"Selected minimal cover ({how}): {minimal_sop}")
+    return minimal_sop, minimal_terms, steps, list(chosen)
+
+
+_GRAY = {1: ["0", "1"], 2: ["00", "01", "11", "10"]}
+
+
+def karnaugh_map(minterms, num_vars, variables):
+    """Karnaugh map for 2-4 variables, laid out in Gray-code order so neighbouring cells (including across the edges)
+    differ in exactly one variable. Returns None for other sizes. `groups` are the implicants of the exact minimum cover:
+    each is a rectangle of 1, 2, 4, 8 or 16 cells that may wrap around an edge."""
+    if num_vars not in (2, 3, 4) or not minterms:
+        return None
+    r_bits = num_vars // 2
+    c_bits = num_vars - r_bits
+    rows, cols = _GRAY[r_bits], _GRAY[c_bits]
+    on = set(minterms)
+    cell_of = {}
+    cells = []
+    for ri, rb in enumerate(rows):
+        line = []
+        for ci, cb in enumerate(cols):
+            m = int(rb + cb, 2)
+            cell_of[m] = (ri, ci)
+            line.append({"m": m, "v": 1 if m in on else 0})
+        cells.append(line)
+    sop, terms, _steps, patterns = _qm(minterms, num_vars, variables)
+    groups = []
+    for pat, term in zip(patterns, terms):
+        covered = sorted(m for m in range(2 ** num_vars)
+                         if all(p == "-" or p == format(m, f"0{num_vars}b")[i] for i, p in enumerate(pat)))
+        groups.append({"term": term, "minterms": covered, "cells": [list(cell_of[m]) for m in covered]})
+    return {"row_vars": "".join(variables[:r_bits]), "col_vars": "".join(variables[r_bits:]),
+            "row_labels": rows, "col_labels": cols, "cells": cells, "groups": groups}

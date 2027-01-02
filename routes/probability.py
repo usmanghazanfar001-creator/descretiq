@@ -18,22 +18,21 @@ def api_probability_compute():
     op = data.get("operation")
     try:
         if op == "event":
-            r = prob.event_probability(float(data["favorable"]), float(data["total"]))
+            r = prob.event_probability(data["favorable"], data["total"])
         elif op == "conditional":
-            r = prob.conditional_probability(float(data["p_a_and_b"]), float(data["p_b"]))
+            r = prob.conditional_probability(data["p_a_and_b"], data["p_b"])
         elif op == "independence":
-            r = prob.check_independence(float(data["p_a"]), float(data["p_b"]), float(data["p_a_and_b"]))
+            r = prob.check_independence(data["p_a"], data["p_b"], data["p_a_and_b"])
         elif op == "bayes":
-            r = prob.bayes_theorem_partition(float(data["p_b_given_a"]), float(data["p_a"]),
-                                              float(data["p_b_given_not_a"]))
+            r = prob.bayes_theorem_partition(data["p_b_given_a"], data["p_a"], data["p_b_given_not_a"])
         elif op == "expectation":
-            values = [float(x) for x in str(data.get("values", "")).split(",") if x.strip() != ""]
-            probs = [float(x) for x in str(data.get("probabilities", "")).split(",") if x.strip() != ""]
+            values = [x for x in str(data.get("values", "")).split(",") if x.strip() != ""]
+            probs = [x for x in str(data.get("probabilities", "")).split(",") if x.strip() != ""]
             r = prob.expected_value_variance(values, probs)
         else:
             return jsonify({"ok": False, "error": f"Unknown operation '{op}'."}), 400
 
-        db.log_history(resolve_history_username(data), "Probability", op, str(data), str(r.get("probability", r)))
+        db.log_history(resolve_history_username(data), "Probability", op, str(data), str(r.get("display", r.get("probability", r))))
         return jsonify({"ok": True, "result": r})
     except prob.ProbabilityError as e:
         return jsonify({"ok": False, "error": str(e)}), 400

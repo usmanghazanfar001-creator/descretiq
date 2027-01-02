@@ -363,7 +363,7 @@ def solve_modular_inverse(text):
         raise SolveError(f"{a} has no inverse modulo {mod}: gcd({a}, {mod}) = {g}, not 1. An inverse exists only when the two numbers are coprime.")
     inv = nt.modular_inverse(a, mod)["inverse"]
     _check(inv == pow(a, -1, mod) and (a * inv) % mod == 1, "inverse check fails")
-    e = nt.extended_gcd(a % mod, mod)
+    e = nt.extended_gcd(a % mod, mod, worked=False)     # only the division steps and x are shown here
     sections = [
         _section("1. State the problem", [f"Find x with {a}x ≡ 1 (mod {mod})."]),
         _section("2. Check that an inverse exists", [f"gcd({a}, {mod}) = 1, so {a} and {mod} are coprime and the inverse exists and is unique modulo {mod}."]),

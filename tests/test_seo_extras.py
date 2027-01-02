@@ -104,7 +104,9 @@ def test_sitemap_lastmod_is_per_page_and_valid():
     dates = re.findall(r"<lastmod>([^<]+)</lastmod>", xml)
     assert len(dates) == xml.count("<url>") and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) for d in dates)
     assert len(set(dates)) >= 2                                              # not one date stamped on everything
-    assert max(dates) <= "2026-12-31" and min(dates) >= "2026-01-01"
+    import datetime as _dt
+    tomorrow = (_dt.datetime.now(_dt.timezone.utc).date() + _dt.timedelta(days=1)).isoformat()   # never a future date
+    assert max(dates) <= tomorrow and min(dates) >= "2026-01-01"
 
 
 def test_new_articles_are_dated_when_they_were_written():

@@ -102,6 +102,108 @@ def gcd_steps(a, b):
     return {"gcd": x, "steps": steps}
 
 
+# Largest |input| for which the step-by-step explanation is produced. Euclid needs at most about 5 steps per digit, so
+# this keeps the numbered list to a few hundred lines; the plain GCD result above it is not limited.
+EXPLAIN_LIMIT = 10 ** 60
+
+
+def gcd_explained(a, b):
+    """Teaching version of the Euclidean algorithm, built entirely from the inputs.
+
+    Every step is written a = b \u00d7 q + r with 0 <= r < b. Think of the chain of remainders r0, r1, r2, ... where r0 is
+    the larger number, r1 the smaller, and each later term is the remainder of the two before it. The chain stops at 0 and
+    the GCD is the last non-zero term. (If the very first division is exact, that term is the smaller input itself.)
+    Negative inputs use their absolute values, a smaller first number is swapped, and a zero input needs no division.
+    """
+    for v in (a, b):
+        if isinstance(v, bool) or not isinstance(v, int):
+            raise NumberTheoryError("a and b must be whole numbers.")
+    x, y = abs(a), abs(b)
+    if max(x, y) > EXPLAIN_LIMIT:
+        raise NumberTheoryError("These numbers are too large to explain step by step (limit: 60 digits). The GCD above is still exact.")
+
+    notes = []
+    if a < 0 or b < 0:
+        notes.append(f"GCD ignores signs, so we use the absolute values: gcd({a}, {b}) = gcd({x}, {y}).")
+    swapped = x < y
+    if swapped:
+        notes.append(f"{x} is smaller than {y}, so we swap them: the larger number is always divided first "
+                     f"(gcd({x}, {y}) = gcd({y}, {x})).")
+        x, y = y, x
+    big, small = x, y                                  # big >= small >= 0
+
+    out = {"a": a, "b": b, "dividend": big, "divisor": small, "used_absolute": a < 0 or b < 0, "swapped": swapped,
+           "notes": notes, "steps": [], "chain": [], "undefined": False}
+
+    if big == 0:                                       # gcd(0, 0)
+        out.update(gcd=0, undefined=True, zero_case=True)
+        out["notes"].append("Every integer divides 0, so two zeros have no greatest common divisor. Calculators conventionally "
+                            "report gcd(0, 0) = 0. Enter at least one non-zero number for a meaningful GCD.")
+        out["explanation"] = []
+        return out
+
+    if small == 0:                                     # gcd(n, 0) = n: dividing by zero is not allowed, so nothing to divide
+        out.update(gcd=big, zero_case=True, chain=[f"gcd({big}, 0) = {big}"])
+        out["notes"].append(f"One of the numbers is 0. Division by 0 is not allowed, so the algorithm stops immediately.")
+        out["explanation"] = [
+            f"Every integer divides 0 (0 = {big} \u00d7 0), so the common divisors of {big} and 0 are exactly the divisors of {big}.",
+            f"The greatest divisor of {big} is {big} itself, so gcd({big}, 0) = {big}."]
+        return out
+
+    n, u, v = 0, big, small
+    chain = []
+    while v != 0:
+        n += 1
+        q, r = divmod(u, v)
+        out["steps"].append({"n": n, "a": u, "b": v, "q": q, "r": r, "eq": f"{u} = {v} \u00d7 {q} + {r}",
+                             "check": f"{v} \u00d7 {q} + {r} = {v * q + r}"})
+        chain.append(f"gcd({u}, {v}) = gcd({v}, {r})")
+        u, v = v, r
+    out.update(gcd=u, zero_case=False, chain=chain)
+
+    last = out["steps"][-1]
+    first_exact = len(out["steps"]) == 1
+    why = [
+        f"Key fact: if a = b \u00d7 q + r, then a and b have exactly the same common divisors as b and r. Any number that divides "
+        f"a and b also divides r = a \u2212 b \u00d7 q, and any number that divides b and r also divides a = b \u00d7 q + r. "
+        f"So gcd(a, b) = gcd(b, r).",
+        "Applying this at every step keeps the GCD unchanged while the numbers get smaller: " + " ; ".join(chain) + ".",
+        f"Each remainder is smaller than the divisor (0 \u2264 r < b), so the remainders keep shrinking and must reach 0.",
+    ]
+    if first_exact:
+        why.append(f"Here the first division is exact ({last['eq']}): {last['b']} divides {last['a']} with nothing left over, "
+                   f"so {last['b']} is the greatest number dividing both. The GCD is {u}.")
+    else:
+        prev = out["steps"][-2]
+        why.append(f"In the last step {last['eq']}, the remainder is 0, so {last['b']} divides {last['a']} exactly and "
+                   f"gcd({last['a']}, {last['b']}) = {last['b']}. That {last['b']} is the last non-zero remainder "
+                   f"(it came from step {prev['n']}: {prev['eq']}), which is why the last non-zero remainder is the GCD.")
+    out["explanation"] = why
+    return out
+
+
+def gcd_bezout_summary(a, b):
+    """Bezout's identity for the GCD panel: gcd = x*a + y*b. Uses the same iteration as extended_gcd() (so both calculators
+    give the same x and y) but none of its worked-text tree, whose size grows ~1.6x per division step.
+    Returns None when there is nothing meaningful to show (gcd(0, 0), or numbers beyond the explanation limit)."""
+    if isinstance(a, bool) or isinstance(b, bool) or not isinstance(a, int) or not isinstance(b, int):
+        return None
+    if (a == 0 and b == 0) or max(abs(a), abs(b)) > EXPLAIN_LIMIT:
+        return None
+    g, x, y = _egcd_raw(abs(a), abs(b))                 # O(steps) and tiny, for any input size
+    x, y = x * (-1 if a < 0 else 1), y * (-1 if b < 0 else 1)
+    assert a * x + b * y == g
+    out = {"gcd": g, "x": x, "y": y, "identity": f"{g} = ({x})({a}) + ({y})({b})",
+           "verification": f"{a}\u00d7({x}) + {b}\u00d7({y}) = {g}", "inverse_note": None}
+    m = abs(b)
+    if g == 1 and a != 0 and m > 1:
+        inv = x % m
+        out["inverse"] = inv
+        out["inverse_note"] = (f"Because the GCD is 1, {inv} is the inverse of {a} modulo {m}: "
+                               f"{a} \u00d7 {inv} = {a * inv} leaves remainder 1 when divided by {m}.")
+    return out
+
+
 def lcm(a, b):
     g = gcd_steps(a, b)["gcd"]
     return abs(a * b) // g if g != 0 else 0
@@ -154,7 +256,13 @@ def _collect_leaves(node, out):
         _collect_leaves(node.right, out)
 
 
-def extended_gcd(a, b):
+# The worked back-substitution in extended_gcd() repeats earlier lines inside later ones, so its text grows about 1.6x per
+# division step (65 KB at 16 steps, 26 MB at 28, out of memory soon after). 20 steps is ~0.5 MB and covers every
+# textbook-sized pair; plain x, y for bigger numbers is still available through gcd_bezout_summary / modular_inverse.
+MAX_BACKSUB_STEPS = 20
+
+
+def extended_gcd(a, b, worked=True):
     """Extended Euclidean Algorithm.
 
     Computes gcd(a, b) together with Bezout coefficients x, y such that
@@ -164,11 +272,21 @@ def extended_gcd(a, b):
 
     Handles a == 0, b == 0 (but not both), a < b, equal a and b, and
     negative inputs. gcd(0, 0) is undefined and raises NumberTheoryError.
+
+    worked=False skips the back-substitution text (which is what grows with the number of steps) and its step limit; the
+    division steps, x, y and the identity are still returned. Use it when only the numbers are needed.
     """
     if not isinstance(a, int) or not isinstance(b, int):
         raise NumberTheoryError("a and b must be integers")
     if a == 0 and b == 0:
         raise NumberTheoryError("gcd(0, 0) is undefined")
+    u, v, n_steps = abs(a), abs(b), 0
+    while v:
+        u, v = v, u % v
+        n_steps += 1
+    if worked and n_steps > MAX_BACKSUB_STEPS:
+        raise NumberTheoryError(f"These numbers need {n_steps} division steps. The worked back-substitution is limited to "
+                                f"{MAX_BACKSUB_STEPS} steps so the page stays readable; try smaller numbers.")
 
     sign_a = -1 if a < 0 else 1
     sign_b = -1 if b < 0 else 1
@@ -222,7 +340,7 @@ def extended_gcd(a, b):
             f"evenly, so gcd = {gcd} is reached in a single step; no back-substitution "
             f"is needed."
         )
-    else:
+    elif worked:
         # Build the nested back-substitution tree, starting from the relation
         # that produced the gcd itself: r_L = r_{L-2} - q_{L-2} * r_{L-1}.
         root = _Sub(

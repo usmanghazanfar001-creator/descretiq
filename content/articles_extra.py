@@ -368,3 +368,362 @@ def register(ARTICLES, date):
         ("What if some weights are negative?", "Both algorithms still work, because they compare weights and never add them against a distance bound."),
       ],
       references=[REF_CLRS, REF_ROSEN])
+
+
+def register_more(ARTICLES, date):
+    base = dict(kind="article", published=date, updated=date)
+
+    # ------------------------------------------------------------------ Bayes' theorem
+    ARTICLES["bayes-theorem-explained"] = dict(base,
+      title="Bayes' Theorem Explained – Formula and Worked Examples",
+      h1="Bayes' Theorem Explained: Formula, Worked Examples and the Base-Rate Trap",
+      desc="Learn Bayes' theorem with step-by-step examples: a medical test, defective factory parts and repeated evidence, shown both as a formula and as plain counts.",
+      crumb="Bayes' Theorem",
+      intro=[
+        "Bayes' theorem tells you how to update a probability when you receive new evidence. It answers questions such as “the test came back positive, so how likely is it that I really have the condition?”, and the answer is often very different from what intuition suggests.",
+        "This guide shows the formula, then works three examples two ways: with the formula and with ordinary counts of people, which many learners find far easier to trust. It ends with the mistakes that cause most wrong answers.",
+      ],
+      cta=("probability", "Check your own numbers with the free probability calculator"),
+      related=[("probability", "Probability calculator", "Bayes' theorem with the law of total probability, shown step by step and as counts"),
+               ("counting", "Counting calculator", "the counting methods behind sample spaces"),
+               ("permutations-vs-combinations", "Permutations vs combinations", "counting outcomes before assigning probabilities"),
+               ("inclusion-exclusion-principle-explained", "Inclusion–exclusion explained", "the probability version of the union rule")],
+      sections=[
+        dict(id="formula", heading="The formula and what each part means", blocks=[
+          ("p", "For events A and B with P(B) > 0:  **P(A|B) = P(B|A) · P(A) / P(B)**"),
+          ("table", ["Name", "Symbol", "Meaning"], [
+            ["Prior", "P(A)", "how likely A is before seeing the evidence"],
+            ["Likelihood", "P(B|A)", "how likely the evidence B is if A is true"],
+            ["Evidence", "P(B)", "how likely the evidence is overall"],
+            ["Posterior", "P(A|B)", "how likely A is after seeing the evidence"]]),
+          ("p", "The denominator is usually found with the **law of total probability**. If A and its complement A′ split all outcomes, then P(B) = P(B|A)·P(A) + P(B|A′)·P(A′). Together these give the form used in most exercises:"),
+          ("p", "**P(A|B) = P(B|A)·P(A) / [P(B|A)·P(A) + P(B|A′)·P(A′)]**"),
+          ("p", "The formula follows directly from the definition of conditional probability, since P(A ∩ B) = P(A|B)·P(B) = P(B|A)·P(A). Divide both sides by P(B) and you have Bayes' theorem."),
+        ]),
+        dict(id="medical", heading="Example 1: a medical test", blocks=[
+          ("p", "A condition affects 1% of people. A test detects it in 99% of people who have it, but also gives a false positive for 5% of people who do not. If someone tests positive, what is the probability they have the condition?"),
+          ("p", "Let A = “has the condition” and B = “tests positive”. Then P(A) = 0.01, P(B|A) = 0.99 and P(B|A′) = 0.05."),
+          ("ol", ["P(B) = 0.99 × 0.01 + 0.05 × 0.99 = 0.0099 + 0.0495 = 0.0594.",
+                  "P(A|B) = 0.0099 / 0.0594 = **1/6 ≈ 0.1667**, about 16.7%."]),
+          ("p", "The same answer with counts. Imagine 10,000 people:"),
+          ("table", ["Group", "People", "Tests positive"], [
+            ["Have the condition (1%)", "100", "99"],
+            ["Do not have it (99%)", "9,900", "495 (5% false positives)"],
+            ["Total", "10,000", "594"]]),
+          ("p", "Of the 594 positive results only 99 are genuine, and 99 / 594 = 1/6. Even with a test that is right 99% of the time for sick people, most positives are false alarms because the healthy group is so much larger. This is called the **base-rate effect**."),
+        ]),
+        dict(id="factory", heading="Example 2: defective parts", blocks=[
+          ("p", "Machine A makes 60% of a factory's parts and machine B makes 40%. Machine A's parts are defective 2% of the time and machine B's 5% of the time. A part is picked at random and is defective. What is the probability it came from machine B?"),
+          ("ol", ["Defective and from A: 0.6 × 0.02 = 0.012.",
+                  "Defective and from B: 0.4 × 0.05 = 0.020.",
+                  "P(defective) = 0.012 + 0.020 = 0.032.",
+                  "P(B | defective) = 0.020 / 0.032 = **5/8 = 0.625**."]),
+          ("p", "Machine B makes only 40% of the parts, yet 62.5% of the defective ones, and machine A accounts for the other 3/8. The prior favoured A, but the evidence shifted the answer towards B."),
+        ]),
+        dict(id="update", heading="Example 3: updating with a second positive test", blocks=[
+          ("p", "Bayes' theorem can be applied repeatedly: today's posterior becomes tomorrow's prior. Suppose the person from Example 1 takes a second, independent test of the same kind and it is also positive."),
+          ("p", "The new prior is 1/6, so P(A) = 1/6 and P(A′) = 5/6. Then P(A|second positive) = (0.99 × 1/6) / (0.99 × 1/6 + 0.05 × 5/6) = **99/124 ≈ 0.798**."),
+          ("p", "Two positives raise the probability from 16.7% to about 79.8%. This only works when the two results are independent given the person's true state. If both tests share the same flaw, the second adds less information."),
+        ]),
+        dict(id="odds", heading="A shortcut: the odds form", blocks=[
+          ("p", "Bayes' theorem has a neat equivalent: **posterior odds = prior odds × likelihood ratio**, where the likelihood ratio is P(B|A) / P(B|A′). It is often the fastest way to update, especially with several pieces of evidence in a row."),
+          ("p", "In Example 1 the prior odds are 1 : 99 (1% against 99%) and the likelihood ratio is 0.99 / 0.05 = 19.8. The posterior odds are 19.8 / 99 = 0.2, which is 1 : 5. Odds of 1 : 5 mean a probability of 1 / (1 + 5) = **1/6**, matching the earlier answer."),
+        ]),
+        dict(id="method", heading="A reliable method for any Bayes problem", blocks=[
+          ("ol", ["Name the events clearly: what is A (the thing you want) and what is B (the evidence).",
+                  "Write down the prior P(A) and both likelihoods, P(B|A) and P(B|A′).",
+                  "Compute P(B) with the law of total probability, or build a table of counts out of a convenient total such as 10,000.",
+                  "Divide: the part of the evidence that comes from A, over all the evidence.",
+                  "Sanity check: the answer must lie between 0 and 1, and a rarer prior should give a smaller posterior."]),
+        ]),
+        dict(id="mistakes", heading="Common mistakes", blocks=[
+          ("ul", ["Confusing P(A|B) with P(B|A). “99% of sick people test positive” is P(B|A); it is not the chance that a positive person is sick.",
+                  "Ignoring the prior, also called the base-rate fallacy. A rare condition stays unlikely after one positive test.",
+                  "Forgetting the false-positive term P(B|A′) in the denominator.",
+                  "Using P(A′) = P(A) by accident. The complement is 1 − P(A).",
+                  "Treating two tests as independent when they depend on the same cause, such as the same lab error."]),
+        ]),
+      ],
+      faqs=[
+        ("Is Bayes' theorem only for medical tests?", "No. It applies whenever you update a belief using evidence: spam filters, quality control, fault diagnosis and many machine-learning methods."),
+        ("What is the difference between P(A|B) and P(B|A)?", "They are different quantities. P(A|B) is the chance of A given B; P(B|A) is the chance of B given A. Bayes' theorem converts one into the other using the prior."),
+        ("Do I need the law of total probability?", "Usually, yes, because P(B) is rarely given directly. You compute it by adding the ways B can happen."),
+      ],
+      references=[REF_ROSEN, "Gigerenzer, G., Hoffrage, U. “How to improve Bayesian reasoning without instruction: frequency formats.” Psychological Review 102 (1995)."])
+
+    # ------------------------------------------------------------------ Karnaugh maps
+    ARTICLES["karnaugh-map-simplification-guide"] = dict(base,
+      title="Karnaugh Map (K-Map) Guide – Simplify Boolean Functions",
+      h1="Karnaugh Maps: How to Simplify Boolean Functions Step by Step",
+      desc="Learn Karnaugh maps: Gray-code layout, the grouping rules, wrap-around groups and four worked examples that simplify 3- and 4-variable Boolean functions.",
+      crumb="Karnaugh Maps",
+      intro=[
+        "A Karnaugh map (K-map) is a grid that lays out a truth table so that cells next to each other differ in exactly one variable. Because of that layout, you can spot simplifications by eye: a group of adjacent 1s becomes a single, shorter product term.",
+        "K-maps are practical for two to four variables. This guide shows how to draw one, the rules for grouping, and four worked examples, including groups that wrap around the edges and a function with more than one correct answer.",
+      ],
+      cta=("boolean-algebra", "Draw the Karnaugh map of your own expression with the free Boolean algebra calculator"),
+      related=[("boolean-algebra", "Boolean algebra calculator", "truth table, minimal SOP and a colour-coded Karnaugh map for 2 to 4 variables"),
+               ("how-to-simplify-boolean-expressions", "How to simplify Boolean expressions", "the algebra-law method that a K-map shortcuts"),
+               ("boolean-algebra-laws-explained", "Boolean algebra laws explained", "why adjacent cells can be merged"),
+               ("logic-circuits", "Logic circuits calculator", "turn the simplified expression into gates")],
+      sections=[
+        dict(id="layout", heading="How the map is laid out", blocks=[
+          ("p", "Each cell stands for one row of the truth table, numbered by its minterm index. The rows and columns are labelled in **Gray code** (00, 01, 11, 10), where only one bit changes between neighbours, rather than ordinary binary (00, 01, 10, 11). That ordering is what makes adjacent cells differ in one variable."),
+          ("p", "For three variables A, B, C, the rows are A and the columns are BC:"),
+          ("table", ["A \\ BC", "00", "01", "11", "10"], [["0", "m0", "m1", "m3", "m2"], ["1", "m4", "m5", "m7", "m6"]]),
+          ("p", "For four variables, the rows are AB and the columns CD, with minterms m0 to m15 laid out the same way. The first and last columns are neighbours, and so are the top and bottom rows, as if the map were drawn on a doughnut."),
+        ]),
+        dict(id="rules", heading="The grouping rules", blocks=[
+          ("ol", ["Fill each cell with the function's value, 1 or 0.",
+                  "Circle groups of adjacent 1s. A group must be a rectangle containing **1, 2, 4, 8 or 16** cells (a power of two).",
+                  "Make each group as large as possible, because a bigger group means fewer literals in its term.",
+                  "Groups may overlap, and may wrap around the edges of the map.",
+                  "Every 1 must be in at least one group, using as few groups as possible.",
+                  "Read each group: keep the variables that stay the same across the group and drop the ones that change. A variable that is always 1 appears as itself; always 0 as its complement.",
+                  "Add the terms together (sum of products)."]),
+        ]),
+        dict(id="example-1", heading="Example 1: three variables, f = Σm(1, 3, 4, 5, 7)", blocks=[
+          ("table", ["A \\ BC", "00", "01", "11", "10"], [["0", "0", "1", "1", "0"], ["1", "1", "1", "1", "0"]]),
+          ("p", "The four 1s in the columns 01 and 11 (cells m1, m3, m5, m7) form a group of four. Across it, A and B both change but C is always 1, so the term is **C**. The remaining 1 is m4, which can be grouped with m5 (the pair in row A = 1, columns 00 and 01). Across that pair A = 1 and B = 0 stay fixed while C changes, giving **A·B′**."),
+          ("p", "The minimal function is **f = C + A·B′**."),
+        ]),
+        dict(id="example-2", heading="Example 2: the four corners, f = Σm(0, 2, 8, 10)", blocks=[
+          ("p", "In a four-variable map, cells m0, m2, m8 and m10 sit in the four corners. They look far apart, yet each pair of corners is adjacent through the wrap-around edge, so together they form one group of four."),
+          ("p", "Across the group, A and C take both values, while B = 0 and D = 0 never change. The term is **B′·D′**, and f = B′D′ with only two literals."),
+        ]),
+        dict(id="example-3", heading="Example 3: four variables with overlapping groups, f = Σm(0, 1, 2, 5, 8, 9, 10)", blocks=[
+          ("ul", ["m0, m1, m8, m9 form a group of four in which B = 0 and C = 0 are fixed, giving **B′C′**.",
+                  "m0, m2, m8, m10 are the four corners again, giving **B′D′**.",
+                  "m5 is left. It pairs with m1 (A = 0, C = 0, D = 1 stay fixed) to give **A′C′D**."]),
+          ("p", "The minimal function is **f = B′D′ + A′C′D + B′C′**. Notice that m0, m1, m8 and others are used by more than one group. Overlap is allowed and is often needed to make the groups large."),
+        ]),
+        dict(id="example-4", heading="Example 4: a checkerboard, and a function with two answers", blocks=[
+          ("p", "The function f = Σm(0, 2, 5, 7, 8, 10, 13, 15) has 1s in a checkerboard pattern. No two 1s are adjacent in a row or column, but the corners-style groups {0, 2, 8, 10} and {5, 7, 13, 15} each work, giving **f = B′D′ + BD**. This is the XNOR of B and D, which a K-map reveals at a glance."),
+          ("p", "Some functions have more than one minimal answer. The three-variable function f = Σm(0, 1, 2, 5, 6, 7) forms a ring of six 1s. You can choose three pairs in two different ways, for example B′C + A′C′ + AB or A′B′ + BC′ + AC. Both have three terms and six literals, so both are correct minimal forms."),
+        ]),
+        dict(id="limits", heading="When a K-map stops being practical", blocks=[
+          ("p", "Maps become hard to read beyond four variables (five and six are possible with several stacked maps, but error-prone). For larger functions use the **Quine–McCluskey** method, which finds all prime implicants systematically and then picks a cover. The Boolean algebra calculator on this site runs it for you and draws the K-map when there are two to four variables, so you can compare your hand grouping with the result."),
+          ("p", "Many textbooks also allow **don't-care** cells, inputs that never occur. Treat an X as 1 when it lets you form a bigger group, and ignore it otherwise."),
+        ]),
+        dict(id="mistakes", heading="Common mistakes", blocks=[
+          ("ul", ["Using ordinary binary order (00, 01, 10, 11) on the axes instead of Gray code.",
+                  "Grouping 3, 5 or 6 cells. Group sizes must be powers of two.",
+                  "Drawing diagonal groups. Only rectangles of adjacent cells count.",
+                  "Forgetting wrap-around adjacency at the edges and corners.",
+                  "Stopping with small groups when a larger overlapping group exists.",
+                  "Reading a group wrongly: keep the variables that do not change, and drop the ones that do."]),
+        ]),
+      ],
+      faqs=[
+        ("Why Gray code and not binary?", "In Gray code only one bit changes between neighbouring labels, so neighbouring cells differ in exactly one variable and can be merged using the law AB + AB′ = A."),
+        ("Does a K-map always give the minimal answer?", "If you choose the largest possible groups and cover every 1 with as few groups as possible, yes. Some functions have several equally minimal answers."),
+        ("Can I use a K-map for product-of-sums?", "Yes. Group the 0s instead of the 1s, read each group as a sum, and multiply the sums."),
+      ],
+      references=[REF_ROSEN, "Mano, M. M., Ciletti, M. D. Digital Design. Pearson."])
+
+    # ------------------------------------------------------------------ DFA examples
+    ARTICLES["dfa-examples-finite-automata"] = dict(base,
+      title="DFA Examples – Design Finite Automata Step by Step",
+      h1="DFA Examples: How to Design a Deterministic Finite Automaton Step by Step",
+      desc="Learn to design a DFA with three worked examples: an even number of 1s, strings ending in 01, and binary numbers divisible by 3, with tables and traces.",
+      crumb="DFA Examples",
+      intro=[
+        "A deterministic finite automaton (DFA) is a tiny machine that reads a string one symbol at a time and ends up either accepting or rejecting it. DFAs describe the patterns that regular expressions can match, and they sit behind lexers, input validation and protocol checkers.",
+        "The hard part of a DFA question is deciding what each state should remember. This guide gives the formal definition, then designs three machines by asking exactly that question. Every machine below has been run against all binary strings up to length 8 to confirm it accepts the right language.",
+      ],
+      cta=("automata", "Simulate these DFAs on your own strings with the free automata calculator"),
+      related=[("automata", "Automata calculator", "simulate a DFA or NFA and see every state change"),
+               ("modular-arithmetic-explained", "Modular arithmetic explained", "the remainders that the divisible-by-3 machine tracks"),
+               ("propositional-logic-explained", "Propositional logic explained", "another foundation for formal reasoning"),
+               ("mathematical-induction-examples", "Mathematical induction examples", "the standard way to prove a DFA accepts exactly its language")],
+      sections=[
+        dict(id="definition", heading="The formal definition", blocks=[
+          ("p", "A DFA is a 5-tuple (Q, Σ, δ, q₀, F):"),
+          ("ul", ["**Q** is a finite set of states.", "**Σ** is the alphabet of input symbols, here {0, 1}.", "**δ: Q × Σ → Q** is the transition function. In a DFA there is exactly one next state for each state and symbol.",
+                  "**q₀ ∈ Q** is the start state.", "**F ⊆ Q** is the set of accepting states."]),
+          ("p", "The machine starts in q₀, follows one transition per symbol, and **accepts** if it stops in a state of F. The set of strings it accepts is its **language**."),
+        ]),
+        dict(id="method", heading="How to design one", blocks=[
+          ("ol", ["Decide what the machine must remember about the part of the string already read. Each distinct thing to remember becomes a state.",
+                  "Pick the start state, which represents the empty string.",
+                  "For every state and symbol, decide what is remembered after reading it. That is the transition.",
+                  "Mark as accepting the states where the remembered information means the string is in the language.",
+                  "Test with short strings, including the empty string."]),
+        ]),
+        dict(id="even-ones", heading="Example 1: an even number of 1s", blocks=[
+          ("p", "Remember only whether the count of 1s so far is even or odd. That needs two states: q0 (even, start and accepting) and q1 (odd)."),
+          ("table", ["State", "on 0", "on 1"], [["q0 (start, accepting)", "q0", "q1"], ["q1", "q1", "q0"]]),
+          ("p", "Reading a 0 changes nothing, and reading a 1 flips the parity. Trace for 1101: q0 → q1 → q0 → q0 → q1. It ends in q1, so **1101 is rejected**, which is right because it contains three 1s."),
+        ]),
+        dict(id="ends-01", heading="Example 2: strings that end in 01", blocks=[
+          ("p", "The machine only needs the last two symbols. Use three states: s0 (no useful progress), s1 (the last symbol was 0), and s2 (the string ends in 01, accepting)."),
+          ("table", ["State", "on 0", "on 1"], [["s0 (start)", "s1", "s0"], ["s1", "s1", "s2"], ["s2 (accepting)", "s1", "s0"]]),
+          ("p", "From s1 a 1 completes 01. From s2 a further 0 restarts a possible 01 (so go to s1), and a further 1 breaks it (so go back to s0). Notice that reading 0 always leads to s1, because a 0 is always the start of a new possible “01”."),
+        ]),
+        dict(id="div-3", heading="Example 3: binary numbers divisible by 3", blocks=[
+          ("p", "Read the number from its most significant bit. If the bits so far represent the value v, reading one more bit b changes the value to 2v + b. So we only need to remember **v mod 3**, which can be 0, 1 or 2."),
+          ("table", ["State (v mod 3)", "on 0: (2v) mod 3", "on 1: (2v + 1) mod 3"], [["r0 (start, accepting)", "r0", "r1"], ["r1", "r2", "r0"], ["r2", "r1", "r2"]]),
+          ("p", "Trace for 1100, which is 12: r0 → r1 → r0 → r0 → r0. It ends in r0, so **1100 is accepted**, and 12 is divisible by 3. Trace for 1101, which is 13: r0 → r1 → r0 → r0 → r1. It ends in r1, so it is rejected, and 13 leaves remainder 1."),
+          ("p", "The empty string is accepted by this machine because the start state r0 is accepting. Whether that matches your intended language depends on whether you count the empty string as the number 0, so state your convention."),
+        ]),
+        dict(id="complement", heading="Complements, dead states and NFAs", blocks=[
+          ("ul", ["**Complement.** Swap accepting and non-accepting states of a complete DFA to accept exactly the strings it used to reject.",
+                  "**Dead (trap) state.** If a transition is missing, add a non-accepting state that loops to itself on every symbol. The machine then has a transition for every state and symbol, as a DFA requires.",
+                  "**NFAs.** A non-deterministic automaton may have several choices, or none, for a symbol. NFAs are often easier to design, but every NFA can be converted to an equivalent DFA by the subset construction."]),
+        ]),
+        dict(id="mistakes", heading="Common mistakes", blocks=[
+          ("ul", ["Leaving some state and symbol pairs without a transition. A DFA needs all of them.",
+                  "Marking the wrong state as accepting, for example forgetting that the start state is accepting when the empty string is in the language.",
+                  "Adding more states than the problem needs. If two states behave identically, merge them.",
+                  "Forgetting that the machine does not look back: all memory must be encoded in the current state.",
+                  "Reading the number least-significant bit first in the divisibility example. The rule 2v + b assumes the most significant bit comes first."]),
+        ]),
+      ],
+      faqs=[
+        ("What is the difference between a DFA and an NFA?", "A DFA has exactly one transition for each state and symbol. An NFA can have several, or none, and accepts if some path leads to an accepting state. Both recognise exactly the regular languages."),
+        ("How many states does a DFA need?", "As few as the number of distinct things it must remember. For some languages, a minimum number of states can be proved with the Myhill–Nerode theorem."),
+        ("Can a DFA count?", "Only up to a fixed limit. A DFA cannot check that a string has equally many 0s and 1s, because that needs unbounded memory."),
+      ],
+      references=["Sipser, M. Introduction to the Theory of Computation. Cengage.", REF_ROSEN])
+
+    # ------------------------------------------------------------------ Topological sort
+    ARTICLES["topological-sort-explained"] = dict(base,
+      title="Topological Sort Explained – Kahn's Algorithm Example",
+      h1="Topological Sort Explained: Kahn's Algorithm, Cycles and Counting Orders",
+      desc="Learn topological sorting with a worked example: in-degrees, Kahn's algorithm step by step, how many valid orders exist, and how cycles block sorting.",
+      crumb="Topological Sort",
+      intro=[
+        "A topological sort puts the vertices of a directed graph in a line so that every edge points forward. If an edge goes from A to D, then A must appear somewhere before D. It is the standard way to order tasks that depend on one another: courses with prerequisites, build steps in software, or recipe stages.",
+        "Only graphs with **no directed cycle** can be sorted this way. Such a graph is called a directed acyclic graph, or DAG. This guide shows Kahn's algorithm on a small DAG, counts all its valid orders, and explains how the algorithm also detects cycles.",
+      ],
+      cta=("graph-algorithms", "Run topological sort on your own directed graph with the free graph algorithms calculator"),
+      related=[("graph-algorithms", "Graph algorithms calculator", "topological sort, BFS, DFS, shortest paths and spanning trees with step traces"),
+               ("bfs-vs-dfs-explained", "BFS vs DFS explained", "the DFS-based method for topological ordering builds on depth-first search"),
+               ("graph-theory-for-beginners", "Graph theory for beginners", "directed graphs, degrees and paths"),
+               ("kruskal-vs-prim-minimum-spanning-tree", "Kruskal vs Prim", "another pair of classic graph algorithms")],
+      sections=[
+        dict(id="example", heading="The example graph", blocks=[
+          ("p", "Use six tasks A to F with directed edges A → D, B → D, B → E, C → E, D → F and E → F. Read an edge X → Y as “X must come before Y”."),
+          ("table", ["Vertex", "Must come first (incoming edges)", "In-degree"], [["A", "none", "0"], ["B", "none", "0"], ["C", "none", "0"], ["D", "A, B", "2"], ["E", "B, C", "2"], ["F", "D, E", "2"]]),
+        ]),
+        dict(id="kahn", heading="Kahn's algorithm", blocks=[
+          ("ol", ["Compute the in-degree (number of incoming edges) of every vertex.",
+                  "Put every vertex with in-degree 0 in a waiting list. These have no unfinished prerequisites.",
+                  "Remove one vertex from the list and append it to the output.",
+                  "For each edge leaving that vertex, reduce the target's in-degree by 1. If a target reaches 0, add it to the waiting list.",
+                  "Repeat until the list is empty. If the output contains every vertex, it is a valid order; if not, the graph has a cycle."]),
+          ("p", "Taking the alphabetically first available vertex each time gives a reproducible answer:"),
+          ("table", ["Step", "Output so far", "In-degrees changed", "Available next"], [
+            ["start", "(empty)", "none", "A, B, C"],
+            ["1", "A", "D: 2 → 1", "B, C"],
+            ["2", "A, B", "D: 1 → 0, E: 2 → 1", "C, D"],
+            ["3", "A, B, C", "E: 1 → 0", "D, E"],
+            ["4", "A, B, C, D", "F: 2 → 1", "E"],
+            ["5", "A, B, C, D, E", "F: 1 → 0", "F"],
+            ["6", "A, B, C, D, E, F", "none", "empty"]]),
+          ("p", "The topological order is **A, B, C, D, E, F**. All six vertices were output, so the graph is a DAG."),
+        ]),
+        dict(id="many", heading="There is usually more than one valid order", blocks=[
+          ("p", "Whenever the waiting list holds several vertices, any of them may go next, so different choices give different valid orders. For example, **B, A, C, E, D, F** is also valid: D comes after both A and B, E after both B and C, and F after both D and E."),
+          ("p", "For this graph, checking all 6! = 720 arrangements shows that exactly **16** of them respect every edge. A graph has a **unique** topological order only when the waiting list never holds more than one vertex, which happens when a single path passes through all of the vertices."),
+        ]),
+        dict(id="cycle", heading="Detecting a cycle", blocks=[
+          ("p", "Suppose the edges were A → B, B → C and C → A. Every vertex has in-degree 1, so the waiting list is empty from the start and nothing can be output. Kahn's algorithm stops with fewer than 3 vertices in the output, which proves that a cycle exists. No topological order is possible because each vertex would have to come before itself."),
+          ("p", "In general, if the algorithm finishes with fewer vertices than the graph has, the vertices left over include at least one directed cycle."),
+        ]),
+        dict(id="dfs", heading="The depth-first method", blocks=[
+          ("p", "A second standard method runs DFS and records each vertex when it is **finished** (after all vertices reachable from it have been explored). Listing the vertices in **reverse finishing order** gives a topological order. This version also detects a cycle: finding an edge back to a vertex that is still being explored means a cycle exists."),
+          ("p", "On the example graph, start DFS at A, then B, then C (visiting neighbours alphabetically). A leads to D, and D leads to F. F has no outgoing edges so it finishes first, then D, then A. Next B explores E (F is already finished), so E finishes, then B. Finally C finishes. The finishing order is F, D, A, E, B, C, and reversing it gives **C, B, E, A, D, F**."),
+          ("p", "This is a different valid order from Kahn's, which is fine: every edge still points forward (C before E, B before D and E, A before D, and D and E before F). Both methods run in O(V + E) time."),
+        ]),
+        dict(id="uses", heading="Where topological sorting is used", blocks=[
+          ("ul", ["**Course planning:** order courses so every prerequisite comes first.",
+                  "**Build systems:** compile files after the files they depend on.",
+                  "**Spreadsheets:** recalculate a cell only after the cells it refers to.",
+                  "**Project scheduling:** the first step in finding the critical path."]),
+        ]),
+        dict(id="mistakes", heading="Common mistakes", blocks=[
+          ("ul", ["Applying it to an undirected graph. Edges need a direction.",
+                  "Reversing the edge direction. X → Y means X comes first.",
+                  "Forgetting to update in-degrees after removing a vertex.",
+                  "Believing the answer is unique. Without extra rules, there are usually many.",
+                  "Ignoring cycles. If the output is shorter than the vertex list, the sort has failed."]),
+        ]),
+      ],
+      faqs=[
+        ("Is a topological order the same as sorting by number?", "No. It orders vertices by dependency, not by value. A valid order only has to respect the edges."),
+        ("Can an undirected graph be topologically sorted?", "No. The idea of “before” needs directed edges. An undirected edge cannot say which end comes first."),
+        ("What is the running time?", "O(V + E), because each vertex and each edge is processed once."),
+      ],
+      references=[REF_CLRS, REF_ROSEN])
+
+    # ------------------------------------------------------------------ Proof by contradiction
+    ARTICLES["proof-by-contradiction-examples"] = dict(base,
+      title="Proof by Contradiction – Method and Classic Examples",
+      h1="Proof by Contradiction: The Method and Four Classic Examples",
+      desc="Learn proof by contradiction: the template, why it works, and worked proofs that the square root of 2 is irrational and that there are infinitely many primes.",
+      crumb="Proof by Contradiction",
+      intro=[
+        "To prove a statement by contradiction, you assume the statement is false and show that this assumption leads to something impossible. Because a correct argument cannot lead to an impossibility, the assumption must have been wrong, so the original statement is true.",
+        "This technique proves some of the most famous results in mathematics. This guide gives a template, then works through four classic examples, and explains how contradiction differs from the closely related contrapositive method.",
+      ],
+      cta=("proofs", "Practise outlining your own proofs with the free proof techniques tool"),
+      related=[("proofs", "Proof techniques guide", "direct proof, contradiction, contrapositive and induction outlines with a step checker"),
+               ("mathematical-induction-examples", "Mathematical induction examples", "the technique to use when a statement is about every n"),
+               ("pigeonhole-principle-examples", "Pigeonhole principle examples", "a principle that is itself proved by contradiction"),
+               ("euclidean-algorithm-explained", "Euclidean algorithm explained", "uses the same divisibility reasoning")],
+      sections=[
+        dict(id="template", heading="The template", blocks=[
+          ("ol", ["State clearly what you want to prove, P.",
+                  "Write “Assume, for contradiction, that P is false” and state the negation of P exactly.",
+                  "Reason carefully from the assumption, using definitions and known facts, until you reach a statement that is plainly false or contradicts something already known.",
+                  "Conclude: the assumption was false, so P is true."]),
+          ("p", "The delicate step is the negation in step 2. The negation of “every x has property Q” is “some x does not have property Q”, and the negation of “√2 is irrational” is “√2 is rational”."),
+        ]),
+        dict(id="even-squares", heading="Warm-up: if n² is even, then n is even", blocks=[
+          ("p", "Assume n² is even but n is odd. Write n = 2k + 1. Then n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1, which is odd. That contradicts n² being even, so n must be even."),
+          ("p", "We will use this fact in the next proof."),
+        ]),
+        dict(id="sqrt2", heading="Example 1: √2 is irrational", blocks=[
+          ("ol", ["Assume, for contradiction, that √2 is rational. Then √2 = a/b for integers a and b with no common factor (the fraction is in lowest terms), and b ≠ 0.",
+                  "Squaring gives 2 = a²/b², so a² = 2b². Hence a² is even.",
+                  "By the warm-up, a is even, so a = 2c for some integer c.",
+                  "Substituting gives 4c² = 2b², so b² = 2c². Hence b² is even, and so b is even.",
+                  "Now a and b are both even, so they share the factor 2. This contradicts the assumption that a/b was in lowest terms.",
+                  "Therefore √2 is not rational."]),
+        ]),
+        dict(id="primes", heading="Example 2: there are infinitely many primes", blocks=[
+          ("ol", ["Assume, for contradiction, that there are only finitely many primes, p₁, p₂, …, pₙ.",
+                  "Form N = p₁ × p₂ × … × pₙ + 1.",
+                  "N is larger than 1, so it has at least one prime factor q.",
+                  "If q were one of the listed primes, it would divide the product p₁ × … × pₙ and also N, so it would divide the difference N − p₁ × … × pₙ = 1. No prime divides 1.",
+                  "So q is a prime that is not on the list, contradicting the assumption that the list contained all primes."]),
+          ("p", "A common misunderstanding is that N itself must be prime. It need not be. Take the first six primes: 2 × 3 × 5 × 7 × 11 × 13 + 1 = 30,031 = 59 × 509. N is composite, but its prime factors 59 and 509 are not on the list, exactly as the proof predicts."),
+        ]),
+        dict(id="sum", heading="Example 3: a rational plus an irrational is irrational", blocks=[
+          ("p", "Let r be rational and s irrational. Assume r + s is rational, say r + s = t. Then s = t − r. A difference of two rational numbers is rational, so s is rational. That contradicts s being irrational. Hence r + s is irrational."),
+        ]),
+        dict(id="why", heading="Why the method is valid", blocks=[
+          ("p", "In classical logic, every statement P is either true or false. If assuming “not P” lets you derive a contradiction, then “not P” cannot be true, so P is true. In symbols, if (¬P → False) holds, then P holds. This is the logical backbone of every proof in this guide."),
+          ("p", "A practical tip: if you are stuck finding a contradiction, write down everything the assumption gives you, including definitions that you have not used yet. The contradiction usually comes from the combination of the assumption with a basic fact such as “a fraction in lowest terms has no common factor” or “no prime divides 1”."),
+        ]),
+        dict(id="contrapositive", heading="Contradiction versus contrapositive", blocks=[
+          ("p", "To prove “if P then Q” you can use two related methods that are easy to confuse."),
+          ("ul", ["**Contrapositive:** prove “if not Q then not P” directly. The two statements are logically equivalent. The proof ends when you have shown not P.",
+                  "**Contradiction:** assume P is true **and** Q is false, then derive any contradiction at all, not necessarily with P or Q themselves."]),
+          ("p", "The warm-up above is naturally a contrapositive (“if n is odd then n² is odd”). The proofs of √2 and of infinitely many primes are genuine contradictions, because they end with a statement that has nothing to do with the opening assumption."),
+        ]),
+        dict(id="mistakes", heading="Common mistakes", blocks=[
+          ("ul", ["Negating the statement incorrectly. Write the negation out carefully before you start.",
+                  "Assuming what you want to prove, instead of assuming its opposite.",
+                  "Ending without naming the contradiction. Say exactly which statement is false or conflicting.",
+                  "Calling a proof a contradiction when no contradiction is reached, for example when you only checked a few examples.",
+                  "Using contradiction when a direct proof is simpler. If the direct argument is short, prefer it."]),
+        ]),
+      ],
+      faqs=[
+        ("Why is proof by contradiction valid?", "In classical logic, every statement is either true or false. If assuming a statement is false leads to an impossibility, the only remaining possibility is that it is true."),
+        ("When should I use contradiction?", "Use it when the statement says something does not exist, is irrational, or is infinite, because the negation then gives you a concrete object to work with."),
+        ("Is proof by contradiction accepted by everyone?", "It is standard in mainstream mathematics. A small school of thought, constructive mathematics, restricts it, but it is not an issue in a discrete mathematics course."),
+      ],
+      references=[REF_ROSEN, "Hardy, G. H. A Mathematician's Apology. Cambridge University Press."])

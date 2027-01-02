@@ -31,6 +31,7 @@ def api_boolean_truth_table():
         minimal_sop, terms, steps = bo.quine_mccluskey(tt["minterms"], num_vars, tt["variables"])
         result["minimal_sop"] = minimal_sop
         result["minimization_steps"] = steps
+        result["kmap"] = bo.karnaugh_map(tt["minterms"], num_vars, tt["variables"])    # None unless 2-4 variables
 
         db.log_history(resolve_history_username(data), "Boolean Algebra", "Truth Table",
                         expr, minimal_sop)
